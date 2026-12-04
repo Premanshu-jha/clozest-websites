@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refunds and cancellation · Clozest</title>
+<meta name="description" content="Refunds and cancellation">
+<meta property="og:title" content="Refunds and cancellation · Clozest">
+<meta property="og:description" content="Refunds and cancellation">
+<meta name="theme-color" content="#0b0f26">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><title>Clozest</title><defs><linearGradient id='f' gradientUnits='userSpaceOnUse' x1='20' y1='10' x2='180' y2='222'><stop offset='0' stop-color='%2318b4ff'/><stop offset='0.5' stop-color='%233d5bff'/><stop offset='1' stop-color='%235b21e6'/></linearGradient><mask id='c' maskUnits='userSpaceOnUse' x='-20' y='-100' width='340' height='380'><rect x='-20' y='-100' width='340' height='380' fill='%23fff'/><circle cx='100' cy='100' r='52' fill='%23000'/><path d='M100 100 L248.6 -33.8 L320 -33.8 L320 233.8 L248.6 233.8 Z' fill='%23000'/></mask></defs><rect width='512' height='512' rx='112' fill='%230b0f26'/><g transform='translate(86 58.8) scale(1.7)'><g fill='url(%23f)'><path mask='url(%23c)' d='M100 222 L39.2 166.3 A90 90 0 1 1 160.8 166.3 Z'/><circle cx='152.8' cy='52.5' r='19'/><circle cx='152.8' cy='147.5' r='19'/></g><rect x='67' y='66' width='66' height='7' rx='3.5' fill='%23ff7a00'/><g fill='%23ff7a00'><rect x='70' y='72' width='12' height='14'/><circle cx='76' cy='86' r='6'/><rect x='94' y='72' width='12' height='14'/><circle cx='100' cy='86' r='6'/><rect x='118' y='72' width='12' height='14'/><circle cx='124' cy='86' r='6'/></g><g fill='%23ffd2a8'><rect x='82' y='72' width='12' height='14'/><circle cx='88' cy='86' r='6'/><rect x='106' y='72' width='12' height='14'/><circle cx='112' cy='86' r='6'/></g><rect x='74' y='94' width='52' height='40' rx='3' fill='%23ffffff'/><rect x='80' y='104' width='15' height='30' rx='2' fill='%230b0f26'/><rect x='101' y='104' width='19' height='13' rx='2' fill='%230b0f26'/></g></svg>">
+
+<style>@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/poppins-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/poppins-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/poppins-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/poppins-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/poppins-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/poppins-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src:url(/fonts/poppins-latin-ext-700-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src:url(/fonts/poppins-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/noto-sans-devanagari-devanagari-500-normal.woff2) format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Noto Sans Telugu';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/noto-sans-telugu-telugu-400-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Telugu';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/noto-sans-telugu-telugu-500-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Telugu';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/noto-sans-telugu-telugu-600-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/noto-sans-tamil-tamil-400-normal.woff2) format('woff2');
+  unicode-range: U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/noto-sans-tamil-tamil-500-normal.woff2) format('woff2');
+  unicode-range: U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/noto-sans-tamil-tamil-600-normal.woff2) format('woff2');
+  unicode-range: U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Kannada';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/noto-sans-kannada-kannada-400-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C80-0CF3,U+1CD0,U+1CD2-1CD3,U+1CDA,U+1CF2,U+1CF4,U+200C-200D,U+20B9,U+25CC,U+A830-A835;
+}
+@font-face {
+  font-family: 'Noto Sans Kannada';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/noto-sans-kannada-kannada-500-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C80-0CF3,U+1CD0,U+1CD2-1CD3,U+1CDA,U+1CF2,U+1CF4,U+200C-200D,U+20B9,U+25CC,U+A830-A835;
+}
+@font-face {
+  font-family: 'Noto Sans Kannada';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/noto-sans-kannada-kannada-600-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C80-0CF3,U+1CD0,U+1CD2-1CD3,U+1CDA,U+1CF2,U+1CF4,U+200C-200D,U+20B9,U+25CC,U+A830-A835;
+}
+/* VOICE: plain, warm, local; says only what the apps really do
+   IDEA: the app itself, shown honestly: its real screens, its real words, its real logo
+   PICTURE: an evening street (customers) or a salon at work (owners), with the app's screens in phone frames
+   COLOUR and TYPE: the apps' own navy tokens, brand blue for the one action, orange accents; Poppins
+   LAYOUT: mobile first, one column; hero, problem, benefits, steps with screens, facts, tagline, questions, final call */
+:root{--bg:#0b0f26;--sf:#121736;--rs:#1a2048;--ln:#2a3166;--ink:#eef0fb;--mu:#a9aed6;--br:#3d5bff;--bd:#5b21e6;--lk:#8c9cff;--ac:#ff8a1f;--gd:#3ddc97;--wn:#fbbf24;--bad:#ff7b7b;--e:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+html[lang=hi] body{font-family:Poppins,"Noto Sans Devanagari",sans-serif}
+html[lang=te] body{font-family:Poppins,"Noto Sans Telugu",sans-serif}
+html[lang=mr] body{font-family:Poppins,"Noto Sans Devanagari",sans-serif}
+html[lang=ta] body{font-family:Poppins,"Noto Sans Tamil",sans-serif}
+html[lang=kn] body{font-family:Poppins,"Noto Sans Kannada",sans-serif}
+a{color:var(--lk)}
+h1,h2,h3{font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.skip{position:absolute;left:-999px;top:8px;background:var(--br);color:#fff;padding:8px 12px;border-radius:8px;z-index:99}.skip:focus{left:16px}
+:focus-visible{outline:2px solid var(--lk);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.band{padding:64px 0}.alt{background:var(--sf)}
+@media(min-width:900px){.band{padding:96px 0}}
+.nav{position:fixed;top:12px;left:12px;right:12px;z-index:20;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border:1px solid var(--ln);border-radius:16px;background:rgba(18,23,54,.82);backdrop-filter:blur(12px);max-width:1160px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--mu);font-size:14px;font-weight:500}
+.logo-svg{height:30px;width:auto;display:block}
+.links{display:none;gap:24px;margin-left:auto}
+.links a{color:var(--mu);text-decoration:none;font-size:15px;transition:color .3s var(--e)}.links a:hover{color:var(--ink)}
+.lang{margin-left:auto;position:relative;display:flex;align-items:center;border:1px solid var(--ln);border-radius:10px;background:var(--rs);color:var(--mu)}
+.lang svg{position:absolute;left:10px;width:16px;height:16px;pointer-events:none}
+.lang select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;min-height:40px;padding:8px 28px 8px 32px;cursor:pointer;border-radius:10px}
+.lang::after{content:"▾";position:absolute;right:10px;font-size:12px;pointer-events:none}
+.lang select:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
+.lang option{background:var(--sf);color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:960px){.links{display:flex}.lang{margin-left:0}.nav>.lang:last-child{margin-left:auto}}
+@media(max-width:560px){.brand span{display:none}}
+@media(max-width:430px){.nav .dl{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:48px;padding:8px 20px;border-radius:12px;border:1px solid transparent;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:filter .3s var(--e),transform .3s var(--e),background .3s var(--e)}
+.btn.pri{background:linear-gradient(90deg,var(--br),var(--bd));color:#fff;box-shadow:0 8px 24px rgba(61,91,255,.25)}.btn.pri:hover{filter:brightness(1.1)}.btn.pri:active{transform:scale(.98)}
+.btn.sec{background:var(--rs);color:var(--ink);border-color:var(--ln)}.btn.sec:hover{background:var(--ln)}
+.btn svg{width:20px;height:20px;flex:none}.btn{white-space:nowrap}@media(max-width:600px){.cta .btn{white-space:normal;text-align:center;max-width:100%}}
+.nav .btn{min-height:40px;padding:8px 12px;font-size:15px}
+.soon{display:block;font-size:13px;color:var(--mu);margin-top:8px}
+.hero{padding:112px 0 56px}
+.hero .grid{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero{padding:144px 0 88px}.hero .grid{grid-template-columns:1fr 1fr}}
+.h1{font-size:clamp(34px,8vw,54px);max-width:680px;background:linear-gradient(180deg,#fff,var(--mu));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.sub{font-size:18px;color:var(--mu);max-width:560px;margin-top:16px}
+.cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.proof{display:flex;align-items:flex-start;gap:8px;margin-top:24px;font-size:14px;color:var(--mu)}
+.proof svg{flex:none;width:20px;height:20px;color:var(--gd);margin-top:1px}
+.stage{position:relative;border-radius:24px;border:1px solid var(--ln);background:var(--sf);overflow:hidden;min-height:440px}
+.stage>svg{position:absolute;left:0;top:0;width:62%;height:100%}
+.stage .phone{position:absolute;right:5%;top:32px;width:min(58%,270px)}
+@media(max-width:600px){.stage{min-height:600px}.stage>svg{width:100%;height:240px}.stage .phone{top:190px;left:50%;right:auto;transform:translateX(-50%);width:min(78%,280px)}}
+/* the app's screens, drawn: sizes in em so the whole screen scales with the phone */
+.phone{container-type:inline-size;border-radius:2.2em;border:6px solid #262d5c;background:var(--bg);box-shadow:0 24px 48px rgba(0,0,0,.45);overflow:hidden;line-height:1.35}
+.scr{font-size:clamp(9px,4.4cqw,13px);padding:.9em .8em 1em;display:flex;flex-direction:column;gap:.6em;height:100%}
+.sb{display:flex;justify-content:space-between;color:var(--mu);font-size:.82em;padding:0 .3em}
+.hd{display:flex;align-items:center;gap:.5em;font-family:Poppins;font-weight:600;font-size:1.15em;padding:0 .2em}
+.hd .bk{color:var(--mu);font-weight:400}
+.mu{color:var(--mu)}.sm{font-size:.86em}.xs{font-size:.78em}.b{font-weight:600}.lk{color:var(--lk)}.acc{color:var(--ac)}.gd{color:var(--gd)}.wn{color:var(--wn)}.rd{color:var(--bad)}
+.c{background:var(--sf);border:1px solid var(--ln);border-radius:1.1em;padding:.75em}
+.sc{display:flex;gap:.7em}
+.ph{flex:none;width:4.4em;height:4.4em;border-radius:.8em;overflow:hidden;background:var(--rs)}
+.ph svg{width:100%;height:100%;display:block}
+.col{display:flex;flex-direction:column;gap:.25em;flex:1}
+.row{display:flex;justify-content:space-between;gap:.5em;align-items:flex-start}.row>.acc,.row>.mu{flex:none;white-space:nowrap}
+.dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:currentColor;margin-right:.3em;vertical-align:.05em}
+.pill{display:inline-block;border-radius:999px;padding:0 .6em;font-size:.78em;font-weight:600}
+.p-off{background:rgba(255,138,31,.15);color:var(--ac)}
+.p-lic{border:1px solid var(--gd);color:var(--gd);font-weight:500}
+.p-bk{background:rgba(61,91,255,.15);color:var(--lk)}.p-in{background:rgba(61,227,151,.15);color:var(--gd)}.p-ns{background:rgba(251,191,36,.15);color:var(--wn)}
+.pb{background:linear-gradient(90deg,var(--br),var(--bd));color:#fff;border-radius:.9em;text-align:center;padding:.75em;font-weight:600}
+.ob{border:1px solid var(--ln);background:var(--rs);border-radius:.9em;text-align:center;padding:.6em;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.4em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:.4em}.ob.q{background:none;border-color:var(--br);color:var(--lk)}.ob.q .si{color:var(--lk)}.si.w{color:#fff}
+.si{width:1.4em;height:1.4em;flex:none;color:var(--lk)}
+.svc{display:flex;align-items:center;gap:.6em;border:1px solid var(--ln);border-radius:.9em;padding:.6em .7em;background:var(--sf)}
+.svc.on{border-color:var(--br);background:rgba(61,91,255,.1)}
+.cb{width:1.1em;height:1.1em;border-radius:.3em;border:1.5px solid var(--mu);flex:none}
+.svc.on .cb{background:var(--br);border-color:var(--br)}
+.chips{display:flex;gap:.4em;overflow:hidden}
+.ch{flex:none;border:1px solid var(--ln);border-radius:.8em;padding:.35em .7em;font-size:.86em;background:var(--sf)}
+.ch.on{background:var(--br);border-color:var(--br);color:#fff;font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em}
+.sl{border:1px solid var(--ln);border-radius:.8em;padding:.35em .2em;text-align:center;background:var(--sf);font-size:.86em;line-height:1.2}
+.sl small{display:block;color:var(--mu);font-size:.82em}
+.sl.on{background:var(--br);border-color:var(--br)}.sl.on small{color:#e0e5ff}
+.foot{margin-top:auto;border-top:1px solid var(--ln);padding-top:.6em;display:flex;flex-direction:column;gap:.5em}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:2.6em;font-weight:700;letter-spacing:.3em;text-align:center;padding-left:.3em}
+.ban{border:1px solid rgba(61,220,151,.5);background:rgba(61,220,151,.1);border-radius:.9em;padding:.55em .7em;color:var(--gd);font-weight:500}
+.ap{display:flex;gap:.6em;border:1px solid var(--ln);border-radius:1.1em;padding:.65em;background:var(--sf)}
+.ap .t{width:4.6em;flex:none;white-space:nowrap}.ap .t b{display:block}
+.ap.warn{border-color:rgba(251,191,36,.6)}
+.icons{display:flex;gap:.3em;color:var(--mu)}.icons .si{color:var(--mu)}.icons .si{width:1.2em;height:1.2em}
+.bar{height:.45em;border-radius:999px;background:var(--rs);overflow:hidden}.bar i{display:block;height:100%;background:var(--br)}
+.swap{display:grid}.swap>*{grid-area:1/1}
+.fa{animation:fa 6s infinite}.fb{animation:fa 6s -3s infinite}
+@keyframes fa{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
+.stage svg *{transform-box:fill-box}
+.bob{animation:bob 2.4s var(--e) infinite;transform-origin:center bottom}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.shadow{animation:sh 2.4s var(--e) infinite;transform-origin:center}
+@keyframes sh{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(.7);opacity:.2}}
+.ring{transform-origin:center;opacity:0;animation:ring 2.4s ease-out infinite}.ring.r2{animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.tw{animation:tw 5s ease-in-out infinite}.tw.t2{animation-delay:1.7s}.tw.t3{animation-delay:3.1s}
+@keyframes tw{0%,80%,100%{opacity:1}88%{opacity:.15}}
+.glow{animation:gl 3s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:.7}50%{opacity:1}}
+.beam{animation:gl 4s ease-in-out infinite}.beam.b2{animation-delay:2s}
+.sway{animation:sway 3.2s ease-in-out infinite;transform-origin:center bottom}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+.sign{animation:gl 2.6s ease-in-out infinite}
+.stage .phone{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.owner{display:inline-flex;gap:8px;align-items:center;margin-top:20px;padding:8px 14px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;min-height:44px;transition:border-color .3s var(--e),background .3s var(--e)}.owner:hover{border-color:var(--ac);background:var(--rs)}.owner .oi{width:18px;height:18px;color:var(--ac);flex:none}
+.collab{display:grid;gap:32px;border:1px solid var(--ln);border-radius:24px;padding:32px 24px;background:linear-gradient(135deg,rgba(61,91,255,.14),rgba(91,33,230,.08) 50%,rgba(255,138,31,.08));position:relative;overflow:hidden}
+.collab::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(rgba(255,138,31,.25),transparent 70%);pointer-events:none}
+@media(min-width:900px){.collab{grid-template-columns:1.2fr 1fr;padding:48px;align-items:center}}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pts li{display:flex;flex-direction:column;gap:2px;border:1px solid var(--ln);border-radius:16px;padding:16px;background:rgba(11,15,38,.6);color:var(--mu)}
+.pts b{color:var(--ink);font-weight:600}
+.kick{color:var(--ac);font-weight:500;font-size:15px;margin-bottom:8px}
+.h2{font-size:clamp(28px,6vw,40px);max-width:680px}
+.lead{color:var(--mu);font-size:17px;max-width:640px;margin-top:12px}
+.two{display:grid;gap:24px;margin-top:40px}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.pane{border:1px solid var(--ln);border-radius:20px;padding:24px;background:var(--bg)}
+.alt .pane{background:var(--bg)}.band:not(.alt) .pane{background:var(--sf)}
+.pane h3{font-size:19px;margin-bottom:8px}.pane p,.pane li{color:var(--mu)}
+.ben{display:grid;gap:16px;margin-top:40px}
+@media(min-width:700px){.ben{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.ben{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bn{display:flex;gap:16px;border:1px solid var(--ln);border-radius:20px;padding:24px;background:var(--sf)}
+.bn .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--rs);display:grid;place-items:center;color:var(--lk)}
+.bn .ic svg{width:24px;height:24px}
+.bn h3{font-size:18px;margin-bottom:4px}.bn p{color:var(--mu);font-size:15px}
+.steps{display:grid;gap:48px;margin-top:48px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start}}
+/* every step's phone is the same size, so the numbers and titles under them line up */
+.step .phone{width:100%;max-width:260px;aspect-ratio:9/17;margin:0 auto 24px}
+.n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--rs);border:1px solid var(--ln);font-weight:600;margin-bottom:12px}
+.step h3{font-size:19px;margin-bottom:6px}.step p{color:var(--mu)}
+.facts{display:grid;gap:16px;margin-top:40px}
+@media(min-width:760px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tag{padding:96px 0;text-align:center}
+.tag p{font-size:clamp(44px,12vw,104px);font-weight:600;line-height:1.05}
+.js .tag span{opacity:.3;transition:opacity .6s var(--e)}.js .tag span.on{opacity:1}.tag .o{color:var(--ac)}
+.faq{margin-top:32px;border-top:1px solid var(--ln)}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:500;font-size:17px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--lk);font-size:22px;line-height:1;transition:transform .3s var(--e)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mu);padding:0 0 20px;max-width:720px}
+.end{text-align:center;border:1px solid var(--ln);border-radius:24px;background:var(--sf);padding:48px 24px}
+.end .h2{margin:0 auto}.end .lead{margin:12px auto 0}.end .cta{justify-content:center}
+footer{border-top:1px solid var(--ln);padding:40px 0 48px;color:var(--mu);font-size:14px}
+footer .logo-svg{height:28px;margin-bottom:16px}
+footer .row2{display:flex;flex-wrap:wrap;gap:16px 24px;margin-bottom:16px}
+footer a{color:var(--mu)}footer a:hover{color:var(--ink)}
+.note{font-size:13px;color:var(--mu);margin-top:24px}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .7s var(--e),transform .7s var(--e)}.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage svg *,.stage .phone{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}.js .tag span{opacity:1}.fa{animation:none}.fb{animation:none;opacity:0}}
+
+.phone.story{aspect-ratio:9/17.5}
+.phone.story .swap,.phone.story .fr{height:100%}
+.fr{position:relative;opacity:0}
+.tap{position:absolute;width:2.6em;height:2.6em;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 .4em rgba(255,255,255,.15);opacity:0;pointer-events:none;font-size:13px}
+.caps{position:absolute;left:24px;bottom:20px;width:calc(40% - 24px);z-index:2}
+.cap{opacity:0;margin:0;font-size:15px;font-weight:500;color:var(--ink);background:rgba(11,15,38,.82);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;line-height:1.35;backdrop-filter:blur(6px)}
+.cn{display:block;color:var(--ac);font-size:12px;font-weight:600;margin-bottom:2px}
+.dots{display:flex;gap:6px;margin-top:10px}.dots i{display:block;height:8px;width:8px;border-radius:9px;background:var(--ln);transition:width .3s}
+.stage{min-height:620px}
+@media(max-width:600px){.stage{min-height:800px}.caps{left:16px;right:16px;width:auto;bottom:16px}.stage .phone.story{width:min(72%,260px)}}
+@media(prefers-reduced-motion:reduce){.fr,.cap,.tap,.dots i{animation:none!important}.fr.f0,.cap.f0{opacity:1}.tap{opacity:0}}
+
+.legal{max-width:760px;margin:0 auto;padding:112px 16px 64px}
+.legal h1{font-size:clamp(28px,6vw,40px);margin-bottom:24px}
+.pol{display:none}
+html[lang=en] .pol[data-l=en]{display:block}html[lang=hi] .pol[data-l=hi]{display:block}html[lang=te] .pol[data-l=te]{display:block}html[lang=ta] .pol[data-l=ta]{display:block}html[lang=kn] .pol[data-l=kn]{display:block}html[lang=mr] .pol[data-l=mr]{display:block}
+.legal article{display:flex;flex-direction:column;gap:20px;color:var(--mu)}
+.legal section{display:flex;flex-direction:column;gap:8px}
+.legal h2{font-size:18px;color:var(--ink);margin:8px 0 0}
+.legal p,.legal li,.legal dd{line-height:1.65}
+.legal ul{margin:0;padding-left:22px;display:grid;gap:6px}
+.legal strong{color:var(--ink);font-weight:600}
+.legal dl{margin:0;display:grid;gap:12px}.legal dt{color:var(--ink);font-weight:500}.legal dd{margin:0}
+.legal a{color:var(--lk)}
+.legal span{overflow-wrap:anywhere}
+.legal article svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.legal article div>div>a{display:inline-flex;align-items:center;margin:4px 12px 4px 0;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--rs);color:var(--ink);text-decoration:none;font-weight:600}
+.site{border:1px solid var(--ln);border-radius:16px;background:var(--sf);padding:20px;margin-bottom:32px}
+.site h2{margin-top:0}
+.legal .apph{font-size:22px;color:var(--ink);margin:0 0 16px}
+.lnav{display:flex;flex-wrap:wrap;gap:12px 20px;border-top:1px solid var(--ln);margin-top:40px;padding-top:24px}
+.lnav a{color:var(--mu)}.lnav a[aria-current]{color:var(--ink);text-decoration:none}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a class="brand" href="/" aria-label="Clozest"><svg class="logo-svg" viewBox="66 66 754 202" aria-hidden="true" focusable="false">
+<defs><linearGradient id="nf" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="180" y2="222"><stop offset="0" stop-color="#18b4ff"/><stop offset=".5" stop-color="#3d5bff"/><stop offset="1" stop-color="#5b21e6"/></linearGradient>
+<mask id="nc" maskUnits="userSpaceOnUse" x="-20" y="-100" width="340" height="380"><rect x="-20" y="-100" width="340" height="380" fill="#fff"/><circle cx="100" cy="100" r="52" fill="#000"/><path d="M100 100 L248.6 -33.8 L320 -33.8 L320 233.8 L248.6 233.8 Z" fill="#000"/></mask></defs>
+<g transform="translate(73.7 114.5) scale(0.63)"><g fill="url(#nf)"><path mask="url(#nc)" d="M100 222 L39.2 166.3 A90 90 0 1 1 160.8 166.3 Z"/><circle cx="152.8" cy="52.5" r="19"/><circle cx="152.8" cy="147.5" r="19"/></g>
+<rect x="67" y="66" width="66" height="7" rx="3.5" fill="#ff7a00"/><g fill="#ff7a00"><rect x="70" y="72" width="12" height="14"/><circle cx="76" cy="86" r="6"/></g><g fill="#ffd2a8"><rect x="82" y="72" width="12" height="14"/><circle cx="88" cy="86" r="6"/></g><g fill="#ff7a00"><rect x="94" y="72" width="12" height="14"/><circle cx="100" cy="86" r="6"/></g><g fill="#ffd2a8"><rect x="106" y="72" width="12" height="14"/><circle cx="112" cy="86" r="6"/></g><g fill="#ff7a00"><rect x="118" y="72" width="12" height="14"/><circle cx="124" cy="86" r="6"/></g>
+<rect x="74" y="94" width="52" height="40" rx="3" fill="#eef0fb"/><rect x="80" y="104" width="15" height="30" rx="2" fill="#0b0f26"/><rect x="101" y="104" width="19" height="13" rx="2" fill="#0b0f26"/></g>
+<path d="M90 251 A47 10 0 0 0 184 251" fill="none" stroke="#ff7a00" stroke-width="6" stroke-linecap="round"/>
+<text x="195" y="230" font-size="150" font-weight="700" textLength="560" lengthAdjust="spacing" fill="#eef0fb" font-family="Poppins, sans-serif">LOZEST</text>
+<g stroke="#ff7a00" stroke-width="7" stroke-linecap="round"><line x1="772" y1="96" x2="776" y2="74"/><line x1="784" y1="104" x2="800" y2="90"/><line x1="790" y1="116" x2="812" y2="114"/></g></svg><span>Partner</span></a><label class="lang"><span class="vh">Language</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option><option value="te" lang="te">తెలుగు</option><option value="ta" lang="ta">தமிழ்</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="mr" lang="mr">मराठी</option></select></label></nav>
+<main id="main" class="legal">
+<h1 data-i="h1">Refunds and cancellation</h1>
+<div class="pol" data-l="en" lang="en"><article><p>Last updated: 3 December 2026</p><section><h2>The monthly subscription</h2><div><p>Customers pay Clozest nothing. Salons pay <strong>₹500 a month</strong> after a free trial of 30 days, through Razorpay (UPI AutoPay, card or netbanking). The month is paid at its start.</p></div></section><section><h2>Cancelling</h2><div><ul><li>Cancel any time: stop Clozest's AutoPay in your UPI app (PhonePe, Google Pay, Paytm…) or with your bank, or write to us and we'll stop it.</li><li>You keep the month already paid; nothing more is charged after you cancel.</li><li>The salon keeps taking online bookings until the end of the month already paid.</li></ul></div></section><section><h2>Refunds</h2><div><p><strong>Subscription payments are not refunded</strong>, including for a month that has already started, whether or not the salon took bookings in it.</p><p>Questions about a payment? Write to <span>support@clozest.in</span> with the salon's name, the date and the amount (see <a href="/contact">Contact</a>).</p></div></section><p>Clozest is operated by Premanshu Jha, a sole proprietor.</p></article></div><div class="pol" data-l="hi" lang="hi"><article><p>नीचे का टेक्स्ट अंग्रेज़ी में है। यही अंग्रेज़ी वाला टेक्स्ट लागू होता है।</p><p>पिछली बार बदला गया: 3 दिसंबर 2026</p><div lang="en"><section><h2>The monthly subscription</h2><div><p>Customers pay Clozest nothing. Salons pay <strong>₹500 a month</strong> after a free trial of 30 days, through Razorpay (UPI AutoPay, card or netbanking). The month is paid at its start.</p></div></section><section><h2>Cancelling</h2><div><ul><li>Cancel any time: stop Clozest's AutoPay in your UPI app (PhonePe, Google Pay, Paytm…) or with your bank, or write to us and we'll stop it.</li><li>You keep the month already paid; nothing more is charged after you cancel.</li><li>The salon keeps taking online bookings until the end of the month already paid.</li></ul></div></section><section><h2>Refunds</h2><div><p><strong>Subscription payments are not refunded</strong>, including for a month that has already started, whether or not the salon took bookings in it.</p><p>Questions about a payment? Write to <span>support@clozest.in</span> with the salon's name, the date and the amount (see <a href="/contact">Contact</a>).</p></div></section></div><p lang="en">Clozest is operated by Premanshu Jha, a sole proprietor.</p></article></div><div class="pol" data-l="te" lang="te"><article><p>కింద ఉన్న టెక్స్ట్ ఇంగ్లీష్‌లో ఉంది. ఈ ఇంగ్లీష్ వెర్షనే వర్తిస్తుంది.</p><p>చివరిగా అప్‌డేట్ చేసింది: 3 డిసెంబర్, 2026</p><div lang="en"><section><h2>The monthly subscription</h2><div><p>Customers pay Clozest nothing. Salons pay <strong>₹500 a month</strong> after a free trial of 30 days, through Razorpay (UPI AutoPay, card or netbanking). The month is paid at its start.</p></div></section><section><h2>Cancelling</h2><div><ul><li>Cancel any time: stop Clozest's AutoPay in your UPI app (PhonePe, Google Pay, Paytm…) or with your bank, or write to us and we'll stop it.</li><li>You keep the month already paid; nothing more is charged after you cancel.</li><li>The salon keeps taking online bookings until the end of the month already paid.</li></ul></div></section><section><h2>Refunds</h2><div><p><strong>Subscription payments are not refunded</strong>, including for a month that has already started, whether or not the salon took bookings in it.</p><p>Questions about a payment? Write to <span>support@clozest.in</span> with the salon's name, the date and the amount (see <a href="/contact">Contact</a>).</p></div></section></div><p lang="en">Clozest is operated by Premanshu Jha, a sole proprietor.</p></article></div><div class="pol" data-l="ta" lang="ta"><article><p>கீழே உள்ள உரை ஆங்கிலத்தில் உள்ளது. இந்த ஆங்கிலப் பதிப்புதான் செல்லுபடியாகும்.</p><p>கடைசியாகப் புதுப்பித்தது: 3 டிசம்பர், 2026</p><div lang="en"><section><h2>The monthly subscription</h2><div><p>Customers pay Clozest nothing. Salons pay <strong>₹500 a month</strong> after a free trial of 30 days, through Razorpay (UPI AutoPay, card or netbanking). The month is paid at its start.</p></div></section><section><h2>Cancelling</h2><div><ul><li>Cancel any time: stop Clozest's AutoPay in your UPI app (PhonePe, Google Pay, Paytm…) or with your bank, or write to us and we'll stop it.</li><li>You keep the month already paid; nothing more is charged after you cancel.</li><li>The salon keeps taking online bookings until the end of the month already paid.</li></ul></div></section><section><h2>Refunds</h2><div><p><strong>Subscription payments are not refunded</strong>, including for a month that has already started, whether or not the salon took bookings in it.</p><p>Questions about a payment? Write to <span>support@clozest.in</span> with the salon's name, the date and the amount (see <a href="/contact">Contact</a>).</p></div></section></div><p lang="en">Clozest is operated by Premanshu Jha, a sole proprietor.</p></article></div><div class="pol" data-l="kn" lang="kn"><article><p>ಕೆಳಗಿನ ಪಠ್ಯ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿದೆ. ಈ ಇಂಗ್ಲಿಷ್ ಆವೃತ್ತಿಯೇ ಅನ್ವಯವಾಗುತ್ತದೆ.</p><p>ಕೊನೆಯ ಬದಲಾವಣೆ: ಡಿಸೆಂಬರ್ 3, 2026</p><div lang="en"><section><h2>The monthly subscription</h2><div><p>Customers pay Clozest nothing. Salons pay <strong>₹500 a month</strong> after a free trial of 30 days, through Razorpay (UPI AutoPay, card or netbanking). The month is paid at its start.</p></div></section><section><h2>Cancelling</h2><div><ul><li>Cancel any time: stop Clozest's AutoPay in your UPI app (PhonePe, Google Pay, Paytm…) or with your bank, or write to us and we'll stop it.</li><li>You keep the month already paid; nothing more is charged after you cancel.</li><li>The salon keeps taking online bookings until the end of the month already paid.</li></ul></div></section><section><h2>Refunds</h2><div><p><strong>Subscription payments are not refunded</strong>, including for a month that has already started, whether or not the salon took bookings in it.</p><p>Questions about a payment? Write to <span>support@clozest.in</span> with the salon's name, the date and the amount (see <a href="/contact">Contact</a>).</p></div></section></div><p lang="en">Clozest is operated by Premanshu Jha, a sole proprietor.</p></article></div><div class="pol" data-l="mr" lang="mr"><article><p>खालील मजकूर इंग्रजीत आहे. हीच इंग्रजी आवृत्ती लागू होते.</p><p>शेवटचा बदल: 3 डिसेंबर, 2026</p><div lang="en"><section><h2>The monthly subscription</h2><div><p>Customers pay Clozest nothing. Salons pay <strong>₹500 a month</strong> after a free trial of 30 days, through Razorpay (UPI AutoPay, card or netbanking). The month is paid at its start.</p></div></section><section><h2>Cancelling</h2><div><ul><li>Cancel any time: stop Clozest's AutoPay in your UPI app (PhonePe, Google Pay, Paytm…) or with your bank, or write to us and we'll stop it.</li><li>You keep the month already paid; nothing more is charged after you cancel.</li><li>The salon keeps taking online bookings until the end of the month already paid.</li></ul></div></section><section><h2>Refunds</h2><div><p><strong>Subscription payments are not refunded</strong>, including for a month that has already started, whether or not the salon took bookings in it.</p><p>Questions about a payment? Write to <span>support@clozest.in</span> with the salon's name, the date and the amount (see <a href="/contact">Contact</a>).</p></div></section></div><p lang="en">Clozest is operated by Premanshu Jha, a sole proprietor.</p></article></div>
+<nav class="lnav" aria-label="Policies"><a href="/privacy" data-i="nav_privacy">Privacy policy</a><a href="/terms" data-i="nav_terms">Terms of service</a><a href="/refunds" aria-current="page" data-i="nav_refunds">Refunds and cancellation</a><a href="/delivery" data-i="nav_delivery">Shipping and delivery</a><a href="/contact" data-i="nav_contact">Contact us</a><a href="/">Clozest Partner</a></nav>
+</main>
+<script>
+{
+const T={"hi": {"_title": "रिफ़ंड और कैंसल करना · Clozest", "nav_privacy": "प्राइवेसी पॉलिसी", "nav_terms": "सेवा की शर्तें", "nav_refunds": "रिफ़ंड और कैंसल करना", "nav_delivery": "शिपिंग और डिलीवरी", "nav_contact": "हमसे संपर्क करें", "h1": "रिफ़ंड और कैंसल करना"}, "te": {"_title": "రిఫండ్‌లు, క్యాన్సిలేషన్ · Clozest", "nav_privacy": "ప్రైవసీ పాలసీ", "nav_terms": "సర్వీస్ నిబంధనలు", "nav_refunds": "రిఫండ్‌లు, క్యాన్సిలేషన్", "nav_delivery": "షిప్పింగ్, డెలివరీ", "nav_contact": "మమ్మల్ని సంప్రదించండి", "h1": "రిఫండ్‌లు, క్యాన్సిలేషన్"}, "ta": {"_title": "ரீஃபண்ட் மற்றும் ரத்து · Clozest", "nav_privacy": "பிரைவசி பாலிசி", "nav_terms": "சேவை விதிமுறைகள்", "nav_refunds": "ரீஃபண்ட் மற்றும் ரத்து", "nav_delivery": "ஷிப்பிங் மற்றும் டெலிவரி", "nav_contact": "எங்களைத் தொடர்புகொள்ளுங்கள்", "h1": "ரீஃபண்ட் மற்றும் ரத்து"}, "kn": {"_title": "ರೀಫಂಡ್ ಮತ್ತು ರದ್ದತಿ · Clozest", "nav_privacy": "ಪ್ರೈವಸಿ ಪಾಲಿಸಿ", "nav_terms": "ಸೇವಾ ನಿಯಮಗಳು", "nav_refunds": "ರೀಫಂಡ್ ಮತ್ತು ರದ್ದತಿ", "nav_delivery": "ಶಿಪ್ಪಿಂಗ್ ಮತ್ತು ಡೆಲಿವರಿ", "nav_contact": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ", "h1": "ರೀಫಂಡ್ ಮತ್ತು ರದ್ದತಿ"}, "mr": {"_title": "रिफंड आणि रद्द करणे · Clozest", "nav_privacy": "प्रायव्हसी पॉलिसी", "nav_terms": "सेवेच्या अटी", "nav_refunds": "रिफंड आणि रद्द करणे", "nav_delivery": "शिपिंग आणि डिलिव्हरी", "nav_contact": "आमच्याशी संपर्क करा", "h1": "रिफंड आणि रद्द करणे"}};
+
+const EN={};document.querySelectorAll('[data-i]').forEach(e=>{if(!(e.dataset.i in EN))EN[e.dataset.i]=e.textContent});
+const ENA={};document.querySelectorAll('[data-ia]').forEach(e=>{ENA[e.dataset.ia]=e.getAttribute('aria-label')});
+const TITLE=document.title;
+function setLang(l){
+  const d=l==='en'?EN:T[l];
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=d[e.dataset.i]??EN[e.dataset.i];if(v!=null)e.textContent=v});
+  document.querySelectorAll('[data-ia]').forEach(e=>{const v=(l==='en'?null:T[l][e.dataset.ia])??ENA[e.dataset.ia];e.setAttribute('aria-label',v)});
+  document.title=l==='en'?TITLE:(T[l]._title||TITLE);
+  document.documentElement.lang=l;
+  const sel=document.getElementById('lang');if(sel)sel.value=l;
+  try{localStorage.setItem('clozest.lang',l)}catch(_){}
+}
+document.getElementById('lang').addEventListener('change',e=>setLang(e.target.value));
+let saved='en';try{saved=localStorage.getItem('clozest.lang')||'en'}catch(_){}
+if(saved!=='en'&&T[saved])setLang(saved);
+// No Play Store listing yet: the button is shown and does nothing until it exists (decided)
+document.querySelectorAll('.dl').forEach(b=>b.addEventListener('click',e=>e.preventDefault()));
+const rev=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rev.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(x=>rev.observe(x));
+const words=[...document.querySelectorAll('.tag span')];
+const light=()=>{const vh=innerHeight;words.forEach(w=>w.classList.toggle('on',w.getBoundingClientRect().top<vh*.75))};
+addEventListener('scroll',light,{passive:true});light();
+}
+</script>
+</body>
+</html>
