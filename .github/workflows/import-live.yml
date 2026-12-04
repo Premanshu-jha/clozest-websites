@@ -1,0 +1,24 @@
+# One-time: copies the live Pages sites into this repo on the import branch (removed once the import is merged).
+name: Import the live sites
+on:
+  push:
+    branches: [import-live]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/import_live.py
+      - name: Commit the imported files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add customer partner import-report.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Import the live sites as served by Cloudflare Pages (import-report.json: SHA-256 and headers)"
+          git push
