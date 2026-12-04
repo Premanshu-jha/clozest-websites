@@ -16,3 +16,31 @@ change a policy in the app first, then here, word for word.
 - **3 Dec 2026:** both sites uploaded to Pages by hand (no repo).
 - **4 Dec 2026:** imported into this repo exactly as served (`docs/import_live.py`; `docs/import-report.json` has
   every file's SHA-256 and the headers Pages sent). Fonts are Fontsource 5.3.0, byte for byte.
+
+## Checks and deploys (`.github/workflows/sites.yml`)
+
+- **Every PR and push:** `scripts/check_sites.py` fails on a link (href, src, srcset, CSS url()) that either site
+  wouldn't answer with a file, a `_redirects` line Pages wouldn't accept or whose target has no file, and an
+  `assetlinks.json` that is invalid, lacks the test APK key's fingerprint, or that a `_redirects` rule would hide.
+  `scripts/check_policy_text.py` fails unless each privacy page carries the app's `privacy.json` (main) word for word
+  in all six languages, with the app's date.
+- **Deploys: Cloudflare pulls this repo** (Pages' Git integration, Cloudflare's GitHub app): a merge to `main` deploys
+  `customer/` to the `clozest` project and `partner/` to `clozest-partner`; any other branch gets a preview at
+  `<branch>.clozest.pages.dev` (slashes and other characters become hyphens). No API token exists anywhere, so none
+  can leak. `main` takes only a PR whose checks passed (branch protection).
+- **Undo a deploy:** Cloudflare dashboard › Workers & Pages › the project › Deployments › an earlier one › Rollback.
+- **After changing a policy in an app:** update the site's page to the same words (the check names what differs).
+
+## What each site has beyond its pages
+
+- **`/.well-known/assetlinks.json`** (both): lets Android open `clozest.in` links in the Clozest app and
+  `partner.clozest.in` links in Clozest Partner (both apps claim their whole site in AndroidManifest). It lists the
+  test APK's key (the `ANDROID_DEBUG_KEYSTORE_BASE64` secret in both app repos, fingerprint
+  `E1:A2:BD:B4:…:68:1B:EE:E5`). Add the upload key's and Google Play's signing key's fingerprints when the apps go on
+  Play (Play Console › App integrity): one more line each, no app update needed.
+- **`/salons/*` (customer):** the link a salon shares and its poster's QR (`salonLink()` in the partner app). Pages
+  answers with the 404 page's words ("Open this in the Clozest app…") but status 200 (`customer/_redirects`), so a
+  printed poster never lands on an error. With the app installed, Android opens the app instead.
+- **`/about` (both):** the apps' old first page; sends to the home page, which carries the About content.
+- **`/icon-512.png` (partner):** the partner app's own icon (`public/icon-512.png`, same bytes); Razorpay's checkout
+  shows it as the logo (`SUBSCRIPTIONS_LOGO_URL` in the backend).

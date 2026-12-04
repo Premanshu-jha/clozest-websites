@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.clozest.partner",
+      "sha256_cert_fingerprints": [
+        "E1:A2:BD:B4:23:36:87:43:FD:93:F8:2F:B0:BC:C9:38:E2:5C:71:11:14:DB:85:68:DF:71:3F:B5:68:1B:EE:E5"
+      ]
+    }
+  }
+]
