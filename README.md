@@ -27,7 +27,8 @@ change a policy in the app first, then here, word for word.
 - **Deploys: Cloudflare pulls this repo** (Pages' Git integration, Cloudflare's GitHub app): a merge to `main` deploys
   `customer/` to the `clozest` project and `partner/` to `clozest-partner`; any other branch gets a preview at
   `<branch>.clozest.pages.dev` (slashes and other characters become hyphens). No API token exists anywhere, so none
-  can leak. `main` takes only a PR whose checks passed (branch protection).
+  can leak. `main` takes only a PR whose `check` passed on the latest `main`; nobody can bypass it, admins included,
+  and force-pushes and deleting `main` are blocked (branch protection).
 - **Undo a deploy:** Cloudflare dashboard › Workers & Pages › the project › Deployments › an earlier one › Rollback.
 - **After changing a policy in an app:** update the site's page to the same words (the check names what differs).
 
