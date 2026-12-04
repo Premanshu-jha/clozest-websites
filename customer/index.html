@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clozest: see free times at salons near you and book one</title>
+<meta name="description" content="See the salons within 2 km of you, how busy they are today, their prices and offers. Book a time and show your code at the salon. Free for customers.">
+<meta property="og:title" content="Clozest: see free times at salons near you and book one">
+<meta property="og:description" content="Salons near you, how busy they are today, and a time booked in a few taps. Free for customers.">
+<meta name="theme-color" content="#0b0f26">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><title>Clozest</title><defs><linearGradient id='f' gradientUnits='userSpaceOnUse' x1='20' y1='10' x2='180' y2='222'><stop offset='0' stop-color='%2318b4ff'/><stop offset='0.5' stop-color='%233d5bff'/><stop offset='1' stop-color='%235b21e6'/></linearGradient><mask id='c' maskUnits='userSpaceOnUse' x='-20' y='-100' width='340' height='380'><rect x='-20' y='-100' width='340' height='380' fill='%23fff'/><circle cx='100' cy='100' r='52' fill='%23000'/><path d='M100 100 L248.6 -33.8 L320 -33.8 L320 233.8 L248.6 233.8 Z' fill='%23000'/></mask></defs><rect width='512' height='512' rx='112' fill='%230b0f26'/><g transform='translate(86 58.8) scale(1.7)'><g fill='url(%23f)'><path mask='url(%23c)' d='M100 222 L39.2 166.3 A90 90 0 1 1 160.8 166.3 Z'/><circle cx='152.8' cy='52.5' r='19'/><circle cx='152.8' cy='147.5' r='19'/></g><rect x='67' y='66' width='66' height='7' rx='3.5' fill='%23ff7a00'/><g fill='%23ff7a00'><rect x='70' y='72' width='12' height='14'/><circle cx='76' cy='86' r='6'/><rect x='94' y='72' width='12' height='14'/><circle cx='100' cy='86' r='6'/><rect x='118' y='72' width='12' height='14'/><circle cx='124' cy='86' r='6'/></g><g fill='%23ffd2a8'><rect x='82' y='72' width='12' height='14'/><circle cx='88' cy='86' r='6'/><rect x='106' y='72' width='12' height='14'/><circle cx='112' cy='86' r='6'/></g><rect x='74' y='94' width='52' height='40' rx='3' fill='%23ffffff'/><rect x='80' y='104' width='15' height='30' rx='2' fill='%230b0f26'/><rect x='101' y='104' width='19' height='13' rx='2' fill='%230b0f26'/></g></svg>">
+
+<style>@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/poppins-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/poppins-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/poppins-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/poppins-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/poppins-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/poppins-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src:url(/fonts/poppins-latin-ext-700-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src:url(/fonts/poppins-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/noto-sans-devanagari-devanagari-500-normal.woff2) format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Noto Sans Telugu';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/noto-sans-telugu-telugu-400-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Telugu';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/noto-sans-telugu-telugu-500-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Telugu';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/noto-sans-telugu-telugu-600-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/noto-sans-tamil-tamil-400-normal.woff2) format('woff2');
+  unicode-range: U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/noto-sans-tamil-tamil-500-normal.woff2) format('woff2');
+  unicode-range: U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/noto-sans-tamil-tamil-600-normal.woff2) format('woff2');
+  unicode-range: U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Kannada';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(/fonts/noto-sans-kannada-kannada-400-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C80-0CF3,U+1CD0,U+1CD2-1CD3,U+1CDA,U+1CF2,U+1CF4,U+200C-200D,U+20B9,U+25CC,U+A830-A835;
+}
+@font-face {
+  font-family: 'Noto Sans Kannada';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(/fonts/noto-sans-kannada-kannada-500-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C80-0CF3,U+1CD0,U+1CD2-1CD3,U+1CDA,U+1CF2,U+1CF4,U+200C-200D,U+20B9,U+25CC,U+A830-A835;
+}
+@font-face {
+  font-family: 'Noto Sans Kannada';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src:url(/fonts/noto-sans-kannada-kannada-600-normal.woff2) format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0C80-0CF3,U+1CD0,U+1CD2-1CD3,U+1CDA,U+1CF2,U+1CF4,U+200C-200D,U+20B9,U+25CC,U+A830-A835;
+}
+/* VOICE: plain, warm, local; says only what the apps really do
+   IDEA: the app itself, shown honestly: its real screens, its real words, its real logo
+   PICTURE: an evening street (customers) or a salon at work (owners), with the app's screens in phone frames
+   COLOUR and TYPE: the apps' own navy tokens, brand blue for the one action, orange accents; Poppins
+   LAYOUT: mobile first, one column; hero, problem, benefits, steps with screens, facts, tagline, questions, final call */
+:root{--bg:#0b0f26;--sf:#121736;--rs:#1a2048;--ln:#2a3166;--ink:#eef0fb;--mu:#a9aed6;--br:#3d5bff;--bd:#5b21e6;--lk:#8c9cff;--ac:#ff8a1f;--gd:#3ddc97;--wn:#fbbf24;--bad:#ff7b7b;--e:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+html[lang=hi] body{font-family:Poppins,"Noto Sans Devanagari",sans-serif}
+html[lang=te] body{font-family:Poppins,"Noto Sans Telugu",sans-serif}
+html[lang=mr] body{font-family:Poppins,"Noto Sans Devanagari",sans-serif}
+html[lang=ta] body{font-family:Poppins,"Noto Sans Tamil",sans-serif}
+html[lang=kn] body{font-family:Poppins,"Noto Sans Kannada",sans-serif}
+a{color:var(--lk)}
+h1,h2,h3{font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.skip{position:absolute;left:-999px;top:8px;background:var(--br);color:#fff;padding:8px 12px;border-radius:8px;z-index:99}.skip:focus{left:16px}
+:focus-visible{outline:2px solid var(--lk);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.band{padding:64px 0}.alt{background:var(--sf)}
+@media(min-width:900px){.band{padding:96px 0}}
+.nav{position:fixed;top:12px;left:12px;right:12px;z-index:20;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border:1px solid var(--ln);border-radius:16px;background:rgba(18,23,54,.82);backdrop-filter:blur(12px);max-width:1160px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--mu);font-size:14px;font-weight:500}
+.logo-svg{height:30px;width:auto;display:block}
+.links{display:none;gap:24px;margin-left:auto}
+.links a{color:var(--mu);text-decoration:none;font-size:15px;transition:color .3s var(--e)}.links a:hover{color:var(--ink)}
+.lang{margin-left:auto;position:relative;display:flex;align-items:center;border:1px solid var(--ln);border-radius:10px;background:var(--rs);color:var(--mu)}
+.lang svg{position:absolute;left:10px;width:16px;height:16px;pointer-events:none}
+.lang select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;min-height:40px;padding:8px 28px 8px 32px;cursor:pointer;border-radius:10px}
+.lang::after{content:"▾";position:absolute;right:10px;font-size:12px;pointer-events:none}
+.lang select:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
+.lang option{background:var(--sf);color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:960px){.links{display:flex}.lang{margin-left:0}.nav>.lang:last-child{margin-left:auto}}
+@media(max-width:560px){.brand span{display:none}}
+@media(max-width:430px){.nav .dl{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:48px;padding:8px 20px;border-radius:12px;border:1px solid transparent;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:filter .3s var(--e),transform .3s var(--e),background .3s var(--e)}
+.btn.pri{background:linear-gradient(90deg,var(--br),var(--bd));color:#fff;box-shadow:0 8px 24px rgba(61,91,255,.25)}.btn.pri:hover{filter:brightness(1.1)}.btn.pri:active{transform:scale(.98)}
+.btn.sec{background:var(--rs);color:var(--ink);border-color:var(--ln)}.btn.sec:hover{background:var(--ln)}
+.btn svg{width:20px;height:20px;flex:none}.btn{white-space:nowrap}@media(max-width:600px){.cta .btn{white-space:normal;text-align:center;max-width:100%}}
+.nav .btn{min-height:40px;padding:8px 12px;font-size:15px}
+.soon{display:block;font-size:13px;color:var(--mu);margin-top:8px}
+.hero{padding:112px 0 56px}
+.hero .grid{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero{padding:144px 0 88px}.hero .grid{grid-template-columns:1fr 1fr}}
+.h1{font-size:clamp(34px,8vw,54px);max-width:680px;background:linear-gradient(180deg,#fff,var(--mu));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.sub{font-size:18px;color:var(--mu);max-width:560px;margin-top:16px}
+.cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.proof{display:flex;align-items:flex-start;gap:8px;margin-top:24px;font-size:14px;color:var(--mu)}
+.proof svg{flex:none;width:20px;height:20px;color:var(--gd);margin-top:1px}
+.stage{position:relative;border-radius:24px;border:1px solid var(--ln);background:var(--sf);overflow:hidden;min-height:440px}
+.stage>svg{position:absolute;left:0;top:0;width:62%;height:100%}
+.stage .phone{position:absolute;right:5%;top:32px;width:min(58%,270px)}
+@media(max-width:600px){.stage{min-height:600px}.stage>svg{width:100%;height:240px}.stage .phone{top:190px;left:50%;right:auto;transform:translateX(-50%);width:min(78%,280px)}}
+/* the app's screens, drawn: sizes in em so the whole screen scales with the phone */
+.phone{container-type:inline-size;border-radius:2.2em;border:6px solid #262d5c;background:var(--bg);box-shadow:0 24px 48px rgba(0,0,0,.45);overflow:hidden;line-height:1.35}
+.scr{font-size:clamp(9px,4.4cqw,13px);padding:.9em .8em 1em;display:flex;flex-direction:column;gap:.6em;height:100%}
+.sb{display:flex;justify-content:space-between;color:var(--mu);font-size:.82em;padding:0 .3em}
+.hd{display:flex;align-items:center;gap:.5em;font-family:Poppins;font-weight:600;font-size:1.15em;padding:0 .2em}
+.hd .bk{color:var(--mu);font-weight:400}
+.mu{color:var(--mu)}.sm{font-size:.86em}.xs{font-size:.78em}.b{font-weight:600}.lk{color:var(--lk)}.acc{color:var(--ac)}.gd{color:var(--gd)}.wn{color:var(--wn)}.rd{color:var(--bad)}
+.c{background:var(--sf);border:1px solid var(--ln);border-radius:1.1em;padding:.75em}
+.sc{display:flex;gap:.7em}
+.ph{flex:none;width:4.4em;height:4.4em;border-radius:.8em;overflow:hidden;background:var(--rs)}
+.ph svg{width:100%;height:100%;display:block}
+.col{display:flex;flex-direction:column;gap:.25em;flex:1}
+.row{display:flex;justify-content:space-between;gap:.5em;align-items:flex-start}.row>.acc,.row>.mu{flex:none;white-space:nowrap}
+.dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:currentColor;margin-right:.3em;vertical-align:.05em}
+.pill{display:inline-block;border-radius:999px;padding:0 .6em;font-size:.78em;font-weight:600}
+.p-off{background:rgba(255,138,31,.15);color:var(--ac)}
+.p-lic{border:1px solid var(--gd);color:var(--gd);font-weight:500}
+.p-bk{background:rgba(61,91,255,.15);color:var(--lk)}.p-in{background:rgba(61,227,151,.15);color:var(--gd)}.p-ns{background:rgba(251,191,36,.15);color:var(--wn)}
+.pb{background:linear-gradient(90deg,var(--br),var(--bd));color:#fff;border-radius:.9em;text-align:center;padding:.75em;font-weight:600}
+.ob{border:1px solid var(--ln);background:var(--rs);border-radius:.9em;text-align:center;padding:.6em;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.4em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:.4em}.ob.q{background:none;border-color:var(--br);color:var(--lk)}.ob.q .si{color:var(--lk)}.si.w{color:#fff}
+.si{width:1.4em;height:1.4em;flex:none;color:var(--lk)}
+.svc{display:flex;align-items:center;gap:.6em;border:1px solid var(--ln);border-radius:.9em;padding:.6em .7em;background:var(--sf)}
+.svc.on{border-color:var(--br);background:rgba(61,91,255,.1)}
+.cb{width:1.1em;height:1.1em;border-radius:.3em;border:1.5px solid var(--mu);flex:none}
+.svc.on .cb{background:var(--br);border-color:var(--br)}
+.chips{display:flex;gap:.4em;overflow:hidden}
+.ch{flex:none;border:1px solid var(--ln);border-radius:.8em;padding:.35em .7em;font-size:.86em;background:var(--sf)}
+.ch.on{background:var(--br);border-color:var(--br);color:#fff;font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em}
+.sl{border:1px solid var(--ln);border-radius:.8em;padding:.35em .2em;text-align:center;background:var(--sf);font-size:.86em;line-height:1.2}
+.sl small{display:block;color:var(--mu);font-size:.82em}
+.sl.on{background:var(--br);border-color:var(--br)}.sl.on small{color:#e0e5ff}
+.foot{margin-top:auto;border-top:1px solid var(--ln);padding-top:.6em;display:flex;flex-direction:column;gap:.5em}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:2.6em;font-weight:700;letter-spacing:.3em;text-align:center;padding-left:.3em}
+.ban{border:1px solid rgba(61,220,151,.5);background:rgba(61,220,151,.1);border-radius:.9em;padding:.55em .7em;color:var(--gd);font-weight:500}
+.ap{display:flex;gap:.6em;border:1px solid var(--ln);border-radius:1.1em;padding:.65em;background:var(--sf)}
+.ap .t{width:4.6em;flex:none;white-space:nowrap}.ap .t b{display:block}
+.ap.warn{border-color:rgba(251,191,36,.6)}
+.icons{display:flex;gap:.3em;color:var(--mu)}.icons .si{color:var(--mu)}.icons .si{width:1.2em;height:1.2em}
+.bar{height:.45em;border-radius:999px;background:var(--rs);overflow:hidden}.bar i{display:block;height:100%;background:var(--br)}
+.swap{display:grid}.swap>*{grid-area:1/1}
+.fa{animation:fa 6s infinite}.fb{animation:fa 6s -3s infinite}
+@keyframes fa{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
+.stage svg *{transform-box:fill-box}
+.bob{animation:bob 2.4s var(--e) infinite;transform-origin:center bottom}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.shadow{animation:sh 2.4s var(--e) infinite;transform-origin:center}
+@keyframes sh{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(.7);opacity:.2}}
+.ring{transform-origin:center;opacity:0;animation:ring 2.4s ease-out infinite}.ring.r2{animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.tw{animation:tw 5s ease-in-out infinite}.tw.t2{animation-delay:1.7s}.tw.t3{animation-delay:3.1s}
+@keyframes tw{0%,80%,100%{opacity:1}88%{opacity:.15}}
+.glow{animation:gl 3s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:.7}50%{opacity:1}}
+.beam{animation:gl 4s ease-in-out infinite}.beam.b2{animation-delay:2s}
+.sway{animation:sway 3.2s ease-in-out infinite;transform-origin:center bottom}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+.sign{animation:gl 2.6s ease-in-out infinite}
+.stage .phone{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.owner{display:inline-flex;gap:8px;align-items:center;margin-top:20px;padding:8px 14px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;min-height:44px;transition:border-color .3s var(--e),background .3s var(--e)}.owner:hover{border-color:var(--ac);background:var(--rs)}.owner .oi{width:18px;height:18px;color:var(--ac);flex:none}
+.collab{display:grid;gap:32px;border:1px solid var(--ln);border-radius:24px;padding:32px 24px;background:linear-gradient(135deg,rgba(61,91,255,.14),rgba(91,33,230,.08) 50%,rgba(255,138,31,.08));position:relative;overflow:hidden}
+.collab::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(rgba(255,138,31,.25),transparent 70%);pointer-events:none}
+@media(min-width:900px){.collab{grid-template-columns:1.2fr 1fr;padding:48px;align-items:center}}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pts li{display:flex;flex-direction:column;gap:2px;border:1px solid var(--ln);border-radius:16px;padding:16px;background:rgba(11,15,38,.6);color:var(--mu)}
+.pts b{color:var(--ink);font-weight:600}
+.kick{color:var(--ac);font-weight:500;font-size:15px;margin-bottom:8px}
+.h2{font-size:clamp(28px,6vw,40px);max-width:680px}
+.lead{color:var(--mu);font-size:17px;max-width:640px;margin-top:12px}
+.two{display:grid;gap:24px;margin-top:40px}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.pane{border:1px solid var(--ln);border-radius:20px;padding:24px;background:var(--bg)}
+.alt .pane{background:var(--bg)}.band:not(.alt) .pane{background:var(--sf)}
+.pane h3{font-size:19px;margin-bottom:8px}.pane p,.pane li{color:var(--mu)}
+.ben{display:grid;gap:16px;margin-top:40px}
+@media(min-width:700px){.ben{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.ben{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bn{display:flex;gap:16px;border:1px solid var(--ln);border-radius:20px;padding:24px;background:var(--sf)}
+.bn .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--rs);display:grid;place-items:center;color:var(--lk)}
+.bn .ic svg{width:24px;height:24px}
+.bn h3{font-size:18px;margin-bottom:4px}.bn p{color:var(--mu);font-size:15px}
+.steps{display:grid;gap:48px;margin-top:48px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start}}
+/* every step's phone is the same size, so the numbers and titles under them line up */
+.step .phone{width:100%;max-width:260px;aspect-ratio:9/17;margin:0 auto 24px}
+.n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--rs);border:1px solid var(--ln);font-weight:600;margin-bottom:12px}
+.step h3{font-size:19px;margin-bottom:6px}.step p{color:var(--mu)}
+.facts{display:grid;gap:16px;margin-top:40px}
+@media(min-width:760px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tag{padding:96px 0;text-align:center}
+.tag p{font-size:clamp(44px,12vw,104px);font-weight:600;line-height:1.05}
+.js .tag span{opacity:.3;transition:opacity .6s var(--e)}.js .tag span.on{opacity:1}.tag .o{color:var(--ac)}
+.faq{margin-top:32px;border-top:1px solid var(--ln)}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:500;font-size:17px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--lk);font-size:22px;line-height:1;transition:transform .3s var(--e)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mu);padding:0 0 20px;max-width:720px}
+.end{text-align:center;border:1px solid var(--ln);border-radius:24px;background:var(--sf);padding:48px 24px}
+.end .h2{margin:0 auto}.end .lead{margin:12px auto 0}.end .cta{justify-content:center}
+footer{border-top:1px solid var(--ln);padding:40px 0 48px;color:var(--mu);font-size:14px}
+footer .logo-svg{height:28px;margin-bottom:16px}
+footer .row2{display:flex;flex-wrap:wrap;gap:16px 24px;margin-bottom:16px}
+footer a{color:var(--mu)}footer a:hover{color:var(--ink)}
+.note{font-size:13px;color:var(--mu);margin-top:24px}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .7s var(--e),transform .7s var(--e)}.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage svg *,.stage .phone{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}.js .tag span{opacity:1}.fa{animation:none}.fb{animation:none;opacity:0}}
+
+.phone.story{aspect-ratio:9/17.5}
+.phone.story .swap,.phone.story .fr{height:100%}
+.fr{position:relative;opacity:0}
+.tap{position:absolute;width:2.6em;height:2.6em;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 .4em rgba(255,255,255,.15);opacity:0;pointer-events:none;font-size:13px}
+.caps{position:absolute;left:24px;bottom:20px;width:calc(40% - 24px);z-index:2}
+.cap{opacity:0;margin:0;font-size:15px;font-weight:500;color:var(--ink);background:rgba(11,15,38,.82);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;line-height:1.35;backdrop-filter:blur(6px)}
+.cn{display:block;color:var(--ac);font-size:12px;font-weight:600;margin-bottom:2px}
+.dots{display:flex;gap:6px;margin-top:10px}.dots i{display:block;height:8px;width:8px;border-radius:9px;background:var(--ln);transition:width .3s}
+.stage{min-height:620px}
+@media(max-width:600px){.stage{min-height:800px}.caps{left:16px;right:16px;width:auto;bottom:16px}.stage .phone.story{width:min(72%,260px)}}
+@media(prefers-reduced-motion:reduce){.fr,.cap,.tap,.dots i{animation:none!important}.fr.f0,.cap.f0{opacity:1}.tap{opacity:0}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-i="skip">Skip to content</span></a>
+<nav class="nav" aria-label="Main">
+<a class="brand" href="#top" aria-label="Clozest"><svg class="logo-svg" viewBox="66 66 754 202" aria-hidden="true" focusable="false">
+<defs><linearGradient id="nf" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="180" y2="222"><stop offset="0" stop-color="#18b4ff"/><stop offset=".5" stop-color="#3d5bff"/><stop offset="1" stop-color="#5b21e6"/></linearGradient>
+<mask id="nc" maskUnits="userSpaceOnUse" x="-20" y="-100" width="340" height="380"><rect x="-20" y="-100" width="340" height="380" fill="#fff"/><circle cx="100" cy="100" r="52" fill="#000"/><path d="M100 100 L248.6 -33.8 L320 -33.8 L320 233.8 L248.6 233.8 Z" fill="#000"/></mask></defs>
+<g transform="translate(73.7 114.5) scale(0.63)"><g fill="url(#nf)"><path mask="url(#nc)" d="M100 222 L39.2 166.3 A90 90 0 1 1 160.8 166.3 Z"/><circle cx="152.8" cy="52.5" r="19"/><circle cx="152.8" cy="147.5" r="19"/></g>
+<rect x="67" y="66" width="66" height="7" rx="3.5" fill="#ff7a00"/><g fill="#ff7a00"><rect x="70" y="72" width="12" height="14"/><circle cx="76" cy="86" r="6"/></g><g fill="#ffd2a8"><rect x="82" y="72" width="12" height="14"/><circle cx="88" cy="86" r="6"/></g><g fill="#ff7a00"><rect x="94" y="72" width="12" height="14"/><circle cx="100" cy="86" r="6"/></g><g fill="#ffd2a8"><rect x="106" y="72" width="12" height="14"/><circle cx="112" cy="86" r="6"/></g><g fill="#ff7a00"><rect x="118" y="72" width="12" height="14"/><circle cx="124" cy="86" r="6"/></g>
+<rect x="74" y="94" width="52" height="40" rx="3" fill="#eef0fb"/><rect x="80" y="104" width="15" height="30" rx="2" fill="#0b0f26"/><rect x="101" y="104" width="19" height="13" rx="2" fill="#0b0f26"/></g>
+<path d="M90 251 A47 10 0 0 0 184 251" fill="none" stroke="#ff7a00" stroke-width="6" stroke-linecap="round"/>
+<text x="195" y="230" font-size="150" font-weight="700" textLength="560" lengthAdjust="spacing" fill="#eef0fb" font-family="Poppins, sans-serif">LOZEST</text>
+<g stroke="#ff7a00" stroke-width="7" stroke-linecap="round"><line x1="772" y1="96" x2="776" y2="74"/><line x1="784" y1="104" x2="800" y2="90"/><line x1="790" y1="116" x2="812" y2="114"/></g></svg></a>
+<div class="links"><a href="#how"><span data-i="nHow">How it works</span></a><a href="#rules"><span data-i="nRules">Good to know</span></a><a href="#faq"><span data-i="nFaq">Questions</span></a><a href="#partners"><span data-i="nPart">Partner with us</span></a></div>
+<label class="lang"><span class="vh">Language</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option><option value="te" lang="te">తెలుగు</option><option value="ta" lang="ta">தமிழ்</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="mr" lang="mr">मराठी</option></select></label>
+<a class="btn pri dl" href="#get"><span data-i="nDl">Download</span></a>
+</nav>
+<main id="main">
+<section class="hero" id="top"><div class="wrap grid">
+<div>
+<h1 class="h1" data-i="heroH">You book your movie seat. Why still queue for your haircut?</h1>
+<p class="sub" data-i="heroS">You visit a salon far more often than a cinema. Pick the salon, your services and a free time on your phone, walk in at your time and show your code. The price and the time are clear before you leave home.</p>
+<div class="cta"><div><a class="btn pri dl" href="#get"><span data-i="heroDl">Download the app</span></a><span class="soon" data-i="soon1">Coming soon on Google Play</span></div>
+<a class="btn sec" href="#how"><span data-i="heroHow">See how it works</span></a></div>
+<p class="proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="heroProof">The Clozest field team visits and checks every salon before it goes live.</span></p>
+<a class="owner" href="#partners"><svg class="oi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg><span data-i="heroOwn">Own a salon? Partner with us</span></a>
+</div>
+<div class="stage"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2048"/><stop offset="1" stop-color="#2a1f5e"/></linearGradient>
+          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a1f" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></linearGradient>
+          <g id="win"><rect width="14" height="16" rx="2" fill="#ffd27a" opacity=".85"/></g>
+        </defs>
+        <rect width="500" height="400" fill="url(#sky)"/>
+        <circle cx="410" cy="70" r="26" fill="#eef0fb" opacity=".12"/>
+        <g fill="#161c45"><rect x="0" y="120" width="70" height="200"/><rect x="60" y="90" width="60" height="230"/><rect x="300" y="100" width="80" height="220"/><rect x="420" y="130" width="90" height="190"/></g>
+        <g opacity=".7"><use class="tw" href="#win" x="20" y="140"/><use href="#win" x="80" y="110"/><use class="tw t2" href="#win" x="80" y="140"/><use href="#win" x="320" y="120"/><use class="tw t3" href="#win" x="350" y="150"/><use href="#win" x="440" y="150"/></g>
+        <g>
+          <rect x="110" y="170" width="110" height="150" fill="#232a63"/><rect x="110" y="170" width="110" height="22" fill="#3d5bff"/>
+          <rect x="124" y="210" width="34" height="50" rx="3" fill="#ffd27a" opacity=".8"/><rect x="170" y="210" width="38" height="110" rx="3" fill="#121736"/>
+          <rect x="220" y="150" width="100" height="170" fill="#2b2470"/><rect x="220" y="150" width="100" height="24" fill="#5b21e6"/>
+          <rect x="232" y="196" width="76" height="48" rx="4" fill="#ffd27a" opacity=".9"/><rect x="250" y="256" width="40" height="64" rx="3" fill="#121736"/>
+          <path d="M226 174h88l-8 14h-72z" fill="#ff8a1f" opacity=".9"/>
+        </g>
+        <rect x="0" y="320" width="500" height="80" fill="#0f1433"/><rect x="0" y="352" width="500" height="4" fill="#2a3166"/>
+        <g fill="#2a3166"><rect x="20" y="368" width="40" height="3"/><rect x="110" y="368" width="40" height="3"/><rect x="200" y="368" width="40" height="3"/><rect x="290" y="368" width="40" height="3"/></g>
+        <ellipse class="glow" cx="270" cy="322" rx="70" ry="8" fill="url(#glow)"/>
+        <g transform="translate(270 92)">
+          <ellipse class="ring" cx="0" cy="58" rx="16" ry="5" fill="none" stroke="#ff8a1f" stroke-width="2"/><ellipse class="ring r2" cx="0" cy="58" rx="16" ry="5" fill="none" stroke="#ff8a1f" stroke-width="2"/>
+          <ellipse class="shadow" cx="0" cy="58" rx="14" ry="4" fill="#000" opacity=".35"/><g class="bob">
+          <path d="M0-30a22 22 0 0 0-22 22c0 17 22 46 22 46s22-29 22-46A22 22 0 0 0 0-30z" fill="#ff7a00"/>
+          <circle cx="0" cy="-8" r="8" fill="#0b0f26"/></g>
+        </g>
+      </svg><style>.cst .fr,.cst .cap{animation:cstv 12.8s infinite both}.cstc .cap{animation:cstv 12.8s infinite both}.cst .tap{animation:cstt 12.8s infinite both;animation-delay:inherit}.cstd i{animation:cstd 12.8s infinite both}@keyframes cstv{0%{opacity:0}1.50%{opacity:1}23.50%{opacity:1}25.00%,100%{opacity:0}}@keyframes cstt{0%,15.50%{opacity:0;transform:translate(-50%,-50%) scale(.4)}17.50%{opacity:.9;transform:translate(-50%,-50%) scale(1)}21.50%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}@keyframes cstd{0%{background:var(--ln);width:8px}1.50%,23.50%{background:var(--ac);width:20px}25.00%,100%{background:var(--ln);width:8px}}</style><div class="phone story cst" role="img" aria-label="The Clozest app: finding a salon near you, picking services and a time, and getting a code to show at the salon"><div class="swap" aria-hidden="true"><div class="fr f0" style="animation-delay:0.00s"><div class="scr" aria-hidden="true"><div class="sb"><span>6:12</span><span>●●● 4G</span></div>
+<p class="mu sm" data-i="lhead">3 salons within 2 km, nearest first</p>
+<div class="c sc"><div class="ph"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#1a2048"/><rect x="6" y="14" width="48" height="40" fill="#2a3a8a"/><path d="M4 14h52l-4 8H8z" fill="#ff8a1f"/><rect x="12" y="28" width="14" height="14" rx="1" fill="#ffd27a" opacity=".85"/><rect x="32" y="28" width="16" height="26" rx="1" fill="#0b0f26"/></svg></div><div class="col"><div class="row"><span class="b">Sri Sai Hair Studio</span><span class="acc b sm">★ 4.6 (120)</span></div><span class="mu sm">Main Road, Yapral</span><span class="sm"><span class="gd"><i class="dot"></i><span data-i="lc1busy">Many free times</span></span><span class="mu"> · <span data-i="lc1next">Next free: 6:30 PM</span></span></span><span><span class="pill p-off" data-i="lc1off">20% off · today</span></span><span class="sm" data-i="lc1svc">Haircut ₹150 · Beard trim ₹80 · +3 more</span><span class="sm"><span class="pill p-lic" data-i="lc1lic">Licensed</span> <span class="lk" data-i="lc1km">0.4 km away</span><span class="gd"> · <span data-i="lc1open">Open · till 9:00 PM</span></span></span></div></div>
+<div class="c sc"><div class="ph"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#1a2048"/><rect x="6" y="14" width="48" height="40" fill="#4a2a7a"/><path d="M4 14h52l-4 8H8z" fill="#ff8a1f"/><rect x="12" y="28" width="14" height="14" rx="1" fill="#ffd27a" opacity=".85"/><rect x="32" y="28" width="16" height="26" rx="1" fill="#0b0f26"/></svg></div><div class="col"><div class="row"><span class="b">Style Point Unisex Salon</span><span class="acc b sm">★ 4.3 (48)</span></div><span class="mu sm">Sainikpuri</span><span class="sm"><span class="wn"><i class="dot"></i><span data-i="lc2busy">Filling fast</span></span><span class="mu"> · <span data-i="lc2next">Next free: 7:45 PM</span></span></span><span class="sm" data-i="lc2svc">Haircut ₹200 · Facial ₹600 · +6 more</span><span class="sm"><span class="pill p-lic" data-i="lc2lic">Licensed</span> <span class="lk" data-i="lc2km">1.1 km away</span><span class="gd"> · <span data-i="lc2open">Open · till 9:30 PM</span></span></span></div></div>
+<div class="c sc"><div class="ph"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#1a2048"/><rect x="6" y="14" width="48" height="40" fill="#1f4a5a"/><path d="M4 14h52l-4 8H8z" fill="#ff8a1f"/><rect x="12" y="28" width="14" height="14" rx="1" fill="#ffd27a" opacity=".85"/><rect x="32" y="28" width="16" height="26" rx="1" fill="#0b0f26"/></svg></div><div class="col"><div class="row"><span class="b">New Look Gents Parlour</span><span class="mu sm" data-i="lc3new">New</span></div><span class="mu sm">Krishna Nagar, Yapral</span><span class="sm"><span class="rd"><i class="dot"></i><span data-i="lc3busy">Full today</span></span><span class="mu"> · <span data-i="lc3next">Next free: Tomorrow 10:00 AM</span></span></span><span class="sm" data-i="lc3svc">Haircut ₹120 · Clean shave ₹60 · +2 more</span><span class="sm"><span class="lk" data-i="lc3km">1.6 km away</span><span class="gd"> · <span data-i="lc3open">Open · till 9:00 PM</span></span></span></div></div>
+</div><i class="tap" style="left:50%;top:30%"></i></div><div class="fr f1" style="animation-delay:3.20s"><div class="scr" aria-hidden="true"><div class="sb"><span>10:04</span><span>●●● 4G</span></div>
+<div class="hd"><span class="bk">‹</span>Sri Sai Hair Studio</div>
+<span class="acc b sm">★ 4.6 (120)</span>
+<span><span class="pill p-lic" data-i="sp_lic">Licensed</span></span>
+<span class="mu xs">Main Road, Yapral, Secunderabad 500087</span>
+<div class="ob q sm"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="sp_dir">Get directions</span></div>
+<div class="duo"><div class="ob xs"><span data-i="sp_sh">Share location</span></div><div class="ob xs"><span data-i="sp_cp">Copy location</span></div></div>
+<span class="b sm" data-i="sp_svcs">Services</span>
+<div class="svc on"><span class="cb"></span><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg><span style="flex:1;display:flex;flex-direction:column"><span data-i="ss1">Haircut</span><span class="mu xs" data-i="sd1">30 min</span></span><span class="b">₹150</span></div>
+<div class="svc on"><span class="cb"></span><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v6c0 6.5 3 11 7 11s7-4.5 7-11V4"/><path d="M8 10.5c1 3 2.3 4 4 4s3-1 4-4"/><path d="M9 12.5c1-.8 2-.8 3 0 1-.8 2-.8 3 0"/><path d="M10.5 17.5h3"/></svg><span style="flex:1;display:flex;flex-direction:column"><span data-i="ss2">Beard trim</span><span class="mu xs" data-i="sd2">15 min</span></span><span class="b">₹80</span></div>
+<div class="svc"><span class="cb"></span><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a7.5 9.5 0 0 0 0 19 7.5 9.5 0 0 0 0-19z"/><path d="M4.8 7.5c4.5-1.6 9.9-1.6 14.4 0"/><path d="M5 9.5c4.5-1.4 9.5-1.4 14 0"/><path d="M8 12.5c.7.6 1.6.6 2.3 0M13.7 12.5c.7.6 1.6.6 2.3 0"/><path d="M7.5 15.5h.01M16.5 15.5h.01M12 17.8h.01"/></svg><span style="flex:1;display:flex;flex-direction:column"><span data-i="ss3">Facial</span><span class="mu xs" data-i="sd3">45 min</span></span><span class="b">₹500</span></div>
+<div class="foot"><div class="row sm" style="align-items:center"><span style="display:flex;flex-direction:column"><span class="b"><span data-i="sp_cnt">2 services · ₹230</span></span>
+<span class="mu xs" data-i="sp_dur">About 45 min</span></span>
+<span class="pb" style="padding:.6em .9em"><span data-i="sp_pick">Pick a time</span></span></div></div>
+</div><i class="tap" style="left:80%;top:94%"></i></div><div class="fr f2" style="animation-delay:6.40s"><div class="scr" aria-hidden="true"><div class="sb"><span>10:05</span><span>●●● 4G</span></div>
+<div class="hd"><span class="bk">‹</span><span data-i="pt_t">Pick a time</span></div>
+<div class="chips"><span class="ch on"><i class="dot gd"></i><span data-i="pt_d0">Today</span></span><span class="ch"><i class="dot wn"></i><span data-i="pt_d1">Tomorrow</span></span></div>
+<span class="b sm" data-i="pt_mo">Morning</span>
+<div class="slots"><div class="sl">11:00 AM<small><span data-i="pt_e1100AM">to 11:45 AM</span></small></div><div class="sl on">11:30 AM<small><span data-i="pt_e1130AM">to 12:15 PM</span></small></div><div class="sl">11:45 AM<small><span data-i="pt_e1145AM">to 12:30 PM</span></small></div></div>
+<span class="b sm" data-i="pt_af">Afternoon</span>
+<div class="slots"><div class="sl">2:00 PM<small><span data-i="pt_e200PM">to 2:45 PM</span></small></div><div class="sl">2:30 PM<small><span data-i="pt_e230PM">to 3:15 PM</span></small></div><div class="sl">3:15 PM<small><span data-i="pt_e315PM">to 4:00 PM</span></small></div></div>
+<span class="b sm" data-i="pt_ev">Evening</span>
+<div class="slots"><div class="sl">6:30 PM<small><span data-i="pt_e630PM">to 7:15 PM</span></small></div><div class="sl">7:00 PM<small><span data-i="pt_e700PM">to 7:45 PM</span></small></div><div class="sl">7:30 PM<small><span data-i="pt_e730PM">to 8:15 PM</span></small></div></div>
+<div class="foot"><div class="pb"><span data-i="pt_go">Continue with 11:30 AM</span></div></div>
+</div><i class="tap" style="left:50%;top:94%"></i></div><div class="fr f3" style="animation-delay:9.60s"><div class="scr" aria-hidden="true" style="gap:.45em"><div class="sb"><span>10:06</span><span>●●● 4G</span></div>
+<div class="ban xs"><span data-i="bk_ok">You're booked! See you at 11:30 AM.</span></div>
+<div class="c xs" style="padding:.5em .7em"><span class="b sm">Sri Sai Hair Studio</span><br><span class="mu" data-i="bk_when">Today, 11:30 AM</span></div>
+<div class="c xs" style="padding:.5em .7em"><span class="b"><span data-i="bk_nt">What happens next</span></span><br><span class="mu" data-i="bk_na">Come 5 minutes early and show your code at the salon.</span></div>
+<div class="c" style="text-align:center;padding:.5em"><span class="xs mu" data-i="bk_show">Show this code at the salon when you arrive</span><div class="code" style="font-size:2.2em">4821</div><span class="xs mu" data-i="bk_arr">Arrive by 11:40 AM or the booking may be marked missed.</span></div>
+<div class="pb xs" style="display:flex;align-items:center;justify-content:center;gap:.4em;padding:.55em"><svg class="si w" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="bk_dir">Get directions</span></div>
+<div class="duo"><div class="ob xs" style="padding:.4em"><span data-i="bk_share">Share location</span></div><div class="ob xs" style="padding:.4em"><span data-i="bk_cp">Copy location</span></div></div>
+<div class="c xs" style="padding:.5em .7em"><div class="row"><span><span data-i="bk_tot">Total · about 45 min</span></span><span class="b">₹230</span></div><span class="mu" data-i="bk_pay">Pay at the salon.</span></div>
+<div class="ob xs" style="padding:.45em"><span data-i="bk_move">Move to another time</span></div>
+<div class="ob xs" style="padding:.45em;border-color:var(--bad);background:rgba(255,123,123,.12);color:var(--bad)"><span data-i="bk_cancel">Cancel booking</span></div>
+</div><i class="tap" style="left:50%;top:52%"></i></div></div></div><div class="caps cstc"><div class="swap"><p class="cap f0" style="animation-delay:0.00s"><span class="cn">1/4</span><span data-i="hc1">Find a salon near you and see how busy it is today</span></p><p class="cap f1" style="animation-delay:3.20s"><span class="cn">2/4</span><span data-i="hc2">Tick your services and see the total</span></p><p class="cap f2" style="animation-delay:6.40s"><span class="cn">3/4</span><span data-i="hc3">Pick a free time</span></p><p class="cap f3" style="animation-delay:9.60s"><span class="cn">4/4</span><span data-i="hc4">Booked: show the code at the salon and pay there</span></p></div><div class="dots cstd" aria-hidden="true"><i class="f0" style="animation-delay:0.00s"></i><i class="f1" style="animation-delay:3.20s"></i><i class="f2" style="animation-delay:6.40s"></i><i class="f3" style="animation-delay:9.60s"></i></div></div></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<p class="kick" data-i="pK">The usual way</p>
+<h2 class="h2" data-i="pH">Your time is worth more than a salon bench</h2>
+<div class="two">
+<div class="pane rv"><h3 data-i="p1H">Without Clozest</h3><p data-i="p1P">You walk to the salon, find people waiting, and either sit for an hour or try another salon. You only learn the prices once you are in the chair.</p></div>
+<div class="pane rv"><h3 data-i="p2H">With Clozest</h3><p data-i="p2P">Before you leave home you see each salon's services and prices, how busy it is today and its next free time. You book a time, come 5 minutes early and show your code.</p></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<p class="kick" data-i="mK">Your time back</p>
+<h2 class="h2" data-i="mH">Moments that get easier</h2>
+<div class="facts">
+<div class="pane rv"><h3 data-i="m1H">The Sunday rush</h3><p data-i="m1P">Book on Saturday night. On Sunday, come at your time instead of joining the morning queue.</p></div>
+<div class="pane rv"><h3 data-i="m2H">The big day</h3><p data-i="m2P">A wedding, an interview or a date? Book a fixed time the day before, so you aren't hoping for a free chair.</p></div>
+<div class="pane rv"><h3 data-i="m3H">After work</h3><p data-i="m3P">See which salon near you still has evening times, without walking around to check.</p></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<p class="kick" data-i="bK">What you get</p>
+<h2 class="h2" data-i="bH">Everything about a salon, before you go</h2>
+<div class="ben">
+<div class="bn rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><h3 data-i="b1H">Salons near you</h3><p data-i="b1P">Salons within 2 km, nearest first, with their address, rating and opening hours. Search for a service, like facial.</p></div></div>
+<div class="bn rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3 data-i="b2H">How busy it is today</h3><p data-i="b2P">Each salon shows “Many free times”, “Filling fast” or “Full today”, and its next free time.</p></div></div>
+<div class="bn rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></div><div><h3 data-i="b3H">Prices and offers up front</h3><p data-i="b3P">Every service with its price and the time it takes. Offers show on the salon's card, like 20% off · today.</p></div></div>
+<div class="bn rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 9h6M9 13h6"/></svg></div><div><h3 data-i="b4H">A code to show at the salon</h3><p data-i="b4P">Every booking has a 4-digit code. The salon types it in when you arrive, so they know it is you.</p></div></div>
+<div class="bn rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg></div><div><h3 data-i="b5H">Directions in one tap</h3><p data-i="b5P">“Get directions” opens Google Maps with the way to the salon. You can also share or copy the salon's location.</p></div></div>
+<div class="bn rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div><div><h3 data-i="b6H">A reminder before you go</h3><p data-i="b6P">For a booking made well ahead, we remind you 1 hour before. Ask to be told if an earlier time opens, then choose whether to move.</p></div></div>
+<div class="bn rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg></div><div><h3 data-i="b7H">Move or cancel</h3><p data-i="b7P">Move to another time or cancel from the booking, free until 1 hour before. If the salon cancels your booking or changes your barber, you get a message.</p></div></div>
+<div class="bn rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></div><div><h3 data-i="b8H">Saved places</h3><p data-i="b8P">Save Home, Work or any address to find salons near it, wherever you are.</p></div></div>
+<div class="bn rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></div><div><h3 data-i="b9H">In your language</h3><p data-i="b9P">English, हिन्दी, తెలుగు, தமிழ், ಕನ್ನಡ and मराठी.</p></div></div>
+</div></div></section>
+
+<section class="band alt" id="how"><div class="wrap">
+<p class="kick" data-i="hK">How it works</p>
+<h2 class="h2" data-i="hH">Booked in three steps</h2>
+<div class="steps">
+<div class="step rv"><div class="phone" role="img" aria-label="A salon's page in the app: services with prices, the Get directions button and Pick a time">
+<div class="scr" aria-hidden="true"><div class="sb"><span>10:04</span><span>●●● 4G</span></div>
+<div class="hd"><span class="bk">‹</span>Sri Sai Hair Studio</div>
+<span class="acc b sm">★ 4.6 (120)</span>
+<span><span class="pill p-lic" data-i="sp_lic">Licensed</span></span>
+<span class="mu xs">Main Road, Yapral, Secunderabad 500087</span>
+<div class="ob q sm"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="sp_dir">Get directions</span></div>
+<div class="duo"><div class="ob xs"><span data-i="sp_sh">Share location</span></div><div class="ob xs"><span data-i="sp_cp">Copy location</span></div></div>
+<span class="b sm" data-i="sp_svcs">Services</span>
+<div class="svc on"><span class="cb"></span><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg><span style="flex:1;display:flex;flex-direction:column"><span data-i="ss1">Haircut</span><span class="mu xs" data-i="sd1">30 min</span></span><span class="b">₹150</span></div>
+<div class="svc on"><span class="cb"></span><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v6c0 6.5 3 11 7 11s7-4.5 7-11V4"/><path d="M8 10.5c1 3 2.3 4 4 4s3-1 4-4"/><path d="M9 12.5c1-.8 2-.8 3 0 1-.8 2-.8 3 0"/><path d="M10.5 17.5h3"/></svg><span style="flex:1;display:flex;flex-direction:column"><span data-i="ss2">Beard trim</span><span class="mu xs" data-i="sd2">15 min</span></span><span class="b">₹80</span></div>
+<div class="svc"><span class="cb"></span><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a7.5 9.5 0 0 0 0 19 7.5 9.5 0 0 0 0-19z"/><path d="M4.8 7.5c4.5-1.6 9.9-1.6 14.4 0"/><path d="M5 9.5c4.5-1.4 9.5-1.4 14 0"/><path d="M8 12.5c.7.6 1.6.6 2.3 0M13.7 12.5c.7.6 1.6.6 2.3 0"/><path d="M7.5 15.5h.01M16.5 15.5h.01M12 17.8h.01"/></svg><span style="flex:1;display:flex;flex-direction:column"><span data-i="ss3">Facial</span><span class="mu xs" data-i="sd3">45 min</span></span><span class="b">₹500</span></div>
+<div class="foot"><div class="row sm" style="align-items:center"><span style="display:flex;flex-direction:column"><span class="b"><span data-i="sp_cnt">2 services · ₹230</span></span>
+<span class="mu xs" data-i="sp_dur">About 45 min</span></span>
+<span class="pb" style="padding:.6em .9em"><span data-i="sp_pick">Pick a time</span></span></div></div>
+</div></div><span class="n">1</span><h3 data-i="s1H">Open a salon and tick your services</h3><p data-i="s1P">The total and about how long it takes show at the bottom. Then tap “Pick a time”.</p></div>
+<div class="step rv"><div class="phone" role="img" aria-label="Picking a time in the app: free times for the day and the Continue button">
+<div class="scr" aria-hidden="true"><div class="sb"><span>10:05</span><span>●●● 4G</span></div>
+<div class="hd"><span class="bk">‹</span><span data-i="pt_t">Pick a time</span></div>
+<div class="chips"><span class="ch on"><i class="dot gd"></i><span data-i="pt_d0">Today</span></span><span class="ch"><i class="dot wn"></i><span data-i="pt_d1">Tomorrow</span></span></div>
+<span class="b sm" data-i="pt_mo">Morning</span>
+<div class="slots"><div class="sl">11:00 AM<small><span data-i="pt_e1100AM">to 11:45 AM</span></small></div><div class="sl on">11:30 AM<small><span data-i="pt_e1130AM">to 12:15 PM</span></small></div><div class="sl">11:45 AM<small><span data-i="pt_e1145AM">to 12:30 PM</span></small></div></div>
+<span class="b sm" data-i="pt_af">Afternoon</span>
+<div class="slots"><div class="sl">2:00 PM<small><span data-i="pt_e200PM">to 2:45 PM</span></small></div><div class="sl">2:30 PM<small><span data-i="pt_e230PM">to 3:15 PM</span></small></div><div class="sl">3:15 PM<small><span data-i="pt_e315PM">to 4:00 PM</span></small></div></div>
+<span class="b sm" data-i="pt_ev">Evening</span>
+<div class="slots"><div class="sl">6:30 PM<small><span data-i="pt_e630PM">to 7:15 PM</span></small></div><div class="sl">7:00 PM<small><span data-i="pt_e700PM">to 7:45 PM</span></small></div><div class="sl">7:30 PM<small><span data-i="pt_e730PM">to 8:15 PM</span></small></div></div>
+<div class="foot"><div class="pb"><span data-i="pt_go">Continue with 11:30 AM</span></div></div>
+</div></div><span class="n">2</span><h3 data-i="s2H">Choose a day and a free time</h3><p data-i="s2P">The coloured dot shows how busy each day is. Tap the button at the bottom, check the details on “Confirm booking” and tap “Book now”.</p></div>
+<div class="step rv"><div class="phone" role="img" aria-label="A booking in the app: the 4-digit code to show at the salon and the Get directions button">
+<div class="scr" aria-hidden="true" style="gap:.45em"><div class="sb"><span>10:06</span><span>●●● 4G</span></div>
+<div class="ban xs"><span data-i="bk_ok">You're booked! See you at 11:30 AM.</span></div>
+<div class="c xs" style="padding:.5em .7em"><span class="b sm">Sri Sai Hair Studio</span><br><span class="mu" data-i="bk_when">Today, 11:30 AM</span></div>
+<div class="c xs" style="padding:.5em .7em"><span class="b"><span data-i="bk_nt">What happens next</span></span><br><span class="mu" data-i="bk_na">Come 5 minutes early and show your code at the salon.</span></div>
+<div class="c" style="text-align:center;padding:.5em"><span class="xs mu" data-i="bk_show">Show this code at the salon when you arrive</span><div class="code" style="font-size:2.2em">4821</div><span class="xs mu" data-i="bk_arr">Arrive by 11:40 AM or the booking may be marked missed.</span></div>
+<div class="pb xs" style="display:flex;align-items:center;justify-content:center;gap:.4em;padding:.55em"><svg class="si w" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="bk_dir">Get directions</span></div>
+<div class="duo"><div class="ob xs" style="padding:.4em"><span data-i="bk_share">Share location</span></div><div class="ob xs" style="padding:.4em"><span data-i="bk_cp">Copy location</span></div></div>
+<div class="c xs" style="padding:.5em .7em"><div class="row"><span><span data-i="bk_tot">Total · about 45 min</span></span><span class="b">₹230</span></div><span class="mu" data-i="bk_pay">Pay at the salon.</span></div>
+<div class="ob xs" style="padding:.45em"><span data-i="bk_move">Move to another time</span></div>
+<div class="ob xs" style="padding:.45em;border-color:var(--bad);background:rgba(255,123,123,.12);color:var(--bad)"><span data-i="bk_cancel">Cancel booking</span></div>
+</div></div><span class="n">3</span><h3 data-i="s3H">Show your code at the salon</h3><p data-i="s3P">Come 5 minutes early, show the 4-digit code and pay the salon there, as usual.</p></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<p class="kick" data-i="tK">Why you can trust it</p>
+<h2 class="h2" data-i="tH">Checked salons, honest ratings, nothing to pay us</h2>
+<div class="facts">
+<div class="pane rv"><h3 data-i="f1H">Visited before it goes live</h3><p data-i="f1P">The Clozest field team visits every salon and checks it before customers can book it.</p></div>
+<div class="pane rv"><h3 data-i="f2H">The “Licensed” badge</h3><p data-i="f2P">A salon shows “Licensed” only when Clozest has checked its trade licence and it is still valid.</p></div>
+<div class="pane rv"><h3 data-i="f3H">Free for you</h3><p data-i="f3P">Booking costs nothing and Clozest never takes money from you. You pay the salon at the salon.</p></div>
+</div>
+<p class="note"><span data-i="fNote">Ratings come from customers after their online booking ends.</span></p>
+</div></section>
+
+<section class="band alt" id="rules"><div class="wrap">
+<p class="kick" data-i="rK">Good to know</p>
+<h2 class="h2" data-i="rH">Simple rules, so times stay free for everyone</h2>
+<div class="two">
+<div class="pane rv"><ul style="margin:0;padding-left:20px;display:grid;gap:8px">
+<li data-i="r1">Up to 2 upcoming bookings at once.</li>
+<li data-i="r2">Cancelling is free until 1 hour before the start, and always in the first 10 minutes after you book.</li>
+<li data-i="r3">A booking can be moved until 1 hour before it starts.</li>
+</ul></div>
+<div class="pane rv"><ul style="margin:0;padding-left:20px;display:grid;gap:8px">
+<li data-i="r4">A booking not started within 10 minutes of its time is marked missed.</li>
+<li data-i="r5">3 missed bookings or late cancels within 60 days stop online booking for 30 days. You can still walk in.</li>
+<li data-i="r6">Marked missed by mistake? Write to us with the booking number and we look into it.</li>
+</ul></div>
+</div></div></section>
+
+<section class="tag" aria-label="Near You. For You."><p aria-hidden="true"><span>Near</span> <span>You.</span><br><span class="o">For</span> <span class="o">You.</span></p></section>
+
+<section class="band" id="faq"><div class="wrap">
+<p class="kick" data-i="qK">Questions</p>
+<h2 class="h2" data-i="qH">Questions people ask</h2>
+<div class="faq">
+<details><summary data-i="q1">Do I pay anything to Clozest?</summary><p data-i="a1">No. The app is free for customers. You pay the salon at the salon, the same way you always do.</p></details>
+<details><summary data-i="q2">How do I sign in?</summary><p data-i="a2">With your mobile number: we send a 6-digit code by SMS. Before your first booking you also verify an email once.</p></details>
+<details><summary data-i="q3">What if I am running late?</summary><p data-i="a3">Open the booking and tap “Move to another time”, until 1 hour before it starts. After that, go as soon as you can: the booking waits 10 minutes after its time.</p></details>
+<details><summary data-i="q4">Can I book for more than one service?</summary><p data-i="a4">Yes. Tick up to 10 services on the salon's page. The total price and about how long they take show at the bottom.</p></details>
+<details><summary data-i="q5">Where does Clozest work?</summary><p data-i="a5">We are starting in a few areas of Hyderabad and adding more salons and areas as they join.</p></details>
+<details><summary data-i="q6">Where is my data used?</summary><p><span data-i="a6">Your location is used to find salons near you. We do not sell your data or use it for advertising. The full privacy policy, with every service that handles your data, is in the app and</span> <a href="https://clozest.in/privacy"><span data-i="a6l">here</span></a>.</p></details>
+</div></div></section>
+
+<section class="band" id="get"><div class="wrap"><div class="end rv">
+<h2 class="h2" data-i="eH">Find a free time at a salon near you</h2>
+<p class="lead" data-i="eS">Free for customers. Pay the salon at the salon.</p>
+<div class="cta"><div><a class="btn pri dl" href="#get"><span data-i="eDl">Download the app</span></a><span class="soon" data-i="soon2">Coming soon on Google Play</span></div></div>
+</div></div></section>
+<section class="band" id="partners" aria-labelledby="partH"><div class="wrap"><div class="collab rv">
+<div>
+<p class="kick" data-i="ptK">Partner with us</p>
+<h2 class="h2" id="partH" data-i="ptH">Own a salon? Get bookings from customers near you</h2>
+<p class="lead" data-i="ptS">Clozest Partner is the app salon owners use to run the day: online bookings, walk-ins, barbers, prices and offers in one place. Our field team visits you before you go live.</p>
+<div class="cta"><a class="btn pri" href="https://partner.clozest.in"><span data-i="ptGo">Learn more</span></a>
+<a class="btn sec" href="https://wa.me/919381251613?text=Hi%20Clozest%2C%20I%20want%20to%20put%20my%20salon%20on%20Clozest" target="_blank" rel="noopener"><span data-i="ptWa">Talk to us on WhatsApp</span></a></div>
+</div>
+<ul class="pts">
+<li><b><span data-i="pt1h">Customers within 2 km</span></b><span data-i="pt1">see your free times and book them, even in the quiet hours.</span></li>
+<li><b><span data-i="pt2h">One app for the day</span></b><span data-i="pt2">bookings, walk-ins, barbers' shifts and leave, offers to past customers.</span></li>
+<li><b><span data-i="pt3h">₹500 a month</span></b><span data-i="pt3">after 30 days free from approval. Barbers and helpers pay nothing.</span></li>
+</ul>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+<svg class="logo-svg" viewBox="66 66 754 202" aria-hidden="true" focusable="false">
+<defs><linearGradient id="ff" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="180" y2="222"><stop offset="0" stop-color="#18b4ff"/><stop offset=".5" stop-color="#3d5bff"/><stop offset="1" stop-color="#5b21e6"/></linearGradient>
+<mask id="fc" maskUnits="userSpaceOnUse" x="-20" y="-100" width="340" height="380"><rect x="-20" y="-100" width="340" height="380" fill="#fff"/><circle cx="100" cy="100" r="52" fill="#000"/><path d="M100 100 L248.6 -33.8 L320 -33.8 L320 233.8 L248.6 233.8 Z" fill="#000"/></mask></defs>
+<g transform="translate(73.7 114.5) scale(0.63)"><g fill="url(#ff)"><path mask="url(#fc)" d="M100 222 L39.2 166.3 A90 90 0 1 1 160.8 166.3 Z"/><circle cx="152.8" cy="52.5" r="19"/><circle cx="152.8" cy="147.5" r="19"/></g>
+<rect x="67" y="66" width="66" height="7" rx="3.5" fill="#ff7a00"/><g fill="#ff7a00"><rect x="70" y="72" width="12" height="14"/><circle cx="76" cy="86" r="6"/></g><g fill="#ffd2a8"><rect x="82" y="72" width="12" height="14"/><circle cx="88" cy="86" r="6"/></g><g fill="#ff7a00"><rect x="94" y="72" width="12" height="14"/><circle cx="100" cy="86" r="6"/></g><g fill="#ffd2a8"><rect x="106" y="72" width="12" height="14"/><circle cx="112" cy="86" r="6"/></g><g fill="#ff7a00"><rect x="118" y="72" width="12" height="14"/><circle cx="124" cy="86" r="6"/></g>
+<rect x="74" y="94" width="52" height="40" rx="3" fill="#eef0fb"/><rect x="80" y="104" width="15" height="30" rx="2" fill="#0b0f26"/><rect x="101" y="104" width="19" height="13" rx="2" fill="#0b0f26"/></g>
+<path d="M90 251 A47 10 0 0 0 184 251" fill="none" stroke="#ff7a00" stroke-width="6" stroke-linecap="round"/>
+<text x="195" y="230" font-size="150" font-weight="700" textLength="560" lengthAdjust="spacing" fill="#eef0fb" font-family="Poppins, sans-serif">LOZEST</text>
+<g stroke="#ff7a00" stroke-width="7" stroke-linecap="round"><line x1="772" y1="96" x2="776" y2="74"/><line x1="784" y1="104" x2="800" y2="90"/><line x1="790" y1="116" x2="812" y2="114"/></g></svg>
+<div class="row2"><a href="https://clozest.in/privacy"><span data-i="fPriv">Privacy policy</span></a><a href="https://clozest.in/terms"><span data-i="fTerms">Terms of service</span></a><a href="https://clozest.in/contact"><span data-i="fContact">Contact us</span></a><a href="https://partner.clozest.in"><span data-i="fOwn">For salon owners</span></a></div>
+<p><a href="mailto:support@clozest.in">support@clozest.in</a> · <a href="tel:+919381251613">+91 93812 51613</a></p>
+<p>G-10, A Block, G.K. Habitat Royale, Yapral, Secunderabad, Hyderabad, Telangana 500087</p>
+<p>Clozest is operated by Premanshu Jha, a sole proprietor.</p>
+</div></footer>
+<script>
+{
+const T={"hi": {"skip": "सीधे सामग्री पर जाएँ", "nHow": "कैसे काम करता है", "nRules": "जानने लायक", "nFaq": "सवाल", "nPart": "हमारे साथ जुड़ें", "nDl": "डाउनलोड", "heroH": "फ़िल्म की सीट आप बुक करते हैं। फिर बाल कटवाने के लिए लाइन में क्यों?", "heroS": "आप सिनेमा से कहीं ज़्यादा बार सैलून जाते हैं। फ़ोन पर सैलून, अपनी सेवाएँ और खाली समय चुनें, अपने समय पर पहुँचें और कोड दिखाएँ। दाम और समय घर से निकलने से पहले ही पता होते हैं।", "heroDl": "ऐप डाउनलोड करें", "soon1": "जल्द ही Google Play पर", "heroHow": "देखें कैसे काम करता है", "heroProof": "हर सैलून के लाइव होने से पहले Clozest की फ़ील्ड टीम वहाँ जाकर जाँच करती है।", "heroOwn": "आपका सैलून है? हमारे साथ जुड़ें", "hc1": "पास का सैलून ढूँढें और देखें आज कितना व्यस्त है", "hc2": "अपनी सेवाएँ चुनें और कुल दाम देखें", "hc3": "खाली समय चुनें", "hc4": "बुक हो गया: सैलून पर कोड दिखाएँ और वहीं पैसे दें", "lhead": "2 km के अंदर 3 सैलून, सबसे पास वाले पहले", "lc1busy": "कई समय खाली", "lc1next": "अगला खाली: 6:30 PM", "lc1off": "20% छूट · आज", "lc1svc": "हेयरकट ₹150 · बियर्ड ट्रिम ₹80 · +3 और", "lc1lic": "लाइसेंस वाला", "lc1km": "0.4 km दूर", "lc1open": "खुला है · 9:00 PM तक", "lc2busy": "जल्दी भर रहा है", "lc2next": "अगला खाली: 7:45 PM", "lc2svc": "हेयरकट ₹200 · फ़ेशियल ₹600 · +6 और", "lc2lic": "लाइसेंस वाला", "lc2km": "1.1 km दूर", "lc2open": "खुला है · 9:30 PM तक", "lc3new": "नया", "lc3busy": "आज भरा हुआ", "lc3next": "अगला खाली: कल 10:00 AM", "lc3svc": "हेयरकट ₹120 · क्लीन शेव ₹60 · +2 और", "lc3km": "1.6 km दूर", "lc3open": "खुला है · 9:00 PM तक", "sp_lic": "लाइसेंस वाला", "sp_dir": "रास्ता देखें", "sp_sh": "लोकेशन भेजें", "sp_cp": "लोकेशन कॉपी करें", "sp_svcs": "सर्विस", "ss1": "हेयरकट", "sd1": "30 मि.", "ss2": "बियर्ड ट्रिम", "sd2": "15 मि.", "ss3": "फ़ेशियल", "sd3": "45 मि.", "sp_cnt": "2 सर्विस · ₹230", "sp_dur": "क़रीब 45 मि.", "sp_pick": "समय चुनें", "pt_d0": "आज", "pt_d1": "कल", "pt_t": "समय चुनें", "pt_mo": "सुबह", "pt_e1100AM": "11:45 AM तक", "pt_e1130AM": "12:15 PM तक", "pt_e1145AM": "12:30 PM तक", "pt_af": "दोपहर", "pt_e200PM": "2:45 PM तक", "pt_e230PM": "3:15 PM तक", "pt_e315PM": "4:00 PM तक", "pt_ev": "शाम", "pt_e630PM": "7:15 PM तक", "pt_e700PM": "7:45 PM तक", "pt_e730PM": "8:15 PM तक", "pt_go": "11:30 AM के साथ आगे बढ़ें", "bk_ok": "आपकी बुकिंग हो गई! 11:30 AM पर मिलते हैं।", "bk_when": "आज, 11:30 AM", "bk_nt": "आगे क्या होगा", "bk_na": "5 मिनट पहले आएँ और सैलून में अपना कोड दिखाएँ।", "bk_show": "सैलून पहुँचकर यह कोड दिखाएँ", "bk_arr": "11:40 AM तक पहुँच जाएँ, वरना बुकिंग छूटी हुई मानी जा सकती है।", "bk_dir": "रास्ता देखें", "bk_share": "लोकेशन भेजें", "bk_cp": "लोकेशन कॉपी करें", "bk_tot": "कुल · क़रीब 45 मि.", "bk_pay": "पेमेंट सैलून पर करें।", "bk_move": "दूसरे समय पर करें", "bk_cancel": "बुकिंग कैंसल करें", "pK": "आम तरीका", "pH": "आपका समय सैलून की बेंच से ज़्यादा क़ीमती है", "p1H": "Clozest के बिना", "p1P": "आप सैलून तक जाते हैं, वहाँ लोग इंतज़ार में मिलते हैं, फिर या तो घंटा भर बैठते हैं या दूसरा सैलून ढूँढते हैं। दाम कुर्सी पर बैठने के बाद ही पता चलते हैं।", "p2H": "Clozest के साथ", "p2P": "घर से निकलने से पहले ही आप हर सैलून की सेवाएँ और दाम, आज वह कितना व्यस्त है और उसका अगला खाली समय देख लेते हैं। समय बुक करें, 5 मिनट पहले पहुँचें और अपना कोड दिखाएँ।", "mK": "आपका समय, आपके पास", "mH": "जो पल आसान हो जाते हैं", "m1H": "रविवार की भीड़", "m1P": "शनिवार रात को बुक करें। रविवार को सुबह की लाइन में लगने के बजाय अपने समय पर पहुँचें।", "m2H": "ख़ास दिन", "m2P": "शादी, इंटरव्यू या डेट? एक दिन पहले तय समय बुक कर लें, ताकि खाली कुर्सी की उम्मीद पर न रहना पड़े।", "m3H": "काम के बाद", "m3P": "देखें कि पास के किस सैलून में शाम का समय अभी खाली है, बिना घूम-घूमकर पूछे।", "bK": "आपको क्या मिलता है", "bH": "जाने से पहले सैलून की पूरी जानकारी", "b1H": "आपके पास के सैलून", "b1P": "2 km के अंदर के सैलून, सबसे पास वाले पहले, पता, रेटिंग और खुलने के समय के साथ। कोई सेवा खोजें, जैसे फ़ेशियल।", "b2H": "आज कितना व्यस्त है", "b2P": "हर सैलून दिखाता है: “कई समय खाली”, “जल्दी भर रहा है” या “आज भरा हुआ”, और उसका अगला खाली समय।", "b3H": "दाम और ऑफ़र पहले से", "b3P": "हर सेवा उसके दाम और लगने वाले समय के साथ। ऑफ़र सैलून के कार्ड पर दिखते हैं, जैसे आज 20% छूट।", "b4H": "सैलून पर दिखाने के लिए कोड", "b4P": "हर बुकिंग का एक 4 अंकों का कोड होता है। आपके पहुँचने पर सैलून उसे डालता है, ताकि पता रहे कि आप ही हैं।", "b5H": "एक टैप में रास्ता", "b5P": "“रास्ता देखें” दबाते ही Google Maps में सैलून का रास्ता खुलता है। आप सैलून की लोकेशन शेयर या कॉपी भी कर सकते हैं।", "b6H": "जाने से पहले याद दिलाना", "b6P": "पहले से की गई बुकिंग के लिए हम 1 घंटा पहले याद दिलाते हैं। पहले का समय खुलने पर बताने को कहें, फिर आप तय करें कि बदलना है या नहीं।", "b7H": "समय बदलें या रद्द करें", "b7P": "बुकिंग से ही दूसरा समय चुनें या रद्द करें, 1 घंटा पहले तक मुफ़्त। सैलून आपकी बुकिंग रद्द करे या आपका बार्बर बदले, तो आपको मैसेज मिलता है।", "b8H": "सेव की हुई जगहें", "b8P": "घर, ऑफ़िस या कोई भी पता सेव करें और कहीं भी हों, उसके पास के सैलून देखें।", "b9H": "आपकी भाषा में", "b9P": "English, हिन्दी, తెలుగు, தமிழ், ಕನ್ನಡ और मराठी।", "hK": "कैसे काम करता है", "hH": "तीन कदम में बुकिंग", "s1H": "सैलून खोलें और अपनी सेवाएँ चुनें", "s1P": "कुल दाम और लगभग कितना समय लगेगा, नीचे दिखता है। फिर “समय चुनें” दबाएँ।", "s2H": "दिन और खाली समय चुनें", "s2P": "रंगीन बिंदु दिखाता है कि हर दिन कितना व्यस्त है। नीचे का बटन दबाएँ, “बुकिंग पक्की करें” पर जानकारी देखें और “अभी बुक करें” दबाएँ।", "s3H": "सैलून पर अपना कोड दिखाएँ", "s3P": "5 मिनट पहले पहुँचें, 4 अंकों का कोड दिखाएँ और पैसे सैलून में ही हमेशा की तरह दें।", "tK": "भरोसा क्यों करें", "tH": "जाँचे हुए सैलून, सच्ची रेटिंग, हमें कुछ नहीं देना", "f1H": "लाइव होने से पहले जाँच", "f1P": "ग्राहकों के बुक करने से पहले Clozest की फ़ील्ड टीम हर सैलून में जाकर जाँच करती है।", "f2H": "“लाइसेंस वाला” बैज", "f2P": "सैलून पर “लाइसेंस वाला” तभी दिखता है जब Clozest ने उसका ट्रेड लाइसेंस जाँचा हो और वह अभी मान्य हो।", "f3H": "आपके लिए मुफ़्त", "f3P": "बुकिंग का कोई पैसा नहीं लगता और Clozest आपसे कभी पैसे नहीं लेता। पैसे सैलून में सैलून को दें।", "fNote": "रेटिंग ग्राहक अपनी ऑनलाइन बुकिंग पूरी होने के बाद देते हैं।", "rK": "जानने लायक", "rH": "आसान नियम, ताकि सबके लिए समय खाली रहे", "r1": "एक साथ ज़्यादा से ज़्यादा 2 आने वाली बुकिंग।", "r2": "शुरू होने से 1 घंटा पहले तक, और बुक करने के पहले 10 मिनट में हमेशा, रद्द करना मुफ़्त है।", "r3": "बुकिंग को शुरू होने से 1 घंटा पहले तक बदला जा सकता है।", "r4": "जो बुकिंग अपने समय के 10 मिनट के अंदर शुरू न हो, वह छूटी हुई मानी जाती है।", "r5": "60 दिन में 3 छूटी बुकिंग या देर से रद्द करने पर 30 दिन ऑनलाइन बुकिंग बंद रहती है। आप फिर भी सीधे जा सकते हैं।", "r6": "गलती से छूटी मानी गई? बुकिंग नंबर के साथ हमें लिखें, हम उसे देखेंगे।", "qK": "सवाल", "qH": "लोग जो पूछते हैं", "q1": "क्या मुझे Clozest को कुछ देना है?", "a1": "नहीं। ग्राहकों के लिए ऐप मुफ़्त है। पैसे सैलून में सैलून को दें, जैसे हमेशा देते हैं।", "q2": "साइन इन कैसे करूँ?", "a2": "अपने मोबाइल नंबर से: हम SMS से 6 अंकों का कोड भेजते हैं। पहली बुकिंग से पहले आप एक बार ईमेल भी वेरिफ़ाई करते हैं।", "q3": "अगर मुझे देर हो रही हो तो?", "a3": "बुकिंग खोलें और शुरू होने से 1 घंटा पहले तक “दूसरे समय पर करें” दबाएँ। उसके बाद जितनी जल्दी हो सके पहुँचें: बुकिंग अपने समय के बाद 10 मिनट इंतज़ार करती है।", "q4": "क्या एक से ज़्यादा सेवा बुक कर सकता हूँ?", "a4": "हाँ। सैलून के पेज पर 10 तक सेवाएँ चुनें। कुल दाम और लगभग समय नीचे दिखता है।", "q5": "Clozest कहाँ चलता है?", "a5": "हम हैदराबाद के कुछ इलाकों से शुरू कर रहे हैं, और जैसे-जैसे सैलून जुड़ते हैं, नए इलाके जोड़ते हैं।", "q6": "मेरा डेटा कहाँ इस्तेमाल होता है?", "a6": "आपकी लोकेशन पास के सैलून ढूँढने में इस्तेमाल होती है। हम आपका डेटा बेचते नहीं और विज्ञापन के लिए इस्तेमाल नहीं करते। पूरी प्राइवेसी पॉलिसी, डेटा संभालने वाली हर सेवा के साथ, ऐप में और", "a6l": "यहाँ", "eH": "अपने पास के सैलून में खाली समय ढूँढें", "eS": "ग्राहकों के लिए मुफ़्त। पैसे सैलून में दें।", "eDl": "ऐप डाउनलोड करें", "soon2": "जल्द ही Google Play पर", "ptK": "हमारे साथ जुड़ें", "ptH": "आपका सैलून है? पास के ग्राहकों से बुकिंग पाएँ", "ptS": "Clozest Partner वह ऐप है जिससे सैलून मालिक अपना दिन चलाते हैं: ऑनलाइन बुकिंग, वॉक-इन, बार्बर, दाम और ऑफ़र, सब एक जगह। लाइव होने से पहले हमारी फ़ील्ड टीम आपके पास आती है।", "ptGo": "और जानें", "ptWa": "WhatsApp पर बात करें", "pt1h": "2 km के अंदर के ग्राहक", "pt1": "आपके खाली समय देखकर बुक करते हैं, ख़ाली घंटों में भी।", "pt2h": "दिन भर के लिए एक ऐप", "pt2": "बुकिंग, वॉक-इन, बार्बरों की शिफ़्ट और छुट्टी, पुराने ग्राहकों को ऑफ़र।", "pt3h": "₹500 महीना", "pt3": "मंज़ूरी से 30 दिन मुफ़्त के बाद। बार्बर और हेल्पर कुछ नहीं देते।", "fPriv": "प्राइवेसी पॉलिसी", "fTerms": "सेवा की शर्तें", "fContact": "हमसे संपर्क करें", "fOwn": "सैलून मालिकों के लिए", "_title": "Clozest: अपने पास के सैलून में खाली समय देखें और बुक करें"}, "te": {"skip": "నేరుగా విషయానికి వెళ్ళండి", "nHow": "ఎలా పని చేస్తుంది", "nRules": "తెలుసుకోవాల్సినవి", "nFaq": "ప్రశ్నలు", "nPart": "మాతో చేరండి", "nDl": "డౌన్‌లోడ్", "heroH": "సినిమా సీటు బుక్ చేసుకుంటారు. మరి హెయిర్‌కట్ కోసం ఇంకా క్యూలో ఎందుకు?", "heroS": "మీరు సినిమాకి కంటే సెలూన్‌కి చాలా ఎక్కువసార్లు వెళ్తారు. ఫోన్‌లోనే సెలూన్, మీ సేవలు, ఖాళీ సమయం ఎంచుకోండి, మీ సమయానికి వెళ్లి కోడ్ చూపించండి. ధర, సమయం ఇంటి నుంచి బయలుదేరే ముందే తెలుస్తాయి.", "heroDl": "యాప్ డౌన్‌లోడ్ చేయండి", "soon1": "త్వరలో Google Play లో", "heroHow": "ఎలా పని చేస్తుందో చూడండి", "heroProof": "ప్రతి సెలూన్ లైవ్ అయ్యే ముందు Clozest ఫీల్డ్ టీమ్ వెళ్లి తనిఖీ చేస్తుంది.", "heroOwn": "మీకు సెలూన్ ఉందా? మాతో చేరండి", "hc1": "దగ్గరి సెలూన్ వెతికి, ఈ రోజు ఎంత బిజీగా ఉందో చూడండి", "hc2": "మీ సేవలు టిక్ చేసి మొత్తం చూడండి", "hc3": "ఖాళీ సమయం ఎంచుకోండి", "hc4": "బుక్ అయింది: సెలూన్‌లో కోడ్ చూపించి అక్కడే చెల్లించండి", "lhead": "2 km లోపు 3 సెలూన్‌లు, దగ్గరివి ముందు", "lc1busy": "చాలా సమయాలు ఖాళీగా ఉన్నాయి", "lc1next": "తదుపరి ఖాళీ: 6:30 PM", "lc1off": "20% డిస్కౌంట్ · ఈరోజు", "lc1svc": "హెయిర్‌కట్ ₹150 · బియర్డ్ ట్రిమ్ ₹80 · +3 ఇంకా", "lc1lic": "లైసెన్స్ ఉంది", "lc1km": "0.4 km దూరం", "lc1open": "తెరిచి ఉంది · 9:00 PM వరకు", "lc2busy": "త్వరగా నిండుతోంది", "lc2next": "తదుపరి ఖాళీ: 7:45 PM", "lc2svc": "హెయిర్‌కట్ ₹200 · ఫేషియల్ ₹600 · +6 ఇంకా", "lc2lic": "లైసెన్స్ ఉంది", "lc2km": "1.1 km దూరం", "lc2open": "తెరిచి ఉంది · 9:30 PM వరకు", "lc3new": "కొత్తది", "lc3busy": "ఈరోజు నిండిపోయింది", "lc3next": "తదుపరి ఖాళీ: రేపు 10:00 AM", "lc3svc": "హెయిర్‌కట్ ₹120 · క్లీన్ షేవ్ ₹60 · +2 ఇంకా", "lc3km": "1.6 km దూరం", "lc3open": "తెరిచి ఉంది · 9:00 PM వరకు", "sp_lic": "లైసెన్స్ ఉంది", "sp_dir": "దారి చూడండి", "sp_sh": "లొకేషన్ పంపండి", "sp_cp": "లొకేషన్ కాపీ చేయండి", "sp_svcs": "సర్వీస్‌లు", "ss1": "హెయిర్‌కట్", "sd1": "30 నిమి.", "ss2": "బియర్డ్ ట్రిమ్", "sd2": "15 నిమి.", "ss3": "ఫేషియల్", "sd3": "45 నిమి.", "sp_cnt": "2 సర్వీస్‌లు · ₹230", "sp_dur": "సుమారు 45 నిమి.", "sp_pick": "టైమ్ ఎంచుకోండి", "pt_d0": "ఈరోజు", "pt_d1": "రేపు", "pt_t": "టైమ్ ఎంచుకోండి", "pt_mo": "ఉదయం", "pt_e1100AM": "11:45 AM వరకు", "pt_e1130AM": "12:15 PM వరకు", "pt_e1145AM": "12:30 PM వరకు", "pt_af": "మధ్యాహ్నం", "pt_e200PM": "2:45 PM వరకు", "pt_e230PM": "3:15 PM వరకు", "pt_e315PM": "4:00 PM వరకు", "pt_ev": "సాయంత్రం", "pt_e630PM": "7:15 PM వరకు", "pt_e700PM": "7:45 PM వరకు", "pt_e730PM": "8:15 PM వరకు", "pt_go": "11:30 AMతో కొనసాగించండి", "bk_ok": "మీ బుకింగ్ అయింది! 11:30 AMకి కలుద్దాం.", "bk_when": "ఈరోజు, 11:30 AM", "bk_nt": "తర్వాత ఏమవుతుంది", "bk_na": "5 నిమిషాలు ముందే రండి, సెలూన్‌లో మీ కోడ్ చూపించండి.", "bk_show": "సెలూన్‌కి వెళ్లినప్పుడు ఈ కోడ్ చూపించండి", "bk_arr": "11:40 AM లోపు రండి, లేకపోతే బుకింగ్ మిస్ అయినట్టు మార్క్ చేయవచ్చు.", "bk_dir": "దారి చూడండి", "bk_share": "లొకేషన్ పంపండి", "bk_cp": "లొకేషన్ కాపీ చేయండి", "bk_tot": "మొత్తం · సుమారు 45 నిమి.", "bk_pay": "సెలూన్‌లో డబ్బు కట్టండి.", "bk_move": "వేరే టైమ్‌కి మార్చండి", "bk_cancel": "బుకింగ్ క్యాన్సిల్ చేయండి", "pK": "మామూలు పద్ధతి", "pH": "మీ సమయం సెలూన్ బెంచ్ కంటే విలువైనది", "p1H": "Clozest లేకుండా", "p1P": "మీరు సెలూన్‌కి నడిచి వెళ్తారు, అక్కడ జనం ఎదురుచూస్తుంటారు, ఒక గంట కూర్చోవాలి లేదా వేరే సెలూన్ వెతకాలి. ధరలు కుర్చీలో కూర్చున్న తర్వాతే తెలుస్తాయి.", "p2H": "Clozest తో", "p2P": "ఇంటి నుంచి బయలుదేరే ముందే ప్రతి సెలూన్ సేవలు, ధరలు, ఈ రోజు ఎంత బిజీ, తర్వాతి ఖాళీ సమయం చూస్తారు. సమయం బుక్ చేసి, 5 నిమిషాలు ముందుగా వెళ్లి మీ కోడ్ చూపించండి.", "mK": "మీ సమయం మీకే", "mH": "సులువయ్యే సందర్భాలు", "m1H": "ఆదివారం రద్దీ", "m1P": "శనివారం రాత్రే బుక్ చేయండి. ఆదివారం ఉదయం క్యూలో నిలబడకుండా మీ సమయానికి వెళ్ళండి.", "m2H": "ముఖ్యమైన రోజు", "m2P": "పెళ్లి, ఇంటర్వ్యూ లేదా డేట్? ముందు రోజే ఒక సమయం బుక్ చేయండి, ఖాళీ కుర్చీ కోసం ఆశపడాల్సిన పని లేదు.", "m3H": "పని తర్వాత", "m3P": "దగ్గరి ఏ సెలూన్‌లో సాయంత్రం సమయం ఇంకా ఖాళీ ఉందో, చుట్టూ తిరిగి అడగకుండానే చూడండి.", "bK": "మీకు ఏమి దొరుకుతుంది", "bH": "వెళ్ళే ముందే సెలూన్ గురించి అంతా", "b1H": "మీ దగ్గరి సెలూన్‌లు", "b1P": "2 km లోపల సెలూన్‌లు, దగ్గరివి ముందు, చిరునామా, రేటింగ్, తెరిచే సమయాలతో. ఫేషియల్ లాంటి సేవను వెతకండి.", "b2H": "ఈ రోజు ఎంత బిజీ", "b2P": "ప్రతి సెలూన్ చూపిస్తుంది: “చాలా సమయాలు ఖాళీగా ఉన్నాయి”, “త్వరగా నిండుతోంది” లేదా “ఈరోజు నిండిపోయింది”, ఇంకా తర్వాతి ఖాళీ సమయం.", "b3H": "ధరలు, ఆఫర్లు ముందే", "b3P": "ప్రతి సేవ దాని ధర, పట్టే సమయంతో. ఆఫర్లు సెలూన్ కార్డు మీద కనిపిస్తాయి, ఈ రోజు 20% తగ్గింపు లాగా.", "b4H": "సెలూన్‌లో చూపించడానికి కోడ్", "b4P": "ప్రతి బుకింగ్‌కి 4 అంకెల కోడ్ ఉంటుంది. మీరు వచ్చినప్పుడు సెలూన్ దాన్ని టైప్ చేస్తుంది, మీరే వచ్చారని తెలుస్తుంది.", "b5H": "ఒక్క టాప్‌లో దారి", "b5P": "“దారి చూడండి” నొక్కితే Google Maps లో సెలూన్‌కి దారి తెరుచుకుంటుంది. సెలూన్ లొకేషన్ షేర్ లేదా కాపీ కూడా చేయవచ్చు.", "b6H": "వెళ్ళే ముందు గుర్తు చేయడం", "b6P": "ముందుగానే చేసిన బుకింగ్‌కి మేము 1 గంట ముందు గుర్తు చేస్తాం. ముందు సమయం ఖాళీ అయితే చెప్పమని అడగండి, మార్చాలా వద్దా మీరే నిర్ణయించండి.", "b7H": "సమయం మార్చండి లేదా రద్దు చేయండి", "b7P": "బుకింగ్ నుంచే వేరే సమయానికి మార్చండి లేదా రద్దు చేయండి, 1 గంట ముందు వరకు ఉచితం. సెలూన్ మీ బుకింగ్ రద్దు చేసినా, మీ బార్బర్‌ని మార్చినా మీకు మెసేజ్ వస్తుంది.", "b8H": "సేవ్ చేసిన ప్రదేశాలు", "b8P": "ఇల్లు, ఆఫీసు లేదా ఏ చిరునామా అయినా సేవ్ చేసి, మీరు ఎక్కడ ఉన్నా దాని దగ్గరి సెలూన్‌లు చూడండి.", "b9H": "మీ భాషలో", "b9P": "English, हिन्दी, తెలుగు, தமிழ், ಕನ್ನಡ మరియు मराठी.", "hK": "ఎలా పని చేస్తుంది", "hH": "మూడు అడుగుల్లో బుకింగ్", "s1H": "సెలూన్ తెరిచి మీ సేవలు టిక్ చేయండి", "s1P": "మొత్తం ధర, సుమారు ఎంత సమయం పడుతుందో కింద కనిపిస్తుంది. తర్వాత “టైమ్ ఎంచుకోండి” నొక్కండి.", "s2H": "రోజు, ఖాళీ సమయం ఎంచుకోండి", "s2P": "రంగు చుక్క ప్రతి రోజు ఎంత బిజీగా ఉందో చూపిస్తుంది. కింది బటన్ నొక్కి, “బుకింగ్ కన్ఫర్మ్ చేయండి” లో వివరాలు చూసి “ఇప్పుడే బుక్ చేయండి” నొక్కండి.", "s3H": "సెలూన్‌లో మీ కోడ్ చూపించండి", "s3P": "5 నిమిషాలు ముందుగా వెళ్లి, 4 అంకెల కోడ్ చూపించి, డబ్బు సెలూన్‌లోనే ఎప్పటిలాగే ఇవ్వండి.", "tK": "ఎందుకు నమ్మవచ్చు", "tH": "తనిఖీ చేసిన సెలూన్‌లు, నిజమైన రేటింగ్‌లు, మాకు ఏమీ చెల్లించనక్కర్లేదు", "f1H": "లైవ్ అయ్యే ముందు తనిఖీ", "f1P": "కస్టమర్లు బుక్ చేసుకునే ముందే Clozest ఫీల్డ్ టీమ్ ప్రతి సెలూన్‌కి వెళ్లి తనిఖీ చేస్తుంది.", "f2H": "“లైసెన్స్ ఉంది” బ్యాడ్జ్", "f2P": "Clozest దాని ట్రేడ్ లైసెన్స్ తనిఖీ చేసి, అది ఇంకా చెల్లుబాటులో ఉంటేనే సెలూన్‌పై “లైసెన్స్ ఉంది” కనిపిస్తుంది.", "f3H": "మీకు ఉచితం", "f3P": "బుకింగ్‌కి ఏమీ ఖర్చు కాదు, Clozest మీ దగ్గర ఎప్పుడూ డబ్బు తీసుకోదు. డబ్బు సెలూన్‌లోనే సెలూన్‌కి ఇవ్వండి.", "fNote": "ఆన్‌లైన్ బుకింగ్ పూర్తయిన తర్వాతే కస్టమర్లు రేటింగ్ ఇస్తారు.", "rK": "తెలుసుకోవాల్సినవి", "rH": "అందరికీ సమయాలు అందుబాటులో ఉండేలా సులభమైన నియమాలు", "r1": "ఒకేసారి గరిష్ఠంగా 2 రాబోయే బుకింగ్‌లు.", "r2": "మొదలయ్యే 1 గంట ముందు వరకు, ఇంకా బుక్ చేసిన మొదటి 10 నిమిషాల్లో ఎప్పుడైనా రద్దు చేయడం ఉచితం.", "r3": "బుకింగ్ మొదలయ్యే 1 గంట ముందు వరకు మార్చవచ్చు.", "r4": "తన సమయం నుంచి 10 నిమిషాల్లో మొదలవ్వని బుకింగ్ మిస్ అయినట్టుగా గుర్తించబడుతుంది.", "r5": "60 రోజుల్లో 3 మిస్ అయిన బుకింగ్‌లు లేదా ఆలస్యపు రద్దులు ఉంటే 30 రోజులు ఆన్‌లైన్ బుకింగ్ ఆగిపోతుంది. అయినా మీరు నేరుగా వెళ్ళవచ్చు.", "r6": "పొరపాటున మిస్ అని గుర్తించారా? బుకింగ్ నంబర్‌తో మాకు రాయండి, మేము పరిశీలిస్తాం.", "qK": "ప్రశ్నలు", "qH": "ప్రజలు అడిగే ప్రశ్నలు", "q1": "Clozest కి నేను ఏమైనా చెల్లించాలా?", "a1": "లేదు. కస్టమర్లకు యాప్ ఉచితం. డబ్బు సెలూన్‌లోనే సెలూన్‌కి ఎప్పటిలాగే ఇవ్వండి.", "q2": "సైన్ ఇన్ ఎలా చేయాలి?", "a2": "మీ మొబైల్ నంబర్‌తో: మేము SMS ద్వారా 6 అంకెల కోడ్ పంపుతాం. మొదటి బుకింగ్ ముందు ఒకసారి ఈమెయిల్ కూడా వెరిఫై చేస్తారు.", "q3": "నాకు ఆలస్యం అవుతుంటే?", "a3": "బుకింగ్ తెరిచి, మొదలయ్యే 1 గంట ముందు వరకు “వేరే టైమ్‌కి మార్చండి” నొక్కండి. ఆ తర్వాత వీలైనంత త్వరగా వెళ్ళండి: బుకింగ్ తన సమయం తర్వాత 10 నిమిషాలు ఎదురుచూస్తుంది.", "q4": "ఒకటి కంటే ఎక్కువ సేవలు బుక్ చేయవచ్చా?", "a4": "అవును. సెలూన్ పేజీలో 10 వరకు సేవలు టిక్ చేయండి. మొత్తం ధర, సుమారు సమయం కింద కనిపిస్తాయి.", "q5": "Clozest ఎక్కడ పని చేస్తుంది?", "a5": "మేము హైదరాబాద్‌లోని కొన్ని ప్రాంతాలతో మొదలుపెడుతున్నాం, సెలూన్‌లు చేరుతున్న కొద్దీ కొత్త ప్రాంతాలు చేరుస్తాం.", "q6": "నా డేటా ఎక్కడ వాడతారు?", "a6": "మీ లొకేషన్‌ని మీ దగ్గరి సెలూన్‌లు వెతకడానికి వాడతాం. మీ డేటాని అమ్మం, ప్రకటనల కోసం వాడం. మీ డేటాని చూసే ప్రతి సేవతో సహా పూర్తి ప్రైవసీ పాలసీ యాప్‌లో, ఇంకా", "a6l": "ఇక్కడ", "eH": "మీ దగ్గరి సెలూన్‌లో ఖాళీ సమయం వెతకండి", "eS": "కస్టమర్లకు ఉచితం. డబ్బు సెలూన్‌లోనే ఇవ్వండి.", "eDl": "యాప్ డౌన్‌లోడ్ చేయండి", "soon2": "త్వరలో Google Play లో", "ptK": "మాతో చేరండి", "ptH": "మీకు సెలూన్ ఉందా? మీ దగ్గరి కస్టమర్ల నుంచి బుకింగ్‌లు పొందండి", "ptS": "Clozest Partner అనేది సెలూన్ యజమానులు తమ రోజును నడిపే యాప్: ఆన్‌లైన్ బుకింగ్‌లు, వాక్-ఇన్‌లు, బార్బర్లు, ధరలు, ఆఫర్లు అన్నీ ఒకే చోట. లైవ్ అయ్యే ముందు మా ఫీల్డ్ టీమ్ మీ దగ్గరికి వస్తుంది.", "ptGo": "మరింత తెలుసుకోండి", "ptWa": "WhatsApp లో మాట్లాడండి", "pt1h": "2 km లోపల కస్టమర్లు", "pt1": "మీ ఖాళీ సమయాలు చూసి బుక్ చేస్తారు, ఖాళీ గంటల్లో కూడా.", "pt2h": "రోజంతటికీ ఒక్క యాప్", "pt2": "బుకింగ్‌లు, వాక్-ఇన్‌లు, బార్బర్ల షిఫ్ట్‌లు, సెలవులు, పాత కస్టమర్లకు ఆఫర్లు.", "pt3h": "నెలకు ₹500", "pt3": "ఆమోదం నుంచి 30 రోజులు ఉచితం తర్వాత. బార్బర్లు, హెల్పర్లు ఏమీ చెల్లించరు.", "fPriv": "ప్రైవసీ పాలసీ", "fTerms": "సర్వీస్ నిబంధనలు", "fContact": "మమ్మల్ని సంప్రదించండి", "fOwn": "సెలూన్ యజమానుల కోసం", "_title": "Clozest: మీ దగ్గరి సెలూన్‌లో ఖాళీ సమయం చూసి బుక్ చేయండి"}, "ta": {"skip": "நேரடியாக உள்ளடக்கத்துக்குச் செல்லுங்கள்", "nHow": "எப்படி வேலை செய்கிறது", "nRules": "தெரிந்துகொள்ளுங்கள்", "nFaq": "கேள்விகள்", "nPart": "எங்களுடன் சேருங்கள்", "nDl": "டவுன்லோட்", "heroH": "சினிமா சீட்டை புக் செய்கிறீர்கள். ஹேர்கட்டுக்கு மட்டும் ஏன் இன்னும் வரிசையில் நிற்க வேண்டும்?", "heroS": "சினிமாவை விட சலூனுக்குத்தான் நீங்கள் அடிக்கடி போகிறீர்கள். போனிலேயே சலூன், உங்கள் சர்வீஸ்கள், காலியான நேரம் மூன்றையும் தேர்ந்தெடுங்கள்; உங்கள் நேரத்துக்குப் போய் கோட்டைக் காட்டுங்கள். விலையும் நேரமும் வீட்டிலிருந்து கிளம்பும் முன்பே தெரியும்.", "heroDl": "ஆப்பை டவுன்லோட் செய்யுங்கள்", "soon1": "விரைவில் Google Play-இல்", "heroHow": "எப்படி வேலை செய்கிறது என்று பாருங்கள்", "heroProof": "ஒவ்வொரு சலூனும் லைவ் ஆவதற்கு முன் Clozest ஃபீல்டு டீம் நேரில் சென்று சரிபார்க்கிறது.", "heroOwn": "உங்களிடம் சலூன் உள்ளதா? எங்களுடன் சேருங்கள்", "hc1": "உங்கள் அருகில் உள்ள சலூனைக் கண்டுபிடித்து, இன்று அது எவ்வளவு பிஸி என்று பாருங்கள்", "hc2": "உங்கள் சர்வீஸ்களை டிக் செய்து மொத்தத்தைப் பாருங்கள்", "hc3": "காலியான நேரத்தைத் தேர்ந்தெடுங்கள்", "hc4": "புக் ஆனது: சலூனில் கோட்டைக் காட்டி அங்கேயே பணம் கொடுங்கள்", "lhead": "2 km-க்குள் 3 சலூன்கள், அருகில் உள்ளவை முதலில்", "lc1busy": "பல நேரங்கள் காலியாக உள்ளன", "lc1next": "அடுத்த காலி நேரம்: 6:30 PM", "lc1off": "20% தள்ளுபடி · இன்று", "lc1svc": "ஹேர்கட் ₹150 · பியர்ட் ட்ரிம் ₹80 · +3 மேலும்", "lc1lic": "லைசென்ஸ் உள்ளது", "lc1km": "0.4 km தூரம்", "lc1open": "திறந்துள்ளது · 9:00 PM வரை", "lc2busy": "வேகமாக நிரம்புகிறது", "lc2next": "அடுத்த காலி நேரம்: 7:45 PM", "lc2svc": "ஹேர்கட் ₹200 · ஃபேஷியல் ₹600 · +6 மேலும்", "lc2lic": "லைசென்ஸ் உள்ளது", "lc2km": "1.1 km தூரம்", "lc2open": "திறந்துள்ளது · 9:30 PM வரை", "lc3new": "புதியது", "lc3busy": "இன்று நிரம்பிவிட்டது", "lc3next": "அடுத்த காலி நேரம்: நாளை 10:00 AM", "lc3svc": "ஹேர்கட் ₹120 · க்ளீன் ஷேவ் ₹60 · +2 மேலும்", "lc3km": "1.6 km தூரம்", "lc3open": "திறந்துள்ளது · 9:00 PM வரை", "sp_lic": "லைசென்ஸ் உள்ளது", "sp_dir": "வழியைப் பாருங்கள்", "sp_sh": "லொகேஷனை அனுப்புங்கள்", "sp_cp": "லொகேஷனை காப்பி செய்யுங்கள்", "sp_svcs": "சர்வீஸ்கள்", "ss1": "ஹேர்கட்", "sd1": "30 நிமி.", "ss2": "பியர்ட் ட்ரிம்", "sd2": "15 நிமி.", "ss3": "ஃபேஷியல்", "sd3": "45 நிமி.", "sp_cnt": "2 சர்வீஸ்கள் · ₹230", "sp_dur": "சுமார் 45 நிமி.", "sp_pick": "நேரத்தைத் தேர்ந்தெடுங்கள்", "pt_d0": "இன்று", "pt_d1": "நாளை", "pt_t": "நேரத்தைத் தேர்ந்தெடுங்கள்", "pt_mo": "காலை", "pt_e1100AM": "11:45 AM வரை", "pt_e1130AM": "12:15 PM வரை", "pt_e1145AM": "12:30 PM வரை", "pt_af": "மதியம்", "pt_e200PM": "2:45 PM வரை", "pt_e230PM": "3:15 PM வரை", "pt_e315PM": "4:00 PM வரை", "pt_ev": "மாலை", "pt_e630PM": "7:15 PM வரை", "pt_e700PM": "7:45 PM வரை", "pt_e730PM": "8:15 PM வரை", "pt_go": "11:30 AM உடன் தொடரவும்", "bk_ok": "புக் ஆகிவிட்டது! 11:30 AM-க்குச் சந்திப்போம்.", "bk_when": "இன்று, 11:30 AM", "bk_nt": "அடுத்து என்ன நடக்கும்", "bk_na": "5 நிமிடம் முன்பே வந்து, சலூனில் உங்கள் குறியீட்டைக் காட்டுங்கள்.", "bk_show": "சலூனுக்கு வந்ததும் இந்த கோடைக் காட்டுங்கள்", "bk_arr": "11:40 AM-க்குள் வந்துவிடுங்கள்; இல்லையென்றால் புக்கிங் \"வரவில்லை\" என்று குறிக்கப்படலாம்.", "bk_dir": "வழியைப் பாருங்கள்", "bk_share": "லொகேஷனை அனுப்புங்கள்", "bk_cp": "லொகேஷனை காப்பி செய்யுங்கள்", "bk_tot": "மொத்தம் · சுமார் 45 நிமி.", "bk_pay": "சலூனில் பணம் கட்டுங்கள்.", "bk_move": "வேறு நேரத்துக்கு மாற்று", "bk_cancel": "புக்கிங்கை ரத்துசெய்", "pK": "வழக்கமான முறை", "pH": "சலூன் பெஞ்சில் காத்திருப்பதை விட உங்கள் நேரம் மதிப்பானது", "p1H": "Clozest இல்லாமல்", "p1P": "நீங்கள் சலூனுக்கு நடந்து போகிறீர்கள், அங்கே ஆட்கள் காத்திருக்கிறார்கள்; ஒரு மணி நேரம் உட்கார வேண்டும், அல்லது வேறு சலூனுக்குப் போக வேண்டும். நாற்காலியில் உட்கார்ந்த பிறகுதான் விலைகள் தெரியும்.", "p2H": "Clozest உடன்", "p2P": "வீட்டிலிருந்து கிளம்பும் முன்பே ஒவ்வொரு சலூனின் சர்வீஸ்கள், விலைகள், இன்று அது எவ்வளவு பிஸி, அடுத்த காலியான நேரம் ஆகியவற்றைப் பார்க்கிறீர்கள். ஒரு நேரத்தை புக் செய்து, 5 நிமிடம் முன்னதாக வந்து உங்கள் கோட்டைக் காட்டுங்கள்.", "mK": "உங்கள் நேரம், உங்களுக்கே", "mH": "எளிதாகும் தருணங்கள்", "m1H": "ஞாயிறு கூட்டம்", "m1P": "சனிக்கிழமை இரவே புக் செய்யுங்கள். ஞாயிறு காலை வரிசையில் நிற்காமல், உங்கள் நேரத்துக்கு வாருங்கள்.", "m2H": "முக்கியமான நாள்", "m2P": "கல்யாணம், இன்டர்வியூ அல்லது டேட்? முந்தைய நாளே ஒரு நிச்சயமான நேரத்தை புக் செய்யுங்கள்; காலி நாற்காலி கிடைக்குமா என்று எதிர்பார்த்துக் காத்திருக்க வேண்டாம்.", "m3H": "வேலை முடிந்த பிறகு", "m3P": "உங்கள் அருகில் உள்ள எந்த சலூனில் இன்னும் மாலை நேரம் காலியாக இருக்கிறது என்று, சுற்றி அலையாமலே பாருங்கள்.", "bK": "உங்களுக்கு என்ன கிடைக்கும்", "bH": "போவதற்கு முன்பே சலூனைப் பற்றி எல்லாமே", "b1H": "உங்கள் அருகில் உள்ள சலூன்கள்", "b1P": "2 km-க்குள் உள்ள சலூன்கள், அருகில் உள்ளவை முதலில், அவற்றின் முகவரி, ரேட்டிங், திறந்திருக்கும் நேரத்துடன். ஃபேஷியல் போன்ற ஒரு சர்வீஸைத் தேடுங்கள்.", "b2H": "இன்று எவ்வளவு பிஸி", "b2P": "ஒவ்வொரு சலூனும் “பல நேரங்கள் காலியாக உள்ளன”, “வேகமாக நிரம்புகிறது” அல்லது “இன்று நிரம்பிவிட்டது” என்றும், அதன் அடுத்த காலியான நேரத்தையும் காட்டும்.", "b3H": "விலைகளும் ஆஃபர்களும் முன்பே", "b3P": "ஒவ்வொரு சர்வீஸும் அதன் விலை, அதற்கு ஆகும் நேரத்துடன். ஆஃபர்கள் சலூனின் கார்டில் தெரியும், 20% தள்ளுபடி · இன்று என்பது போல.", "b4H": "சலூனில் காட்ட ஒரு கோட்", "b4P": "ஒவ்வொரு புக்கிங்குக்கும் 4 இலக்க கோட் உண்டு. நீங்கள் வந்ததும் சலூன் அதை டைப் செய்யும், அதனால் வந்தது நீங்கள்தான் என்று அவர்களுக்குத் தெரியும்.", "b5H": "ஒரே தட்டலில் வழி", "b5P": "“வழியைப் பாருங்கள்” அழுத்தினால் Google Maps-இல் சலூனுக்கான வழி திறக்கும். சலூனின் லொகேஷனை அனுப்பவோ காப்பி செய்யவோ கூட முடியும்.", "b6H": "போவதற்கு முன் ஒரு நினைவூட்டல்", "b6P": "நீண்ட நேரம் முன்பே செய்த புக்கிங்குக்கு, 1 மணி நேரம் முன்பு நினைவூட்டுவோம். முந்தைய நேரம் காலியானால் சொல்லச் சொல்லுங்கள், பிறகு மாற்றுவதா வேண்டாமா என்று நீங்களே முடிவு செய்யுங்கள்.", "b7H": "நேரம் மாற்றுங்கள் அல்லது ரத்து செய்யுங்கள்", "b7P": "புக்கிங்கிலிருந்தே வேறு நேரத்துக்கு மாற்றுங்கள் அல்லது ரத்து செய்யுங்கள், 1 மணி நேரம் முன்பு வரை இலவசம். சலூன் உங்கள் புக்கிங்கை ரத்து செய்தாலோ உங்கள் பார்பரை மாற்றினாலோ உங்களுக்கு மெசேஜ் வரும்.", "b8H": "சேமித்த இடங்கள்", "b8P": "வீடு, வேலை இடம் அல்லது எந்த முகவரியையும் சேமித்து வையுங்கள்; நீங்கள் எங்கிருந்தாலும் அதன் அருகில் உள்ள சலூன்களைக் கண்டுபிடிக்கலாம்.", "b9H": "உங்கள் மொழியில்", "b9P": "English, हिन्दी, తెలుగు, தமிழ், ಕನ್ನಡ மற்றும் मराठी.", "hK": "எப்படி வேலை செய்கிறது", "hH": "மூன்று படிகளில் புக்கிங்", "s1H": "ஒரு சலூனைத் திறந்து உங்கள் சர்வீஸ்களை டிக் செய்யுங்கள்", "s1P": "மொத்த விலையும் ஏறக்குறைய எவ்வளவு நேரம் ஆகும் என்பதும் கீழே தெரியும். பிறகு “நேரத்தைத் தேர்ந்தெடுங்கள்” அழுத்துங்கள்.", "s2H": "ஒரு நாளையும் காலியான நேரத்தையும் தேர்ந்தெடுங்கள்", "s2P": "ஒவ்வொரு நாளும் எவ்வளவு பிஸி என்பதை வண்ணப் புள்ளி காட்டும். கீழே உள்ள பட்டனை அழுத்தி, “புக்கிங்கை உறுதிசெய்” இல் விவரங்களைச் சரிபார்த்து, “இப்போதே புக் செய்” அழுத்துங்கள்.", "s3H": "சலூனில் உங்கள் கோட்டைக் காட்டுங்கள்", "s3P": "5 நிமிடம் முன்னதாக வந்து, 4 இலக்க கோட்டைக் காட்டி, வழக்கம்போல சலூனில் அங்கேயே பணம் கொடுங்கள்.", "tK": "ஏன் நம்பலாம்", "tH": "சரிபார்த்த சலூன்கள், உண்மையான ரேட்டிங்குகள், எங்களுக்கு எதுவும் கட்ட வேண்டாம்", "f1H": "லைவ் ஆவதற்கு முன் நேரில் சரிபார்ப்பு", "f1P": "கஸ்டமர்கள் புக் செய்வதற்கு முன்பே, Clozest ஃபீல்டு டீம் ஒவ்வொரு சலூனுக்கும் நேரில் சென்று சரிபார்க்கிறது.", "f2H": "“லைசென்ஸ் உள்ளது” பேட்ஜ்", "f2P": "Clozest ஒரு சலூனின் டிரேட் லைசென்ஸைச் சரிபார்த்து, அது இன்னும் செல்லுபடியாக இருந்தால் மட்டுமே அந்த சலூனில் “லைசென்ஸ் உள்ளது” தெரியும்.", "f3H": "உங்களுக்கு இலவசம்", "f3P": "புக்கிங்குக்கு எந்தச் செலவும் இல்லை, Clozest உங்களிடம் ஒருபோதும் பணம் வாங்காது. சலூனில் சலூனுக்கே பணம் கொடுங்கள்.", "fNote": "ஆன்லைன் புக்கிங் முடிந்த பிறகு கஸ்டமர்கள் கொடுப்பதுதான் ரேட்டிங்குகள்.", "rK": "தெரிந்துகொள்ளுங்கள்", "rH": "எல்லோருக்கும் நேரம் கிடைக்க, எளிய விதிகள்", "r1": "ஒரே நேரத்தில் அதிகபட்சம் 2 வரப்போகும் புக்கிங்குகள்.", "r2": "தொடங்கும் நேரத்துக்கு 1 மணி நேரம் முன்பு வரை ரத்து செய்வது இலவசம்; புக் செய்த முதல் 10 நிமிடங்களுக்குள் எப்போதும் இலவசம்.", "r3": "ஒரு புக்கிங்கை அது தொடங்குவதற்கு 1 மணி நேரம் முன்பு வரை மாற்றலாம்.", "r4": "புக்கிங் நேரத்திலிருந்து 10 நிமிடங்களுக்குள் தொடங்காத புக்கிங் தவறியதாகக் குறிக்கப்படும்.", "r5": "60 நாட்களுக்குள் 3 தவறிய புக்கிங்குகள் அல்லது தாமதமான ரத்துகள் இருந்தால், 30 நாட்களுக்கு ஆன்லைன் புக்கிங் நிறுத்தப்படும். அப்போதும் நீங்கள் நேரடியாக (வாக்-இன்) போகலாம்.", "r6": "தவறுதலாக தவறியதாகக் குறிக்கப்பட்டதா? புக்கிங் நம்பருடன் எங்களுக்கு எழுதுங்கள், நாங்கள் பார்க்கிறோம்.", "qK": "கேள்விகள்", "qH": "மக்கள் கேட்கும் கேள்விகள்", "q1": "நான் Clozest-க்கு ஏதாவது பணம் கட்ட வேண்டுமா?", "a1": "இல்லை. கஸ்டமர்களுக்கு ஆப் இலவசம். எப்போதும் போலவே சலூனில் சலூனுக்கே பணம் கொடுங்கள்.", "q2": "எப்படி லாகின் செய்வது?", "a2": "உங்கள் மொபைல் நம்பரில்: SMS மூலம் 6 இலக்க கோட் அனுப்புவோம். முதல் புக்கிங்குக்கு முன் ஒரு முறை ஈமெயிலையும் சரிபார்க்க வேண்டும்.", "q3": "எனக்குத் தாமதமானால் என்ன செய்வது?", "a3": "புக்கிங்கைத் திறந்து “வேறு நேரத்துக்கு மாற்று” அழுத்துங்கள், அது தொடங்குவதற்கு 1 மணி நேரம் முன்பு வரை. அதன் பிறகு, முடிந்தவரை சீக்கிரம் போங்கள்: புக்கிங் நேரத்துக்குப் பிறகு 10 நிமிடங்கள் காத்திருக்கும்.", "q4": "ஒன்றுக்கு மேற்பட்ட சர்வீஸ்களை புக் செய்யலாமா?", "a4": "ஆம். சலூனின் பக்கத்தில் 10 சர்வீஸ்கள் வரை டிக் செய்யுங்கள். மொத்த விலையும் ஏறக்குறைய எவ்வளவு நேரம் ஆகும் என்பதும் கீழே தெரியும்.", "q5": "Clozest எங்கே வேலை செய்கிறது?", "a5": "ஹைதராபாத்தின் சில பகுதிகளில் தொடங்குகிறோம்; சலூன்கள் சேரச் சேர, மேலும் சலூன்களையும் பகுதிகளையும் சேர்க்கிறோம்.", "q6": "என் தகவல்கள் எங்கே பயன்படுத்தப்படுகின்றன?", "a6": "உங்கள் அருகில் உள்ள சலூன்களைக் கண்டுபிடிக்க உங்கள் லொகேஷன் பயன்படுகிறது. உங்கள் தகவல்களை நாங்கள் விற்பதில்லை, விளம்பரங்களுக்குப் பயன்படுத்துவதில்லை. உங்கள் தகவல்களைக் கையாளும் ஒவ்வொரு சர்வீஸும் உள்ள முழு பிரைவசி பாலிசி ஆப்பில் உள்ளது, மேலும்", "a6l": "இங்கே", "eH": "உங்கள் அருகில் உள்ள சலூனில் காலியான நேரத்தைக் கண்டுபிடியுங்கள்", "eS": "கஸ்டமர்களுக்கு இலவசம். சலூனில் சலூனுக்கே பணம் கொடுங்கள்.", "eDl": "ஆப்பை டவுன்லோட் செய்யுங்கள்", "soon2": "விரைவில் Google Play-இல்", "ptK": "எங்களுடன் சேருங்கள்", "ptH": "உங்களிடம் சலூன் உள்ளதா? அருகில் உள்ள கஸ்டமர்களிடமிருந்து புக்கிங்குகள் பெறுங்கள்", "ptS": "Clozest Partner என்பது சலூன் ஓனர்கள் தங்கள் நாளை நடத்தப் பயன்படுத்தும் ஆப்: ஆன்லைன் புக்கிங்குகள், வாக்-இன்கள், பார்பர்கள், விலைகள், ஆஃபர்கள் எல்லாம் ஒரே இடத்தில். நீங்கள் லைவ் ஆவதற்கு முன் எங்கள் ஃபீல்டு டீம் உங்களிடம் நேரில் வரும்.", "ptGo": "மேலும் தெரிந்துகொள்ளுங்கள்", "ptWa": "WhatsApp-இல் எங்களுடன் பேசுங்கள்", "pt1h": "2 km-க்குள் உள்ள கஸ்டமர்கள்", "pt1": "உங்கள் காலியான நேரங்களைப் பார்த்து புக் செய்வார்கள், கூட்டம் குறைவான நேரங்களிலும் கூட.", "pt2h": "நாள் முழுவதற்கும் ஒரே ஆப்", "pt2": "புக்கிங்குகள், வாக்-இன்கள், பார்பர்களின் ஷிஃப்ட் மற்றும் லீவு, பழைய கஸ்டமர்களுக்கு ஆஃபர்கள்.", "pt3h": "மாதம் ₹500", "pt3": "அப்ரூவல் ஆனதிலிருந்து 30 நாட்கள் இலவசத்துக்குப் பிறகு. பார்பர்களும் உதவியாளர்களும் எதுவும் கட்ட வேண்டாம்.", "fPriv": "பிரைவசி பாலிசி", "fTerms": "சேவை விதிமுறைகள்", "fContact": "எங்களைத் தொடர்புகொள்ளுங்கள்", "fOwn": "சலூன் ஓனர்களுக்கு", "_title": "Clozest: உங்கள் அருகில் உள்ள சலூன்களில் காலியான நேரங்களைப் பார்த்து ஒன்றை புக் செய்யுங்கள்"}, "kn": {"skip": "ನೇರವಾಗಿ ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ", "nHow": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ", "nRules": "ತಿಳಿದಿರಬೇಕಾದ ವಿಷಯಗಳು", "nFaq": "ಪ್ರಶ್ನೆಗಳು", "nPart": "ನಮ್ಮ ಜೊತೆ ಸೇರಿ", "nDl": "ಡೌನ್‌ಲೋಡ್", "heroH": "ಸಿನಿಮಾ ಸೀಟ್ ಬುಕ್ ಮಾಡುತ್ತೀರಿ. ಹಾಗಾದರೆ ಹೇರ್‌ಕಟ್‌ಗೆ ಇನ್ನೂ ಕ್ಯೂನಲ್ಲಿ ಯಾಕೆ?", "heroS": "ಸಿನಿಮಾಗಿಂತ ಸಲೂನ್‌ಗೇ ನೀವು ಎಷ್ಟೋ ಹೆಚ್ಚು ಸಲ ಹೋಗುತ್ತೀರಿ. ಫೋನ್‌ನಲ್ಲೇ ಸಲೂನ್, ನಿಮ್ಮ ಸೇವೆಗಳು ಮತ್ತು ಖಾಲಿ ಸಮಯ ಆರಿಸಿ; ನಿಮ್ಮ ಸಮಯಕ್ಕೆ ಹೋಗಿ ಕೋಡ್ ತೋರಿಸಿ. ಬೆಲೆ ಮತ್ತು ಸಮಯ ಮನೆಯಿಂದ ಹೊರಡುವ ಮುಂಚೆಯೇ ಗೊತ್ತಿರುತ್ತದೆ.", "heroDl": "ಆ್ಯಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ", "soon1": "ಶೀಘ್ರದಲ್ಲೇ Google Play ನಲ್ಲಿ", "heroHow": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ನೋಡಿ", "heroProof": "ಪ್ರತಿ ಸಲೂನ್ ಲೈವ್ ಆಗುವ ಮುಂಚೆ Clozest ಫೀಲ್ಡ್ ಟೀಮ್ ಅಲ್ಲಿಗೆ ಬಂದು ಪರಿಶೀಲಿಸುತ್ತದೆ.", "heroOwn": "ನಿಮ್ಮದೇ ಸಲೂನ್ ಇದೆಯೇ? ನಮ್ಮ ಜೊತೆ ಸೇರಿ", "hc1": "ನಿಮ್ಮ ಹತ್ತಿರದ ಸಲೂನ್ ಹುಡುಕಿ, ಇಂದು ಅದು ಎಷ್ಟು ಬ್ಯುಸಿ ಇದೆ ಎಂದು ನೋಡಿ", "hc2": "ನಿಮ್ಮ ಸೇವೆಗಳಿಗೆ ಟಿಕ್ ಮಾಡಿ, ಒಟ್ಟು ಮೊತ್ತ ನೋಡಿ", "hc3": "ಖಾಲಿ ಸಮಯ ಆರಿಸಿ", "hc4": "ಬುಕ್ ಆಯಿತು: ಸಲೂನ್‌ನಲ್ಲಿ ಕೋಡ್ ತೋರಿಸಿ, ಅಲ್ಲೇ ಹಣ ಕೊಡಿ", "lhead": "2 km ಒಳಗೆ 3 ಸಲೂನ್‌ಗಳು, ಹತ್ತಿರದ್ದು ಮೊದಲು", "lc1busy": "ಹಲವು ಸಮಯಗಳು ಖಾಲಿ ಇವೆ", "lc1next": "ಮುಂದಿನ ಖಾಲಿ: 6:30 PM", "lc1off": "20% ಕಡಿಮೆ · ಇಂದು", "lc1svc": "ಹೇರ್‌ಕಟ್ ₹150 · ಬಿಯರ್ಡ್ ಟ್ರಿಮ್ ₹80 · +ಇನ್ನೂ 3", "lc1lic": "ಲೈಸೆನ್ಸ್ ಇದೆ", "lc1km": "0.4 km ದೂರ", "lc1open": "ತೆರೆದಿದೆ · 9:00 PM ವರೆಗೆ", "lc2busy": "ಬೇಗ ತುಂಬುತ್ತಿದೆ", "lc2next": "ಮುಂದಿನ ಖಾಲಿ: 7:45 PM", "lc2svc": "ಹೇರ್‌ಕಟ್ ₹200 · ಫೇಶಿಯಲ್ ₹600 · +ಇನ್ನೂ 6", "lc2lic": "ಲೈಸೆನ್ಸ್ ಇದೆ", "lc2km": "1.1 km ದೂರ", "lc2open": "ತೆರೆದಿದೆ · 9:30 PM ವರೆಗೆ", "lc3new": "ಹೊಸದು", "lc3busy": "ಇಂದು ತುಂಬಿದೆ", "lc3next": "ಮುಂದಿನ ಖಾಲಿ: ನಾಳೆ 10:00 AM", "lc3svc": "ಹೇರ್‌ಕಟ್ ₹120 · ಕ್ಲೀನ್ ಶೇವ್ ₹60 · +ಇನ್ನೂ 2", "lc3km": "1.6 km ದೂರ", "lc3open": "ತೆರೆದಿದೆ · 9:00 PM ವರೆಗೆ", "sp_lic": "ಲೈಸೆನ್ಸ್ ಇದೆ", "sp_dir": "ದಾರಿ ತೋರಿಸಿ", "sp_sh": "ಲೊಕೇಶನ್ ಕಳಿಸಿ", "sp_cp": "ಲೊಕೇಶನ್ ಕಾಪಿ ಮಾಡಿ", "sp_svcs": "ಸೇವೆಗಳು", "ss1": "ಹೇರ್‌ಕಟ್", "sd1": "30 ನಿಮಿ.", "ss2": "ಬಿಯರ್ಡ್ ಟ್ರಿಮ್", "sd2": "15 ನಿಮಿ.", "ss3": "ಫೇಶಿಯಲ್", "sd3": "45 ನಿಮಿ.", "sp_cnt": "2 ಸೇವೆಗಳು · ₹230", "sp_dur": "ಸುಮಾರು 45 ನಿಮಿ.", "sp_pick": "ಸಮಯ ಆರಿಸಿ", "pt_d0": "ಇಂದು", "pt_d1": "ನಾಳೆ", "pt_t": "ಸಮಯ ಆರಿಸಿ", "pt_mo": "ಬೆಳಿಗ್ಗೆ", "pt_e1100AM": "11:45 AM ವರೆಗೆ", "pt_e1130AM": "12:15 PM ವರೆಗೆ", "pt_e1145AM": "12:30 PM ವರೆಗೆ", "pt_af": "ಮಧ್ಯಾಹ್ನ", "pt_e200PM": "2:45 PM ವರೆಗೆ", "pt_e230PM": "3:15 PM ವರೆಗೆ", "pt_e315PM": "4:00 PM ವರೆಗೆ", "pt_ev": "ಸಂಜೆ", "pt_e630PM": "7:15 PM ವರೆಗೆ", "pt_e700PM": "7:45 PM ವರೆಗೆ", "pt_e730PM": "8:15 PM ವರೆಗೆ", "pt_go": "11:30 AM ಜೊತೆ ಮುಂದುವರಿಸಿ", "bk_ok": "ಬುಕ್ ಆಯಿತು! 11:30 AM ಕ್ಕೆ ಸಿಗೋಣ.", "bk_when": "ಇಂದು, 11:30 AM", "bk_nt": "ಮುಂದೆ ಏನಾಗುತ್ತದೆ", "bk_na": "5 ನಿಮಿಷ ಮೊದಲೇ ಬನ್ನಿ, ಸಲೂನ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಕೋಡ್ ತೋರಿಸಿ.", "bk_show": "ಸಲೂನ್‌ಗೆ ಬಂದಾಗ ಈ ಕೋಡ್ ತೋರಿಸಿ", "bk_arr": "11:40 AM ಒಳಗೆ ಬನ್ನಿ, ಇಲ್ಲದಿದ್ದರೆ ಬುಕಿಂಗ್ ತಪ್ಪಿಹೋಯಿತು ಎಂದು ಗುರುತಿಸಬಹುದು.", "bk_dir": "ದಾರಿ ತೋರಿಸಿ", "bk_share": "ಲೊಕೇಶನ್ ಕಳಿಸಿ", "bk_cp": "ಲೊಕೇಶನ್ ಕಾಪಿ ಮಾಡಿ", "bk_tot": "ಒಟ್ಟು · ಸುಮಾರು 45 ನಿಮಿ.", "bk_pay": "ಹಣವನ್ನು ಸಲೂನ್‌ನಲ್ಲಿ ಕೊಡಿ.", "bk_move": "ಬೇರೆ ಸಮಯಕ್ಕೆ ಬದಲಾಯಿಸಿ", "bk_cancel": "ಬುಕಿಂಗ್ ರದ್ದು ಮಾಡಿ", "pK": "ಮಾಮೂಲಿ ರೀತಿ", "pH": "ಸಲೂನ್ ಬೆಂಚ್ ಮೇಲೆ ಕಾಯುವುದಕ್ಕಿಂತ ನಿಮ್ಮ ಸಮಯ ಅಮೂಲ್ಯ", "p1H": "Clozest ಇಲ್ಲದೆ", "p1P": "ನೀವು ಸಲೂನ್‌ಗೆ ಹೋಗುತ್ತೀರಿ, ಅಲ್ಲಿ ಜನ ಕಾಯುತ್ತಿರುತ್ತಾರೆ; ಒಂದು ಗಂಟೆ ಕೂರಬೇಕು ಅಥವಾ ಬೇರೆ ಸಲೂನ್ ನೋಡಬೇಕು. ಕುರ್ಚಿಯಲ್ಲಿ ಕೂತ ಮೇಲೆಯೇ ಬೆಲೆಗಳು ಗೊತ್ತಾಗುತ್ತವೆ.", "p2H": "Clozest ಜೊತೆ", "p2P": "ಮನೆಯಿಂದ ಹೊರಡುವ ಮುಂಚೆಯೇ ಪ್ರತಿ ಸಲೂನ್‌ನ ಸೇವೆಗಳು ಮತ್ತು ಬೆಲೆಗಳು, ಇಂದು ಅದು ಎಷ್ಟು ಬ್ಯುಸಿ ಇದೆ ಮತ್ತು ಅದರ ಮುಂದಿನ ಖಾಲಿ ಸಮಯ ನಿಮಗೆ ಕಾಣುತ್ತದೆ. ಒಂದು ಸಮಯ ಬುಕ್ ಮಾಡಿ, 5 ನಿಮಿಷ ಮೊದಲೇ ಬಂದು ನಿಮ್ಮ ಕೋಡ್ ತೋರಿಸಿ.", "mK": "ನಿಮ್ಮ ಸಮಯ ನಿಮಗೇ", "mH": "ಸುಲಭವಾಗುವ ಸಂದರ್ಭಗಳು", "m1H": "ಭಾನುವಾರದ ಜನಜಂಗುಳಿ", "m1P": "ಶನಿವಾರ ರಾತ್ರಿಯೇ ಬುಕ್ ಮಾಡಿ. ಭಾನುವಾರ ಬೆಳಗಿನ ಕ್ಯೂ ಸೇರುವ ಬದಲು ನಿಮ್ಮ ಸಮಯಕ್ಕೆ ಬನ್ನಿ.", "m2H": "ಮುಖ್ಯವಾದ ದಿನ", "m2P": "ಮದುವೆ, ಇಂಟರ್‌ವ್ಯೂ ಅಥವಾ ಡೇಟ್? ಹಿಂದಿನ ದಿನವೇ ಒಂದು ನಿಗದಿತ ಸಮಯ ಬುಕ್ ಮಾಡಿ; ಖಾಲಿ ಕುರ್ಚಿ ಸಿಗುತ್ತೋ ಇಲ್ಲವೋ ಅಂತ ಕಾಯಬೇಕಿಲ್ಲ.", "m3H": "ಕೆಲಸದ ನಂತರ", "m3P": "ನಿಮ್ಮ ಹತ್ತಿರದ ಯಾವ ಸಲೂನ್‌ನಲ್ಲಿ ಸಂಜೆ ಇನ್ನೂ ಖಾಲಿ ಸಮಯ ಇದೆ ಎಂದು, ಸುತ್ತಾಡಿ ವಿಚಾರಿಸದೆಯೇ ನೋಡಿ.", "bK": "ನಿಮಗೆ ಏನು ಸಿಗುತ್ತದೆ", "bH": "ಹೋಗುವ ಮುಂಚೆಯೇ ಸಲೂನ್ ಬಗ್ಗೆ ಎಲ್ಲವೂ", "b1H": "ನಿಮ್ಮ ಹತ್ತಿರದ ಸಲೂನ್‌ಗಳು", "b1P": "2 km ಒಳಗಿನ ಸಲೂನ್‌ಗಳು, ಹತ್ತಿರದ್ದು ಮೊದಲು — ಅವುಗಳ ವಿಳಾಸ, ರೇಟಿಂಗ್ ಮತ್ತು ತೆರೆದಿರುವ ಸಮಯದ ಜೊತೆಗೆ. ಫೇಶಿಯಲ್‌ನಂತಹ ಸೇವೆಯನ್ನು ಹುಡುಕಿ.", "b2H": "ಇಂದು ಎಷ್ಟು ಬ್ಯುಸಿ ಇದೆ", "b2P": "ಪ್ರತಿ ಸಲೂನ್‌ನಲ್ಲಿ “ಹಲವು ಸಮಯಗಳು ಖಾಲಿ ಇವೆ”, “ಬೇಗ ತುಂಬುತ್ತಿದೆ” ಅಥವಾ “ಇಂದು ತುಂಬಿದೆ” ಮತ್ತು ಅದರ ಮುಂದಿನ ಖಾಲಿ ಸಮಯ ಕಾಣುತ್ತದೆ.", "b3H": "ಬೆಲೆಗಳು ಮತ್ತು ಆಫರ್‌ಗಳು ಮೊದಲೇ", "b3P": "ಪ್ರತಿ ಸೇವೆ, ಅದರ ಬೆಲೆ ಮತ್ತು ಅದಕ್ಕೆ ಬೇಕಾಗುವ ಸಮಯದ ಜೊತೆಗೆ. ಆಫರ್‌ಗಳು ಸಲೂನ್‌ನ ಕಾರ್ಡ್ ಮೇಲೆ ಕಾಣುತ್ತವೆ, ಉದಾ. 20% ಕಡಿಮೆ · ಇಂದು.", "b4H": "ಸಲೂನ್‌ನಲ್ಲಿ ತೋರಿಸಲು ಒಂದು ಕೋಡ್", "b4P": "ಪ್ರತಿ ಬುಕಿಂಗ್‌ಗೆ 4 ಅಂಕಿಯ ಕೋಡ್ ಇರುತ್ತದೆ. ನೀವು ಬಂದಾಗ ಸಲೂನ್‌ನವರು ಅದನ್ನು ಟೈಪ್ ಮಾಡುತ್ತಾರೆ, ಆಗ ಬಂದಿರುವುದು ನೀವೇ ಎಂದು ಅವರಿಗೆ ಗೊತ್ತಾಗುತ್ತದೆ.", "b5H": "ಒಂದೇ ಒತ್ತಿನಲ್ಲಿ ದಾರಿ", "b5P": "“ದಾರಿ ತೋರಿಸಿ” ಒತ್ತಿದರೆ Google Maps ನಲ್ಲಿ ಸಲೂನ್‌ಗೆ ದಾರಿ ತೆರೆಯುತ್ತದೆ. ಸಲೂನ್‌ನ ಲೊಕೇಶನ್ ಅನ್ನು ಶೇರ್ ಅಥವಾ ಕಾಪಿ ಕೂಡ ಮಾಡಬಹುದು.", "b6H": "ಹೋಗುವ ಮುಂಚೆ ನೆನಪಿಸುತ್ತೇವೆ", "b6P": "ತುಂಬಾ ಮುಂಚಿತವಾಗಿ ಮಾಡಿದ ಬುಕಿಂಗ್‌ಗೆ 1 ಗಂಟೆ ಮುಂಚೆ ನಿಮಗೆ ನೆನಪಿಸುತ್ತೇವೆ. ಇದಕ್ಕಿಂತ ಮುಂಚಿನ ಸಮಯ ಖಾಲಿಯಾದರೆ ತಿಳಿಸಲು ಹೇಳಿ, ನಂತರ ಸಮಯ ಬದಲಾಯಿಸಬೇಕೇ ಬೇಡವೇ ಎಂದು ನೀವೇ ನಿರ್ಧರಿಸಿ.", "b7H": "ಸಮಯ ಬದಲಾಯಿಸಿ ಅಥವಾ ರದ್ದು ಮಾಡಿ", "b7P": "ಬುಕಿಂಗ್‌ನಿಂದಲೇ ಬೇರೆ ಸಮಯಕ್ಕೆ ಬದಲಾಯಿಸಿ ಅಥವಾ ರದ್ದು ಮಾಡಿ — 1 ಗಂಟೆ ಮುಂಚೆವರೆಗೆ ಉಚಿತ. ಸಲೂನ್ ನಿಮ್ಮ ಬುಕಿಂಗ್ ರದ್ದು ಮಾಡಿದರೆ ಅಥವಾ ನಿಮ್ಮ ಬಾರ್ಬರ್ ಅನ್ನು ಬದಲಾಯಿಸಿದರೆ, ನಿಮಗೆ ಮೆಸೇಜ್ ಬರುತ್ತದೆ.", "b8H": "ಸೇವ್ ಮಾಡಿದ ಜಾಗಗಳು", "b8P": "ಮನೆ, ಆಫೀಸ್ ಅಥವಾ ಯಾವುದೇ ವಿಳಾಸ ಸೇವ್ ಮಾಡಿ, ನೀವು ಎಲ್ಲೇ ಇದ್ದರೂ ಅದರ ಹತ್ತಿರದ ಸಲೂನ್ ಹುಡುಕಬಹುದು.", "b9H": "ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ", "b9P": "English, हिन्दी, తెలుగు, தமிழ், ಕನ್ನಡ ಮತ್ತು मराठी.", "hK": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ", "hH": "ಮೂರು ಹಂತಗಳಲ್ಲಿ ಬುಕಿಂಗ್", "s1H": "ಸಲೂನ್ ತೆರೆಯಿರಿ, ನಿಮ್ಮ ಸೇವೆಗಳಿಗೆ ಟಿಕ್ ಮಾಡಿ", "s1P": "ಒಟ್ಟು ಮೊತ್ತ ಮತ್ತು ಸುಮಾರು ಎಷ್ಟು ಸಮಯ ಬೇಕು ಎಂಬುದು ಕೆಳಗೆ ಕಾಣುತ್ತದೆ. ನಂತರ “ಸಮಯ ಆರಿಸಿ” ಒತ್ತಿ.", "s2H": "ಒಂದು ದಿನ ಮತ್ತು ಖಾಲಿ ಸಮಯ ಆರಿಸಿ", "s2P": "ಬಣ್ಣದ ಚುಕ್ಕೆ ಪ್ರತಿ ದಿನ ಎಷ್ಟು ಬ್ಯುಸಿ ಇದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ. ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ, “ಬುಕಿಂಗ್ ಖಚಿತಪಡಿಸಿ” ನಲ್ಲಿ ವಿವರಗಳನ್ನು ನೋಡಿ, “ಈಗ ಬುಕ್ ಮಾಡಿ” ಒತ್ತಿ.", "s3H": "ಸಲೂನ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಕೋಡ್ ತೋರಿಸಿ", "s3P": "5 ನಿಮಿಷ ಮೊದಲೇ ಬನ್ನಿ, 4 ಅಂಕಿಯ ಕೋಡ್ ತೋರಿಸಿ, ಮಾಮೂಲಿನಂತೆ ಅಲ್ಲೇ ಸಲೂನ್‌ಗೆ ಹಣ ಕೊಡಿ.", "tK": "ಇದನ್ನು ಯಾಕೆ ನಂಬಬಹುದು", "tH": "ಪರಿಶೀಲಿಸಿದ ಸಲೂನ್‌ಗಳು, ನಿಜವಾದ ರೇಟಿಂಗ್‌ಗಳು, ನಮಗೆ ಏನೂ ಕೊಡಬೇಕಿಲ್ಲ", "f1H": "ಲೈವ್ ಆಗುವ ಮುಂಚೆ ಭೇಟಿ", "f1P": "ಗ್ರಾಹಕರು ಬುಕ್ ಮಾಡುವ ಮುಂಚೆ Clozest ಫೀಲ್ಡ್ ಟೀಮ್ ಪ್ರತಿ ಸಲೂನ್‌ಗೆ ಬಂದು ಪರಿಶೀಲಿಸುತ್ತದೆ.", "f2H": "“ಲೈಸೆನ್ಸ್ ಇದೆ” ಬ್ಯಾಡ್ಜ್", "f2P": "Clozest ಸಲೂನ್‌ನ ಟ್ರೇಡ್ ಲೈಸೆನ್ಸ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿದ್ದರೆ ಮತ್ತು ಅದು ಇನ್ನೂ ಮಾನ್ಯವಾಗಿದ್ದರೆ ಮಾತ್ರ ಆ ಸಲೂನ್‌ನಲ್ಲಿ “ಲೈಸೆನ್ಸ್ ಇದೆ” ಕಾಣುತ್ತದೆ.", "f3H": "ನಿಮಗೆ ಉಚಿತ", "f3P": "ಬುಕಿಂಗ್‌ಗೆ ಏನೂ ಖರ್ಚಿಲ್ಲ, Clozest ಎಂದಿಗೂ ನಿಮ್ಮಿಂದ ಹಣ ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ. ಹಣವನ್ನು ಸಲೂನ್‌ನಲ್ಲೇ ಸಲೂನ್‌ಗೆ ಕೊಡಿ.", "fNote": "ಆನ್‌ಲೈನ್ ಬುಕಿಂಗ್ ಮುಗಿದ ನಂತರ ಗ್ರಾಹಕರು ಕೊಡುವ ರೇಟಿಂಗ್‌ಗಳು ಇವು.", "rK": "ತಿಳಿದಿರಬೇಕಾದ ವಿಷಯಗಳು", "rH": "ಎಲ್ಲರಿಗೂ ಸಮಯ ಖಾಲಿ ಸಿಗಲು ಸರಳ ನಿಯಮಗಳು", "r1": "ಒಂದೇ ಸಲಕ್ಕೆ ಮುಂದಿನ 2 ಬುಕಿಂಗ್‌ಗಳವರೆಗೆ ಮಾತ್ರ.", "r2": "ಶುರುವಾಗುವ 1 ಗಂಟೆ ಮುಂಚೆವರೆಗೆ ರದ್ದು ಮಾಡುವುದು ಉಚಿತ; ಬುಕ್ ಮಾಡಿದ ಮೊದಲ 10 ನಿಮಿಷಗಳಲ್ಲಿ ಯಾವಾಗಲೂ ಉಚಿತ.", "r3": "ಬುಕಿಂಗ್ ಶುರುವಾಗುವ 1 ಗಂಟೆ ಮುಂಚೆವರೆಗೆ ಅದರ ಸಮಯ ಬದಲಾಯಿಸಬಹುದು.", "r4": "ಬುಕಿಂಗ್ ಸಮಯದಿಂದ 10 ನಿಮಿಷದೊಳಗೆ ಶುರುವಾಗದಿದ್ದರೆ, ಅದನ್ನು ಮಿಸ್ ಎಂದು ಗುರುತಿಸಲಾಗುತ್ತದೆ.", "r5": "60 ದಿನಗಳಲ್ಲಿ 3 ಮಿಸ್ ಆದ ಬುಕಿಂಗ್‌ಗಳು ಅಥವಾ ತಡವಾದ ರದ್ದುಗಳು ಆದರೆ, 30 ದಿನ ಆನ್‌ಲೈನ್ ಬುಕಿಂಗ್ ನಿಲ್ಲುತ್ತದೆ. ಆದರೂ ನೀವು ನೇರವಾಗಿ ಸಲೂನ್‌ಗೆ ಹೋಗಬಹುದು.", "r6": "ತಪ್ಪಾಗಿ ಮಿಸ್ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆಯೇ? ಬುಕಿಂಗ್ ನಂಬರ್ ಜೊತೆ ನಮಗೆ ಬರೆಯಿರಿ, ನಾವು ಪರಿಶೀಲಿಸುತ್ತೇವೆ.", "qK": "ಪ್ರಶ್ನೆಗಳು", "qH": "ಜನರು ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು", "q1": "ನಾನು Clozest ಗೆ ಏನಾದರೂ ಹಣ ಕೊಡಬೇಕೇ?", "a1": "ಇಲ್ಲ. ಗ್ರಾಹಕರಿಗೆ ಆ್ಯಪ್ ಉಚಿತ. ಯಾವಾಗಲೂ ಕೊಡುವಂತೆಯೇ, ಹಣವನ್ನು ಸಲೂನ್‌ನಲ್ಲೇ ಸಲೂನ್‌ಗೆ ಕೊಡಿ.", "q2": "ಸೈನ್ ಇನ್ ಮಾಡುವುದು ಹೇಗೆ?", "a2": "ನಿಮ್ಮ ಮೊಬೈಲ್ ನಂಬರ್‌ನಿಂದ: ನಾವು SMS ಮೂಲಕ 6 ಅಂಕಿಯ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ. ಮೊದಲ ಬುಕಿಂಗ್‌ಗೆ ಮುಂಚೆ ಒಮ್ಮೆ ಇಮೇಲ್ ಕೂಡ ಪರಿಶೀಲಿಸಬೇಕು.", "q3": "ನನಗೆ ತಡವಾದರೆ ಏನು ಮಾಡುವುದು?", "a3": "ಬುಕಿಂಗ್ ಶುರುವಾಗುವ 1 ಗಂಟೆ ಮುಂಚೆವರೆಗೆ, ಬುಕಿಂಗ್ ತೆರೆದು “ಬೇರೆ ಸಮಯಕ್ಕೆ ಬದಲಾಯಿಸಿ” ಒತ್ತಿ. ಅದರ ನಂತರ, ಆದಷ್ಟು ಬೇಗ ಹೋಗಿ: ಬುಕಿಂಗ್ ಸಮಯದ ನಂತರ 10 ನಿಮಿಷ ಕಾಯುತ್ತದೆ.", "q4": "ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಸೇವೆಗಳಿಗೆ ಬುಕ್ ಮಾಡಬಹುದೇ?", "a4": "ಹೌದು. ಸಲೂನ್‌ನ ಪೇಜ್‌ನಲ್ಲಿ 10 ಸೇವೆಗಳವರೆಗೆ ಟಿಕ್ ಮಾಡಿ. ಒಟ್ಟು ಬೆಲೆ ಮತ್ತು ಸುಮಾರು ಎಷ್ಟು ಸಮಯ ಬೇಕು ಎಂಬುದು ಕೆಳಗೆ ಕಾಣುತ್ತದೆ.", "q5": "Clozest ಎಲ್ಲೆಲ್ಲಿ ಇದೆ?", "a5": "ನಾವು ಹೈದರಾಬಾದ್‌ನ ಕೆಲವು ಏರಿಯಾಗಳಲ್ಲಿ ಶುರು ಮಾಡುತ್ತಿದ್ದೇವೆ; ಸಲೂನ್‌ಗಳು ಸೇರುತ್ತಾ ಹೋದಂತೆ ಇನ್ನಷ್ಟು ಸಲೂನ್‌ಗಳು ಮತ್ತು ಏರಿಯಾಗಳನ್ನು ಸೇರಿಸುತ್ತೇವೆ.", "q6": "ನನ್ನ ಡೇಟಾ ಎಲ್ಲಿ ಬಳಕೆಯಾಗುತ್ತದೆ?", "a6": "ನಿಮ್ಮ ಹತ್ತಿರದ ಸಲೂನ್‌ಗಳನ್ನು ಹುಡುಕಲು ನಿಮ್ಮ ಲೊಕೇಶನ್ ಬಳಸುತ್ತೇವೆ. ನಿಮ್ಮ ಡೇಟಾವನ್ನು ನಾವು ಮಾರುವುದಿಲ್ಲ, ಜಾಹೀರಾತಿಗೂ ಬಳಸುವುದಿಲ್ಲ. ನಿಮ್ಮ ಡೇಟಾ ನೋಡಿಕೊಳ್ಳುವ ಪ್ರತಿ ಸೇವೆಯ ವಿವರದೊಂದಿಗೆ ಪೂರ್ತಿ ಪ್ರೈವಸಿ ಪಾಲಿಸಿ ಆ್ಯಪ್‌ನಲ್ಲಿ ಇದೆ, ಮತ್ತು", "a6l": "ಇಲ್ಲಿ", "eH": "ನಿಮ್ಮ ಹತ್ತಿರದ ಸಲೂನ್‌ನಲ್ಲಿ ಖಾಲಿ ಸಮಯ ಹುಡುಕಿ", "eS": "ಗ್ರಾಹಕರಿಗೆ ಉಚಿತ. ಹಣವನ್ನು ಸಲೂನ್‌ನಲ್ಲೇ ಸಲೂನ್‌ಗೆ ಕೊಡಿ.", "eDl": "ಆ್ಯಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ", "soon2": "ಶೀಘ್ರದಲ್ಲೇ Google Play ನಲ್ಲಿ", "ptK": "ನಮ್ಮ ಜೊತೆ ಸೇರಿ", "ptH": "ನಿಮ್ಮದೇ ಸಲೂನ್ ಇದೆಯೇ? ನಿಮ್ಮ ಹತ್ತಿರದ ಗ್ರಾಹಕರಿಂದ ಬುಕಿಂಗ್ ಪಡೆಯಿರಿ", "ptS": "Clozest Partner ಸಲೂನ್ ಮಾಲೀಕರು ತಮ್ಮ ದಿನದ ಕೆಲಸ ನಡೆಸಲು ಬಳಸುವ ಆ್ಯಪ್: ಆನ್‌ಲೈನ್ ಬುಕಿಂಗ್‌ಗಳು, ವಾಕ್-ಇನ್‌ಗಳು, ಬಾರ್ಬರ್‌ಗಳು, ಬೆಲೆಗಳು ಮತ್ತು ಆಫರ್‌ಗಳು — ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ. ನೀವು ಲೈವ್ ಆಗುವ ಮುಂಚೆ ನಮ್ಮ ಫೀಲ್ಡ್ ಟೀಮ್ ನಿಮ್ಮಲ್ಲಿಗೆ ಬರುತ್ತದೆ.", "ptGo": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ", "ptWa": "WhatsApp ನಲ್ಲಿ ನಮ್ಮ ಜೊತೆ ಮಾತಾಡಿ", "pt1h": "2 km ಒಳಗಿನ ಗ್ರಾಹಕರು", "pt1": "ನಿಮ್ಮ ಖಾಲಿ ಸಮಯಗಳನ್ನು ನೋಡಿ ಬುಕ್ ಮಾಡುತ್ತಾರೆ, ಗ್ರಾಹಕರು ಕಡಿಮೆ ಇರುವ ಸಮಯದಲ್ಲೂ.", "pt2h": "ದಿನದ ಕೆಲಸಕ್ಕೆ ಒಂದೇ ಆ್ಯಪ್", "pt2": "ಬುಕಿಂಗ್‌ಗಳು, ವಾಕ್-ಇನ್‌ಗಳು, ಬಾರ್ಬರ್‌ಗಳ ಶಿಫ್ಟ್ ಮತ್ತು ರಜೆ, ಹಳೆಯ ಗ್ರಾಹಕರಿಗೆ ಆಫರ್‌ಗಳು.", "pt3h": "ತಿಂಗಳಿಗೆ ₹500", "pt3": "ಒಪ್ಪಿಗೆ ಸಿಕ್ಕ ದಿನದಿಂದ 30 ದಿನ ಉಚಿತ, ಅದರ ನಂತರ. ಬಾರ್ಬರ್‌ಗಳು ಮತ್ತು ಸಹಾಯಕರು ಏನೂ ಕಟ್ಟಬೇಕಿಲ್ಲ.", "fPriv": "ಪ್ರೈವಸಿ ಪಾಲಿಸಿ", "fTerms": "ಸೇವಾ ನಿಯಮಗಳು", "fContact": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ", "fOwn": "ಸಲೂನ್ ಮಾಲೀಕರಿಗೆ", "_title": "Clozest: ನಿಮ್ಮ ಹತ್ತಿರದ ಸಲೂನ್‌ಗಳಲ್ಲಿ ಖಾಲಿ ಸಮಯ ನೋಡಿ, ಒಂದನ್ನು ಬುಕ್ ಮಾಡಿ"}, "mr": {"skip": "थेट मजकुराकडे जा", "nHow": "हे कसे चालते", "nRules": "हे लक्षात ठेवा", "nFaq": "प्रश्न", "nPart": "आमच्यासोबत जोडा", "nDl": "डाउनलोड", "heroH": "सिनेमाची सीट तुम्ही बुक करता. मग हेअरकटसाठी अजून रांगेत का?", "heroS": "सिनेमापेक्षा सलूनमध्ये तुम्ही कितीतरी जास्त वेळा जाता. फोनवरच सलून, तुमच्या सर्व्हिसेस आणि मोकळी वेळ निवडा; तुमच्या वेळेवर जा आणि कोड दाखवा. किंमत आणि वेळ घरातून निघण्याआधीच कळते.", "heroDl": "ॲप डाउनलोड करा", "soon1": "लवकरच Google Play वर", "heroHow": "हे कसे चालते ते पहा", "heroProof": "प्रत्येक सलून चालू होण्यापूर्वी Clozest ची फील्ड टीम तिथे भेट देऊन तपासणी करते.", "heroOwn": "तुमचे सलून आहे? आमच्यासोबत जोडा", "hc1": "जवळचे सलून शोधा आणि आज तिथे किती गर्दी आहे ते पहा", "hc2": "तुमच्या सर्व्हिसेसवर टिक करा आणि एकूण किंमत पहा", "hc3": "मोकळी वेळ निवडा", "hc4": "बुक झाले: सलूनमध्ये कोड दाखवा आणि पैसे तिथेच द्या", "lhead": "2 km च्या आत 3 सलून, सर्वात जवळचे आधी", "lc1busy": "अनेक वेळा मोकळ्या", "lc1next": "पुढची मोकळी वेळ: 6:30 PM", "lc1off": "20% डिस्काउंट · आज", "lc1svc": "हेअरकट ₹150 · बिअर्ड ट्रिम ₹80 · +3 आणखी", "lc1lic": "लायसन्स आहे", "lc1km": "0.4 km दूर", "lc1open": "उघडे · 9:00 PM पर्यंत", "lc2busy": "लवकर भरत आहे", "lc2next": "पुढची मोकळी वेळ: 7:45 PM", "lc2svc": "हेअरकट ₹200 · फेशियल ₹600 · +6 आणखी", "lc2lic": "लायसन्स आहे", "lc2km": "1.1 km दूर", "lc2open": "उघडे · 9:30 PM पर्यंत", "lc3new": "नवीन", "lc3busy": "आज भरलेले", "lc3next": "पुढची मोकळी वेळ: उद्या 10:00 AM", "lc3svc": "हेअरकट ₹120 · क्लीन शेव्ह ₹60 · +2 आणखी", "lc3km": "1.6 km दूर", "lc3open": "उघडे · 9:00 PM पर्यंत", "sp_lic": "लायसन्स आहे", "sp_dir": "रस्ता पहा", "sp_sh": "लोकेशन पाठवा", "sp_cp": "लोकेशन कॉपी करा", "sp_svcs": "सर्व्हिसेस", "ss1": "हेअरकट", "sd1": "30 मि.", "ss2": "बिअर्ड ट्रिम", "sd2": "15 मि.", "ss3": "फेशियल", "sd3": "45 मि.", "sp_cnt": "2 सर्व्हिसेस · ₹230", "sp_dur": "साधारण 45 मि.", "sp_pick": "वेळ निवडा", "pt_d0": "आज", "pt_d1": "उद्या", "pt_t": "वेळ निवडा", "pt_mo": "सकाळ", "pt_e1100AM": "11:45 AM पर्यंत", "pt_e1130AM": "12:15 PM पर्यंत", "pt_e1145AM": "12:30 PM पर्यंत", "pt_af": "दुपार", "pt_e200PM": "2:45 PM पर्यंत", "pt_e230PM": "3:15 PM पर्यंत", "pt_e315PM": "4:00 PM पर्यंत", "pt_ev": "संध्याकाळ", "pt_e630PM": "7:15 PM पर्यंत", "pt_e700PM": "7:45 PM पर्यंत", "pt_e730PM": "8:15 PM पर्यंत", "pt_go": "11:30 AM घेऊन पुढे चला", "bk_ok": "तुमचे बुकिंग झाले! 11:30 AM ला भेटू.", "bk_when": "आज, 11:30 AM", "bk_nt": "पुढे काय होईल", "bk_na": "5 मिनिटे आधी या आणि सलूनमध्ये तुमचा कोड दाखवा.", "bk_show": "सलूनमध्ये पोचल्यावर हा कोड दाखवा", "bk_arr": "11:40 AM पर्यंत पोचा, नाहीतर बुकिंग चुकले म्हणून नोंदले जाऊ शकते.", "bk_dir": "रस्ता पहा", "bk_share": "लोकेशन पाठवा", "bk_cp": "लोकेशन कॉपी करा", "bk_tot": "एकूण · साधारण 45 मि.", "bk_pay": "पैसे सलूनमध्ये द्या.", "bk_move": "दुसऱ्या वेळेवर हलवा", "bk_cancel": "बुकिंग रद्द करा", "pK": "नेहमीची पद्धत", "pH": "सलूनच्या बाकावर वाट पाहण्यापेक्षा तुमचा वेळ मौल्यवान आहे", "p1H": "Clozest शिवाय", "p1P": "तुम्ही सलूनमध्ये जाता, तिथे लोक वाट पाहत असतात, मग तुम्ही एकतर तासभर बसता किंवा दुसरे सलून शोधता. किमती तर खुर्चीत बसल्यावरच कळतात.", "p2H": "Clozest सोबत", "p2P": "घरातून निघण्याआधीच तुम्हाला प्रत्येक सलूनच्या सर्व्हिसेस आणि किमती, आज तिथे किती गर्दी आहे आणि पुढची मोकळी वेळ दिसते. वेळ बुक करा, 5 मिनिटे आधी या आणि तुमचा कोड दाखवा.", "mK": "तुमचा वेळ, परत तुमच्या हाती", "mH": "सोपे होणारे क्षण", "m1H": "रविवारची गर्दी", "m1P": "शनिवारी रात्रीच बुक करा. रविवारी सकाळच्या रांगेत उभे राहण्याऐवजी तुमच्या वेळेवर या.", "m2H": "खास दिवस", "m2P": "लग्न, इंटरव्ह्यू की डेट? आदल्या दिवशीच ठरलेली वेळ बुक करा, म्हणजे रिकामी खुर्ची मिळेल या आशेवर राहावे लागणार नाही.", "m3H": "कामानंतर", "m3P": "जवळच्या कोणत्या सलूनमध्ये संध्याकाळची वेळ अजून मोकळी आहे, ते फिरून चौकशी न करता बघा.", "bK": "तुम्हाला काय मिळते", "bH": "जाण्याआधीच सलूनची सगळी माहिती", "b1H": "तुमच्या जवळचे सलून", "b1P": "2 km च्या आतील सलून, सर्वात जवळचे आधी, पत्ता, रेटिंग आणि उघडण्याच्या वेळांसह. एखादी सर्व्हिस शोधा, जसे फेशियल.", "b2H": "आज किती गर्दी आहे", "b2P": "प्रत्येक सलूनवर “अनेक वेळा मोकळ्या”, “लवकर भरत आहे” किंवा “आज भरलेले” दिसते, आणि त्याची पुढची मोकळी वेळ.", "b3H": "किमती आणि ऑफर आधीच", "b3P": "प्रत्येक सर्व्हिस तिच्या किमतीसह आणि लागणाऱ्या वेळेसह. ऑफर सलूनच्या कार्डवर दिसतात, जसे 20% सवलत · आज.", "b4H": "सलूनमध्ये दाखवायचा कोड", "b4P": "प्रत्येक बुकिंगला 4 अंकी कोड असतो. तुम्ही पोचल्यावर सलून तो टाइप करते, म्हणजे त्यांना कळते की तुम्हीच आहात.", "b5H": "एका टॅपमध्ये रस्ता", "b5P": "“रस्ता पहा” दाबले की Google Maps मध्ये सलूनचा रस्ता उघडतो. तुम्ही सलूनचे लोकेशन शेअर किंवा कॉपीही करू शकता.", "b6H": "जाण्याआधी आठवण", "b6P": "खूप आधी केलेल्या बुकिंगसाठी आम्ही 1 तास आधी आठवण करून देतो. आधीची वेळ मोकळी झाली तर कळवायला सांगा, मग वेळ बदलायची की नाही ते तुम्ही ठरवा.", "b7H": "वेळ बदला किंवा रद्द करा", "b7P": "बुकिंगमधूनच दुसऱ्या वेळेवर हलवा किंवा रद्द करा, 1 तास आधीपर्यंत मोफत. सलूनने तुमचे बुकिंग रद्द केले किंवा तुमचा बार्बर बदलला, तर तुम्हाला मेसेज येतो.", "b8H": "सेव्ह केलेल्या जागा", "b8P": "घर, ऑफिस किंवा कोणताही पत्ता सेव्ह करा, आणि तुम्ही कुठेही असा, त्याच्या जवळचे सलून शोधा.", "b9H": "तुमच्या भाषेत", "b9P": "English, हिन्दी, తెలుగు, தமிழ், ಕನ್ನಡ आणि मराठी.", "hK": "हे कसे चालते", "hH": "तीन पायऱ्यांत बुकिंग", "s1H": "सलून उघडा आणि तुमच्या सर्व्हिसेसवर टिक करा", "s1P": "एकूण किंमत आणि साधारण किती वेळ लागेल ते खाली दिसते. मग “वेळ निवडा” दाबा.", "s2H": "दिवस आणि मोकळी वेळ निवडा", "s2P": "रंगीत ठिपका दाखवतो की प्रत्येक दिवशी किती गर्दी आहे. खालचे बटण दाबा, “बुकिंग नक्की करा” वर माहिती तपासा आणि “आता बुक करा” दाबा.", "s3H": "सलूनमध्ये तुमचा कोड दाखवा", "s3P": "5 मिनिटे आधी या, 4 अंकी कोड दाखवा आणि नेहमीसारखे पैसे सलूनमध्येच द्या.", "tK": "यावर विश्वास का ठेवावा", "tH": "तपासलेले सलून, खरे रेटिंग, आम्हाला काहीही द्यायचे नाही", "f1H": "चालू होण्याआधी भेट", "f1P": "ग्राहक बुक करू शकण्याआधी Clozest ची फील्ड टीम प्रत्येक सलूनला भेट देऊन तपासणी करते.", "f2H": "“लायसन्स आहे” बॅज", "f2P": "Clozest ने सलूनचे ट्रेड लायसन्स तपासले असेल आणि ते अजून चालू असेल, तेव्हाच सलूनवर “लायसन्स आहे” दिसते.", "f3H": "तुमच्यासाठी मोफत", "f3P": "बुकिंगला काहीही खर्च नाही आणि Clozest तुमच्याकडून कधीही पैसे घेत नाही. पैसे सलूनमध्ये सलूनलाच द्या.", "fNote": "ऑनलाइन बुकिंग संपल्यानंतर ग्राहक रेटिंग देतात.", "rK": "हे लक्षात ठेवा", "rH": "सोपे नियम, म्हणजे सगळ्यांसाठी वेळा मोकळ्या राहतात", "r1": "एका वेळी जास्तीत जास्त 2 येणारी बुकिंग.", "r2": "सुरू होण्याच्या 1 तास आधीपर्यंत, आणि बुक केल्यानंतरच्या पहिल्या 10 मिनिटांत नेहमीच, रद्द करणे मोफत आहे.", "r3": "बुकिंग सुरू होण्याच्या 1 तास आधीपर्यंत तिची वेळ बदलता येते.", "r4": "ठरलेल्या वेळेपासून 10 मिनिटांत सुरू न झालेले बुकिंग चुकले म्हणून नोंदले जाते.", "r5": "60 दिवसांत 3 चुकलेली बुकिंग किंवा उशिरा रद्द केल्यास 30 दिवस ऑनलाइन बुकिंग बंद राहते. तरीही तुम्ही थेट सलूनमध्ये जाऊ शकता.", "r6": "चुकून चुकले म्हणून नोंदले गेले? बुकिंग नंबरसह आम्हाला लिहा, आम्ही ते तपासू.", "qK": "प्रश्न", "qH": "लोक विचारतात ते प्रश्न", "q1": "मला Clozest ला काही पैसे द्यावे लागतात का?", "a1": "नाही. ग्राहकांसाठी ॲप मोफत आहे. पैसे सलूनमध्ये सलूनलाच द्या, नेहमी देता तसेच.", "q2": "साइन इन कसे करायचे?", "a2": "तुमच्या मोबाईल नंबरने: आम्ही SMS ने 6 अंकी कोड पाठवतो. पहिल्या बुकिंगआधी तुम्ही एकदा ईमेलही व्हेरिफाय करता.", "q3": "मला उशीर होत असेल तर?", "a3": "बुकिंग उघडा आणि “दुसऱ्या वेळेवर हलवा” दाबा, सुरू होण्याच्या 1 तास आधीपर्यंत. त्यानंतर शक्य तितक्या लवकर जा: ठरलेल्या वेळेनंतर बुकिंग 10 मिनिटे थांबते.", "q4": "मी एकापेक्षा जास्त सर्व्हिस बुक करू शकतो का?", "a4": "हो. सलूनच्या पानावर 10 पर्यंत सर्व्हिसेसवर टिक करा. एकूण किंमत आणि साधारण किती वेळ लागेल ते खाली दिसते.", "q5": "Clozest कुठे चालते?", "a5": "आम्ही हैदराबादच्या काही भागांपासून सुरुवात करत आहोत, आणि जसे सलून जोडले जातील तसे आणखी सलून आणि भाग जोडत आहोत.", "q6": "माझा डेटा कुठे वापरला जातो?", "a6": "तुमचे लोकेशन तुमच्या जवळचे सलून शोधण्यासाठी वापरले जाते. आम्ही तुमचा डेटा विकत नाही किंवा जाहिरातीसाठी वापरत नाही. पूर्ण प्रायव्हसी पॉलिसी, तुमचा डेटा हाताळणाऱ्या प्रत्येक सेवेसह, ॲपमध्ये आहे आणि", "a6l": "इथे", "eH": "तुमच्या जवळच्या सलूनमध्ये मोकळी वेळ शोधा", "eS": "ग्राहकांसाठी मोफत. पैसे सलूनमध्ये सलूनलाच द्या.", "eDl": "ॲप डाउनलोड करा", "soon2": "लवकरच Google Play वर", "ptK": "आमच्यासोबत जोडा", "ptH": "तुमचे सलून आहे? जवळच्या ग्राहकांकडून बुकिंग मिळवा", "ptS": "Clozest Partner हे ॲप सलून मालक दिवस चालवण्यासाठी वापरतात: ऑनलाइन बुकिंग, वॉक-इन, बार्बर, किमती आणि ऑफर, सगळे एकाच ठिकाणी. तुमचे सलून चालू होण्याआधी आमची फील्ड टीम तुम्हाला भेट देते.", "ptGo": "आणखी जाणून घ्या", "ptWa": "WhatsApp वर आमच्याशी बोला", "pt1h": "2 km च्या आतील ग्राहक", "pt1": "तुमच्या मोकळ्या वेळा पाहून बुक करतात, कमी गर्दीच्या तासांतही.", "pt2h": "दिवसासाठी एकच ॲप", "pt2": "बुकिंग, वॉक-इन, बार्बरच्या शिफ्ट आणि सुट्ट्या, जुन्या ग्राहकांना ऑफर.", "pt3h": "महिना ₹500", "pt3": "मंजुरीनंतर 30 दिवस मोफत, त्यानंतर. बार्बर आणि हेल्परना काहीही द्यावे लागत नाही.", "fPriv": "प्रायव्हसी पॉलिसी", "fTerms": "सेवेच्या अटी", "fContact": "आमच्याशी संपर्क करा", "fOwn": "सलून मालकांसाठी", "_title": "Clozest: तुमच्या जवळच्या सलूनमधील मोकळ्या वेळा पहा आणि बुक करा"}};
+
+const EN={};document.querySelectorAll('[data-i]').forEach(e=>{if(!(e.dataset.i in EN))EN[e.dataset.i]=e.textContent});
+const ENA={};document.querySelectorAll('[data-ia]').forEach(e=>{ENA[e.dataset.ia]=e.getAttribute('aria-label')});
+const TITLE=document.title;
+function setLang(l){
+  const d=l==='en'?EN:T[l];
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=d[e.dataset.i]??EN[e.dataset.i];if(v!=null)e.textContent=v});
+  document.querySelectorAll('[data-ia]').forEach(e=>{const v=(l==='en'?null:T[l][e.dataset.ia])??ENA[e.dataset.ia];e.setAttribute('aria-label',v)});
+  document.title=l==='en'?TITLE:(T[l]._title||TITLE);
+  document.documentElement.lang=l;
+  const sel=document.getElementById('lang');if(sel)sel.value=l;
+  try{localStorage.setItem('clozest.lang',l)}catch(_){}
+}
+document.getElementById('lang').addEventListener('change',e=>setLang(e.target.value));
+let saved='en';try{saved=localStorage.getItem('clozest.lang')||'en'}catch(_){}
+if(saved!=='en'&&T[saved])setLang(saved);
+// No Play Store listing yet: the button is shown and does nothing until it exists (decided)
+document.querySelectorAll('.dl').forEach(b=>b.addEventListener('click',e=>e.preventDefault()));
+const rev=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rev.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(x=>rev.observe(x));
+const words=[...document.querySelectorAll('.tag span')];
+const light=()=>{const vh=innerHeight;words.forEach(w=>w.classList.toggle('on',w.getBoundingClientRect().top<vh*.75))};
+addEventListener('scroll',light,{passive:true});light();
+}
+</script>
+</body>
+</html>

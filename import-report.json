@@ -1,0 +1,1018 @@
+{
+  "customer": {
+    "404.html": {
+      "bytes": 33621,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=jgbuRKvHFAA2mE%2F1v46F%2FKrqS0vBUtnP5I0Vgsvtf7%2FduCKjhsXZI7q5tTPMJd89SNtn3D7SOIfvy7Uc06hdIfuvgxCQzDKrkV0YbTFqx%2BuJ5AUXHyiM7HDGl242mlfIBSLvjg%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/404.html",
+      "sha256": "2bae54d25e7a3093945fc7296970590230833171d03b55d93b9d75191c5a6718"
+    },
+    "contact.html": {
+      "bytes": 51438,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=vIub8qhFSr2JhW1Qkl1VbR3qvhSXcBcPpmk72LGHwTg6JcztkA6BjY4uwjALY7YgCLkOsSHd2auv74blgQ%2FRmlEnkPyCDALdg1deLwYgu6BYfX3k%2FCtZ0oV50r4tchMSPEYjoA%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/contact",
+      "sha256": "edf86d3ba487285763e1f82dc4dcbd1062b72482ef967441b191479b83bc5a53"
+    },
+    "fonts/noto-sans-devanagari-devanagari-400-normal.woff2": {
+      "bytes": 50416,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "50416",
+        "Content-Type": "font/woff2",
+        "ETag": "\"bb7c1cd6720e931a294cc3ae77ef744d\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=al7X5zEWti2aebAsnEIiesy%2BOXiWuuNiif8DqHpRyhC%2FUFxK7LUa3OfJPgr4MWO6oC0kAEjFOqGBFdVtUDzfcZPh2LVUKF1cLy3oEWQdYeutm5G9whuQFwWoWZ8phFPnRNpm8w%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-devanagari-devanagari-400-normal.woff2",
+      "sha256": "f86f14cbd1004f5795689ee9cc70d5d87d915f5135b30283525c1c7b8f0eb192"
+    },
+    "fonts/noto-sans-devanagari-devanagari-500-normal.woff2": {
+      "bytes": 53620,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "53620",
+        "Content-Type": "font/woff2",
+        "ETag": "\"6d01f9df1f80ba7abfefa9c74424f361\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=4UVbp%2FtKRpACyUhTUJp1u6Nkftzuiht9tXXX6H13lS8gK2RYj%2BbasTh0gV0LqMFtAINVI0BqC1FuhysKWZ6C9bVnnRYfcsGqfWect%2Fg1blUC7b8unRXLnMT9SWvhUADQfEScVw%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-devanagari-devanagari-500-normal.woff2",
+      "sha256": "c9e45ff29dddc46bdb85b0cb97922fde980ae2fcafadee4498ff25bd0448292f"
+    },
+    "fonts/noto-sans-devanagari-devanagari-600-normal.woff2": {
+      "bytes": 53716,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "53716",
+        "Content-Type": "font/woff2",
+        "ETag": "\"e2040584e3273517e6891aab874aa30e\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=oVH3lej01NH4ue5Dr7xFa%2FOh1jF6r0cFNoKADopnzbPm5pBQwWiJm8M%2FjgDt4z%2Bf9PYdRO%2B5mikKsupzrXvPx0XQ2fvE21%2BNLeoMxFVQKwAmwg2GDrM3%2BS8ApA0werL3QWonZg%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-devanagari-devanagari-600-normal.woff2",
+      "sha256": "fcfcaacda204a9fc447b54adfef68815558c34ddf2975dd82662870a20df07dc"
+    },
+    "fonts/noto-sans-kannada-kannada-400-normal.woff2": {
+      "bytes": 27736,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "27736",
+        "Content-Type": "font/woff2",
+        "ETag": "\"7b21db17dfe84bfeba200f01532bd4ff\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=6Nkuh9O7Q1Gc%2BzY5797TXns5d0VBib3fxwHgM18EGWvGkGyGNwFfoyi%2F%2BahkWzAcpinECzb%2FzD9qpX4TjyRCkAPo86nV0i1ecSCjWEHT3g7SGUM%2BEi0BCubOOneG4iOTd%2BKRUw%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-kannada-kannada-400-normal.woff2",
+      "sha256": "34bf66abc80e683d140f2109f703a546662f932a285ee4ef69cf4462e6df34dd"
+    },
+    "fonts/noto-sans-kannada-kannada-500-normal.woff2": {
+      "bytes": 29784,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "29784",
+        "Content-Type": "font/woff2",
+        "ETag": "\"a3f49b547a5af00a089f65def88ac3b2\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Kt68nkcAm0jCkGqQX4VSqC1%2Fkl4maJC%2F6nb%2B1Mk9ZVhAL0w6js18XHzuLliNqApPpCcQyCPKPs52Uim6gwiY4VykGAXONbDcc8oEvVMpYjxgeCaVfwI6bWaYyyX%2Fd6Ww6wpnMw%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-kannada-kannada-500-normal.woff2",
+      "sha256": "b806776acfff28a4485b833c61a64f73ea29a2fcf42eecb13443ece56ccb4db5"
+    },
+    "fonts/noto-sans-kannada-kannada-600-normal.woff2": {
+      "bytes": 29848,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "29848",
+        "Content-Type": "font/woff2",
+        "ETag": "\"d04d89c0ea09d8b52b125dbd46dd04a3\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ai73iYwybSbVWEZhtYFwf2sFoUWc4UQ9%2FGmExL7v5PmSkqVctcWqZE8mft03gA9sCBhGMcL%2FQZSjlJScG6%2BZ6G%2BkX8tiyqSo%2BwLL7MIEx09eCrj3YaZ1Al1lyR7CDs4sXz15ag%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-kannada-kannada-600-normal.woff2",
+      "sha256": "63d32e318c3aa4ac7c8db0d7bc0c4aaf13e98be5761ffc6245b82db6f7c2ae8c"
+    },
+    "fonts/noto-sans-tamil-tamil-400-normal.woff2": {
+      "bytes": 14552,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "14552",
+        "Content-Type": "font/woff2",
+        "ETag": "\"777a873afe8ce450644e9807fd72b75b\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=aHFpj1wlz%2FEOml2bEc2jj8uyf9svdvIkgKC%2FDZHQdWU%2BJu5PNx4ZMmp79dT4lYQZxqQSr2vrujALdG2Jvu9sIc0mQlD9b6CrnutXACGRySvqRs3JQaKVAeEAFHKB%2FhcpRNgQHw%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-tamil-tamil-400-normal.woff2",
+      "sha256": "6b240e875a16a2e0c1c918f9927531c3bf27874768bdaef9f204da88270275c8"
+    },
+    "fonts/noto-sans-tamil-tamil-500-normal.woff2": {
+      "bytes": 15392,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "15392",
+        "Content-Type": "font/woff2",
+        "ETag": "\"5cdfcf12a51761db724cac510e4ece8c\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=aAUGTewAzXzu5f4fwQ2XpUJEtdFY2ua8E1j9GzNfwV2ZduUc11G2XyCRDdwrpId58AOcTng5Yxtrvq9BRqN65x8FaevhQ1Hu0cDCt0FbzvMa%2B1iW8mM3LweDxZcZCrlK6bqh2A%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-tamil-tamil-500-normal.woff2",
+      "sha256": "aab78933de3d948553072095fe00686c2e93aa7d5251aa0a9d83a54004518eff"
+    },
+    "fonts/noto-sans-tamil-tamil-600-normal.woff2": {
+      "bytes": 15592,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "15592",
+        "Content-Type": "font/woff2",
+        "ETag": "\"82efb745ddc8b25263c3f2161bb6e9ff\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Irn%2FWXe9zvdPXldI%2FKlLX3TV233uSyrdlRS7AjTKGTDKabvl7tEnl68lFe0Kd6tjdYDfilq78Kd%2BTq1T0cdxXofhF7KNAwbe%2ByR7%2B9NIhGz5GqGyQxGmjKzyfhD9ZDBtbINMSg%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-tamil-tamil-600-normal.woff2",
+      "sha256": "c8829e7191d992b78c541f1cd0889fdb932d6fcf905dd4e21894024303a61bf5"
+    },
+    "fonts/noto-sans-telugu-telugu-400-normal.woff2": {
+      "bytes": 35760,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "35760",
+        "Content-Type": "font/woff2",
+        "ETag": "\"32fe397fed9eefa0c6b545a40b4ead62\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=cP55H%2F9IKsCt41mOWgg6rKGaQcIgl%2BTk%2B%2FD44wXGFtB1cDXDSFw1Zc12QWmpsphWVPzw%2BvCLGO%2ByM%2FzythoFS7zRJ2uOo5tKrM7GsXdzSIFWTdas33464tfH78SjAJw1j7oMQA%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-telugu-telugu-400-normal.woff2",
+      "sha256": "98b86e85da4f346bad6585b1e8b695696e38d002ed0e874da26c762f488f3d57"
+    },
+    "fonts/noto-sans-telugu-telugu-500-normal.woff2": {
+      "bytes": 39248,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "39248",
+        "Content-Type": "font/woff2",
+        "ETag": "\"eb7192e90824cbcbc8061f7dee208bd8\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Gi83Zoe8xB4Z16l4OWW2K3luO5xx%2BB%2FB0Bt0HuDLJKVDtmO7%2BRHlrVvS4CGk7DJTzaORK8EbKcq9g8HrCQ8uVSFSfMEWHpZB0oZzq1k9ETDkPKAWhgfeGa9yewQn2SOX0puSAg%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-telugu-telugu-500-normal.woff2",
+      "sha256": "62a597a228aaa1f2aba38a6aee9cf8224bee58ed08a2c28fc1cd17ddd136bb2d"
+    },
+    "fonts/noto-sans-telugu-telugu-600-normal.woff2": {
+      "bytes": 39476,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "39476",
+        "Content-Type": "font/woff2",
+        "ETag": "\"d41e0f418b604408f1c004ffd8733afb\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=kcyKzRqQb8zRV21WLf02tuWUGbeA44TZ1d4BfjX6%2FubytVKWFDNo3A3LgjRh3HUQNhp7uQ3cAHrRMgODDvXheI%2B9YsZFcCk28m1GXefXgat1Xp62R0z0VOevg6w9AaFvwDdXoQ%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-telugu-telugu-600-normal.woff2",
+      "sha256": "62395951b0779b1315e7e831111810d84debd6ed6e698441e6fc8a21cfee2e83"
+    },
+    "fonts/poppins-latin-400-normal.woff2": {
+      "bytes": 7884,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "7884",
+        "Content-Type": "font/woff2",
+        "ETag": "\"9cc0158c2f34a9bbf8afb6f59f1b7194\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=M6fYwnDwkCT%2F6Yl4wsrjgpy58VPX3f0fp0Q24uPhmVNELyBeSPhAhVpWngxGmazw68JxJB9cwnoSbQP3vmEvxa%2FlpKz%2Brju%2FNfJ5s9AasEGSSsvp4aqEWkwhwVPEQ3bjrMejFQ%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-400-normal.woff2",
+      "sha256": "7d93459d86585bfcdbb7e0376056226adb25821ee54b96236fe2123e9560929f"
+    },
+    "fonts/poppins-latin-500-normal.woff2": {
+      "bytes": 7748,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "7748",
+        "Content-Type": "font/woff2",
+        "ETag": "\"bb17e458d195348d2c89141f6363e4fe\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=jyYD7ZtzEbKSj%2F7kjeJMMYTzhaYWAMNR7SECe11M4vgG1tDObSquo15gviELUpO6GBresNsGn1RzZMoO6z%2FWivd3Rz3E%2B%2BXJfo2PtRXCR7UnsECFkhTYxW%2B8KV0WgZVtwY7UiA%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-500-normal.woff2",
+      "sha256": "cd36de204aca2d5fa263a731f7c20009b5e3d754ba1f1e03c33e93a48f3e7446"
+    },
+    "fonts/poppins-latin-600-normal.woff2": {
+      "bytes": 8000,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "8000",
+        "Content-Type": "font/woff2",
+        "ETag": "\"c993c65c430077ccae90b3e7e5eb4f62\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=SrNpN76%2FiRzP3ckgB7TbNKPLCjV96B73NrHWiyMf3C2i3P65XbsEbmNqjhDlxEIrDDWoGmx3PzLsqmDyJzhfSuOgM95bvByOPzYWMJocZKvokYN9RhBdVEp9ojxunOq2CdSPCg%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-600-normal.woff2",
+      "sha256": "f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149"
+    },
+    "fonts/poppins-latin-700-normal.woff2": {
+      "bytes": 7816,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "7816",
+        "Content-Type": "font/woff2",
+        "ETag": "\"91ec2edb63365377f289207a97941dea\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=3HJw3lmapNeYGimuOtLAl0%2FmYtrMfunqVfASO53liOlq3EQq4u0yj090QBfe%2FRUsdAhLGzpp2wgGeQk0UOa8rroLXvDaSYe600jlxP4KEzhWMbINLk87xt88az7eWk%2BTS0O6ug%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-700-normal.woff2",
+      "sha256": "9338e65fc077355c7a87ae0d64cc101e23b9bf8ad78ae65f0f319c857311b526"
+    },
+    "fonts/poppins-latin-ext-400-normal.woff2": {
+      "bytes": 5644,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "5644",
+        "Content-Type": "font/woff2",
+        "ETag": "\"8e9bfefd9107123a62ad531c7472924a\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=S284ZnH6LLqpmpe%2F9291EZ5Li0kip4yOcEkXHKfz6977G2bNT4carVVzYaNFZabwKB%2FTNou%2F5nrF2UTIPFxLCL%2BErniRiyhFgDG5O4rCYdpdral%2FFGKjxePc2b3KTRZQWkG4sA%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-ext-400-normal.woff2",
+      "sha256": "0b1fcab42c18b69bcfe9ce4799fcbff5af1621c53ffcfdc4723c6f5ec4ee3ffb"
+    },
+    "fonts/poppins-latin-ext-500-normal.woff2": {
+      "bytes": 5484,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "5484",
+        "Content-Type": "font/woff2",
+        "ETag": "\"9c93cb8c866f38ca68abe30af6a6c1d8\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=51DJDRXo3%2B6CQXzFmYacaev5ULIKsKxErMBkv%2BapzUam8i%2Fm0CkYLRPgmwEx9wz7HCQc9C127O7K8GarhH6AmfmAT2gM35M%2Bq%2FXY2FFexqG%2B7lA20SQdxO0caMdQAiWtWZmBjw%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-ext-500-normal.woff2",
+      "sha256": "af5fda16a19169e029a132374616728e1bf326d90bef5a552395c5053e21cd0f"
+    },
+    "fonts/poppins-latin-ext-600-normal.woff2": {
+      "bytes": 5524,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "5524",
+        "Content-Type": "font/woff2",
+        "ETag": "\"52360da33b8de804ff434eb6ce800ed2\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dZTxGqnlBggeoFfE4YVkqU6ZdcI4byQ%2BAWBssrLiunBU7cbYqsOT6FNcKzDLbpBKpOopfKaTZnF%2FL4sCqhZRyiHee%2B0pLUgsGSuaymHnXjvosrhO9P%2FBqaMrQ3hluZDTZ9%2BXKw%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-ext-600-normal.woff2",
+      "sha256": "bb1f2d582e7fba586ab70c91ef062d3becaf78b887654953863521b73665d171"
+    },
+    "fonts/poppins-latin-ext-700-normal.woff2": {
+      "bytes": 5432,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "5432",
+        "Content-Type": "font/woff2",
+        "ETag": "\"a5e1b771caa7937959a3899ccee90f84\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=skz1VIW8srohfnE%2BXFxskq6q82wqs6vCebDG3XIM8dMUfq1jsd6y4oy%2FWNzz2dyhm48GyiT61eLHOfA1Cc2YlFbbsEUeXs8ByHycMJKcGN3r3M%2Fy2ut8Jgu3geVr0Drj0XqAtg%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-ext-700-normal.woff2",
+      "sha256": "ccfd87f69ef00d811da3d06488cec4e79ec99d289cfbcbe4be42031cecae775a"
+    },
+    "index.html": {
+      "bytes": 171989,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=gSI%2FfiBAexe1emf%2B26yxWYt%2BeKvZ5g6PY4IhecrjoX77rmGaFMFL6SQw%2BtWMhgpCMc32%2BS%2FkIfgZ3zvBgmszurOZkyCwYdpu83MMiZAxzGIe%2FI6NxIOXa1cuMgWgA2M9bMoDFg%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/",
+      "sha256": "9012f60f5afd618c495de26c8b8cf3d237259aa98120814afb1aacbae16517e9"
+    },
+    "privacy.html": {
+      "bytes": 90352,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=45h9j%2Fng41y09msGtftgD%2FX96dUdwWtCG7fYDhD5c%2Fs%2FN68ugSZwkQp%2B1lLDXRnXZ%2BRNxg4yewNvWSjIetnGlrChudRNjzRdhP%2BhszroJmaN7O1cArrZeYRGoCtJCou%2BmZ8fUw%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/privacy",
+      "sha256": "f3bbec274829bfecaa106e910a364b300b3c48aa6561693c70b897235c85071b"
+    },
+    "robots.txt": {
+      "bytes": 1248,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-store",
+        "Connection": "close",
+        "Content-Length": "1248",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Id%2F1%2BeYjG3ZRDCDnNgkuqHZWZaRrYcPl0oKYaNX6nNJ7fq2XSsmEeFZ9b6Xs4M6tDxKuJ2ySooaRMiDZrdJUAsNJvNqAXI0VSfEu3Qw27ppkb7A071%2BCmuAksknR2wEdy0xMPw%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "X-Content-Type-Options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "path": "/robots.txt",
+      "sha256": "8fa3036c68bfcbd32365f6225d24333264093b7cd38d306e106b4dbdc934fd5b"
+    },
+    "terms.html": {
+      "bytes": 47980,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=scC5ePHrPxeDgdhk0YB7oWqbiuBpGEDQhmIg1GrjfcVbeWagdisBudB0yLLZwnebOB7uSI3RX4O2NmFTrjrK3AMzjm5OO0AFb8GIbyuCE3oabp7A7lkMfSKVwROWfpR2AlJ4Eg%3D%3D\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/terms",
+      "sha256": "2171a10924db635c5f9c90bfaba013ee45da9a3bb55e7c27240bad452d99aaff"
+    }
+  },
+  "partner": {
+    "404.html": {
+      "bytes": 33472,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=byrf8HP5gXaB7nj8g31PIXn4C3j9I0I0b3R14jPEJzX0t7QmfxxwS%2BRiqi9Jo1cUAreAgkW9rxpRJ48eTaCFFheSSgbmpxXDCp61LWGHfEMH%2BptEhQ0rF%2BNNJDGuuO47mtE3o3RA3ECSGJ6v\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/404.html",
+      "sha256": "20add918a634430b8626a0199d7acd0d0e78bd35c5a352c82e53d4b3eb375118"
+    },
+    "contact.html": {
+      "bytes": 52136,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=gQe3%2BV%2FuQyBBorTY6i1D8X9fDzjdNt1jpJOFp6GJGwMzNYoJWI2d%2FFk%2F%2FQuAtdpFMCfD3oH97ZgtOBWA89daOdsn746q67mBZZ7JHyseBXr6rUHZaPi%2BuYSmL2maEZus7NzrvASUAsv0z7qO\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/contact",
+      "sha256": "7c393a0b0ce1506566f566d29cdc39e7cfae27019b2fbfb5482d5d68d447756e"
+    },
+    "delivery.html": {
+      "bytes": 38902,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=sxkuD%2BsKAlPjKHVuvWTF1bNprykjzb8vjgSxxb7TGpoWjjVPDFAGZexDl1sovh1%2BKpbaZOtZORoOs0bphRFKhk89fpKVlFexRyJ8AU6n5QHMB11vZT%2BhV0dkgEmArp%2F3f53l6z21mP4102PX\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/delivery",
+      "sha256": "1b1dc8cb7f4dc43a45116d16f515d62df01ea633dae135033566913c3a3fb3e1"
+    },
+    "fonts/noto-sans-devanagari-devanagari-400-normal.woff2": {
+      "bytes": 50416,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "50416",
+        "Content-Type": "font/woff2",
+        "ETag": "\"bb7c1cd6720e931a294cc3ae77ef744d\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=JxsnxZyAbcbOI7fRGISyLwJZBA9PNG3BwDvuIuXNBAGHBETCVxzclmNPF4fBGUwp3Gncr6WldjyaB9ndpNcpdtX%2FuMo%2FtpWUThcSPEj8NnBin%2B%2BbqlZQJ2tL%2Fd4ZgUEDA3ZpGxoy2KX7mc2d\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-devanagari-devanagari-400-normal.woff2",
+      "sha256": "f86f14cbd1004f5795689ee9cc70d5d87d915f5135b30283525c1c7b8f0eb192"
+    },
+    "fonts/noto-sans-devanagari-devanagari-500-normal.woff2": {
+      "bytes": 53620,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "53620",
+        "Content-Type": "font/woff2",
+        "ETag": "\"6d01f9df1f80ba7abfefa9c74424f361\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=A2XdruHDJK%2BSg%2FB1m1oGvmsjOIw0tgU0DD3o%2BPEBW9GLiILT0Hra3iFmQrxGwEJbY0JL0Qdkp1AS1%2B8YRSRc%2FIV0ALNvisGemwO5NLRjuQgci6dz%2BAAZjjMX%2BGSnyItS4Q3g0DmIPPLfcSIi\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-devanagari-devanagari-500-normal.woff2",
+      "sha256": "c9e45ff29dddc46bdb85b0cb97922fde980ae2fcafadee4498ff25bd0448292f"
+    },
+    "fonts/noto-sans-devanagari-devanagari-600-normal.woff2": {
+      "bytes": 53716,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "53716",
+        "Content-Type": "font/woff2",
+        "ETag": "\"e2040584e3273517e6891aab874aa30e\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=romtjNNBoi7dBrDhN1lZPZmtHVWbr1xUtqvileRHFzuPU5JhYmcIKEwMm0zq3dOFqdOD0bZY9EuevzwId7zjnp4ZiWeVgsDhYFIa%2BliOVDH7YLu0OYnvfu7C4XPNV66On5TWmi1GMAB0u6KR\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-devanagari-devanagari-600-normal.woff2",
+      "sha256": "fcfcaacda204a9fc447b54adfef68815558c34ddf2975dd82662870a20df07dc"
+    },
+    "fonts/noto-sans-kannada-kannada-400-normal.woff2": {
+      "bytes": 27736,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "27736",
+        "Content-Type": "font/woff2",
+        "ETag": "\"7b21db17dfe84bfeba200f01532bd4ff\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=EsEn6UnRPmJDZzwBub7AoulH7DSoh%2FyuvtcpwLm4%2Fv2L9tNzkuyf6%2FC0c8ui%2FD4l2VpbYf7Ok0sc3rUPG2TeXN%2Bza%2Bi247B6Dpg0GzHo3nTDaYDG9yD5%2Bl4ApCPpli%2FHGARWf0nBORvbjbq0\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-kannada-kannada-400-normal.woff2",
+      "sha256": "34bf66abc80e683d140f2109f703a546662f932a285ee4ef69cf4462e6df34dd"
+    },
+    "fonts/noto-sans-kannada-kannada-500-normal.woff2": {
+      "bytes": 29784,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "29784",
+        "Content-Type": "font/woff2",
+        "ETag": "\"a3f49b547a5af00a089f65def88ac3b2\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Zxm11e%2F4I33nWR7veXqNETwsoQrLMKiTIP%2BKmy%2BoqaoCwF1Rfja1iB1tDWR1siKjJYiACm%2FbwG2KQoN7rmYJbRteEdDN1N0ek9HAfTex2aUgNOR2IFYptP4DdBN5s27%2B02HiYC%2BOgswEBuS0\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-kannada-kannada-500-normal.woff2",
+      "sha256": "b806776acfff28a4485b833c61a64f73ea29a2fcf42eecb13443ece56ccb4db5"
+    },
+    "fonts/noto-sans-kannada-kannada-600-normal.woff2": {
+      "bytes": 29848,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "29848",
+        "Content-Type": "font/woff2",
+        "ETag": "\"d04d89c0ea09d8b52b125dbd46dd04a3\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=cMNKpOUqA3AARbyeEoeFlCW20AO5ZxpQNilGxLWcucAh3JWs0mx8SRe1rTOxgXVlsUrILIJ3QRc0esFrHLaI3CJkbK4j806FFJSkBdjDzMpOC0PtDrFjA7%2FhJCycsAXHi8MD1%2BSyYSjkqtbL\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-kannada-kannada-600-normal.woff2",
+      "sha256": "63d32e318c3aa4ac7c8db0d7bc0c4aaf13e98be5761ffc6245b82db6f7c2ae8c"
+    },
+    "fonts/noto-sans-tamil-tamil-400-normal.woff2": {
+      "bytes": 14552,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "14552",
+        "Content-Type": "font/woff2",
+        "ETag": "\"777a873afe8ce450644e9807fd72b75b\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=M6AG5X98mbsoGXxB3fRqFe1h0Kk9LnoX4V8v6S7mDlIgIU8AaHBnccbV4H99ETyrT5SLMThDWz0YgrzaMksE0XerlERdVVZx2TS7NPsZ7PNVE77dV6onxMYetWcR1Lhy2v%2FSYfaWTIsXW8qP\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-tamil-tamil-400-normal.woff2",
+      "sha256": "6b240e875a16a2e0c1c918f9927531c3bf27874768bdaef9f204da88270275c8"
+    },
+    "fonts/noto-sans-tamil-tamil-500-normal.woff2": {
+      "bytes": 15392,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "15392",
+        "Content-Type": "font/woff2",
+        "ETag": "\"5cdfcf12a51761db724cac510e4ece8c\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=KID%2BtIAlpgF7XuBlbEMsJAClUUnw78R2iJFFhvkYwmTXnzIjs8dota6hyc0O6X3er535RHUB0gKZ%2BE%2FuAmDK%2F3efQotbIlVeX7%2FqjrWmkSFueLhA9QIxmBZvJaVWqF0zKyBpuvxZcxi%2FJqel\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-tamil-tamil-500-normal.woff2",
+      "sha256": "aab78933de3d948553072095fe00686c2e93aa7d5251aa0a9d83a54004518eff"
+    },
+    "fonts/noto-sans-tamil-tamil-600-normal.woff2": {
+      "bytes": 15592,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "15592",
+        "Content-Type": "font/woff2",
+        "ETag": "\"82efb745ddc8b25263c3f2161bb6e9ff\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Ol0tpoNNAWmwg5%2BNZWklUIXMB934QV%2B%2FDJtb5PG1wWzS2WT%2Fpn5vtNNHmlPvdC8XocaFB63BEI7MZG7MZKhCPBuDW6CfS11D0KhY1Z9Jop4HEehrfyPGWzzx0WGtYGboWAEtGEcAPPh0lFQx\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-tamil-tamil-600-normal.woff2",
+      "sha256": "c8829e7191d992b78c541f1cd0889fdb932d6fcf905dd4e21894024303a61bf5"
+    },
+    "fonts/noto-sans-telugu-telugu-400-normal.woff2": {
+      "bytes": 35760,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "35760",
+        "Content-Type": "font/woff2",
+        "ETag": "\"32fe397fed9eefa0c6b545a40b4ead62\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=zAEyL1IdNsWgQAg%2FoJYZ5mMFjXvshQmnCN12n2IQKDM5Bwgb9aPSr0c7NDtbY1jDONB6PdtxUNzkXrJVNzHDAHCRWpn1uZPZSuUWf35%2F6wqr1E5vNbsZvZ%2BSLOm%2BFcq0n3ryivEEDVjNnDNR\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-telugu-telugu-400-normal.woff2",
+      "sha256": "98b86e85da4f346bad6585b1e8b695696e38d002ed0e874da26c762f488f3d57"
+    },
+    "fonts/noto-sans-telugu-telugu-500-normal.woff2": {
+      "bytes": 39248,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "39248",
+        "Content-Type": "font/woff2",
+        "ETag": "\"eb7192e90824cbcbc8061f7dee208bd8\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=cAP0jvl9UNLCWDqnJrEjSawjmh9zErTFMeVbLYMrr3B2aSdomDWRuH4oYuK60K8JxAZkWsbQgfTU9rtVJwLtGE6ZEZiART%2BJehl7N1iEHqqN9z2dORgKxoknxH%2Bgr26hvTgEheu%2BwOD4t4ZA\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-telugu-telugu-500-normal.woff2",
+      "sha256": "62a597a228aaa1f2aba38a6aee9cf8224bee58ed08a2c28fc1cd17ddd136bb2d"
+    },
+    "fonts/noto-sans-telugu-telugu-600-normal.woff2": {
+      "bytes": 39476,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "39476",
+        "Content-Type": "font/woff2",
+        "ETag": "\"d41e0f418b604408f1c004ffd8733afb\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=TqiOe%2BHpP7ZnXsCwmzR5MbPg8Q9V238CsIanW8DRIgK0%2FQLohI1Q26FeOirlJg2GGf5Ukb830wls4ydfxhMyF19E0sqzn74pHRQz6244e56zdXymDKGTTZ7nKMq8bIBrmrW%2FVxaPZZwnITM0\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/noto-sans-telugu-telugu-600-normal.woff2",
+      "sha256": "62395951b0779b1315e7e831111810d84debd6ed6e698441e6fc8a21cfee2e83"
+    },
+    "fonts/poppins-latin-400-normal.woff2": {
+      "bytes": 7884,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "7884",
+        "Content-Type": "font/woff2",
+        "ETag": "\"9cc0158c2f34a9bbf8afb6f59f1b7194\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=lvcE%2BBD6laHqNK%2BPM8hmkl6k9NFVwfrBjC98f%2BY1%2BvtQCJaOpQO2Y4twxq1NBVkbAKbU5mLzET0tMT4mwOaRdStMZodD9nIJZvvCC85iNncEEXm0yJiEi7lx2s7eItRj%2B5rHMpKJZ9f61%2BYx\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-400-normal.woff2",
+      "sha256": "7d93459d86585bfcdbb7e0376056226adb25821ee54b96236fe2123e9560929f"
+    },
+    "fonts/poppins-latin-500-normal.woff2": {
+      "bytes": 7748,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "7748",
+        "Content-Type": "font/woff2",
+        "ETag": "\"bb17e458d195348d2c89141f6363e4fe\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=rec95W04IsTK9ZY6djkHNkm0c1f2N4jKnt0sjCX6BE0duZUNljVLh1eJ8Q54VrPGTX4U%2BJxf647pGP1AzYMP%2Br6wcciBsllZy1Sz%2FC4jrrV4A8hH8VDH4ijq2Q2zDrEuN8aOZ%2BwD4pGYmOpl\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-500-normal.woff2",
+      "sha256": "cd36de204aca2d5fa263a731f7c20009b5e3d754ba1f1e03c33e93a48f3e7446"
+    },
+    "fonts/poppins-latin-600-normal.woff2": {
+      "bytes": 8000,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "8000",
+        "Content-Type": "font/woff2",
+        "ETag": "\"c993c65c430077ccae90b3e7e5eb4f62\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=f5k469b%2FziFT9ORrKcsp3bIycxKlJiAErWs12PR9jAxkG452%2Fv6YKcwaAELQGYdQsJTK9PuBHKd8GjWHNEuuj1CXdUg92zyZ2s5iKcTmfsMSZCkGc%2BQ0bTf5Ku9caB%2BGOHM5WAEzgvc%2BPl1h\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-600-normal.woff2",
+      "sha256": "f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149"
+    },
+    "fonts/poppins-latin-700-normal.woff2": {
+      "bytes": 7816,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "7816",
+        "Content-Type": "font/woff2",
+        "ETag": "\"91ec2edb63365377f289207a97941dea\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=li70aDUtsOGQxxKiSBnkja9YtHTBIc43fTXwdkSvG1jHbEEGETeeYt8hPXV1m3aEuDn7WOzMp7yLSdP4PHaaSgt7tWkb0jyYqedida6wJscYU%2Fl0CgyXrBWVMm%2B2%2BX90ZxlJnbpaFXXap4Uy\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-700-normal.woff2",
+      "sha256": "9338e65fc077355c7a87ae0d64cc101e23b9bf8ad78ae65f0f319c857311b526"
+    },
+    "fonts/poppins-latin-ext-400-normal.woff2": {
+      "bytes": 5644,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "5644",
+        "Content-Type": "font/woff2",
+        "ETag": "\"8e9bfefd9107123a62ad531c7472924a\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=gcOPKunbcbFsUS8%2Fa%2BcImmIfsFpMKBrLVJ1bfmx%2BE0kDq8g3Cb29EMB8dZxDGW93iq8Bxvqr3mNjS7J18McnzXK7PimjsjS1ipDCGJCcKr8N%2FADhWma8Si0kkA3jCtMXYmsKXqiPBQPQu8eJ\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-ext-400-normal.woff2",
+      "sha256": "0b1fcab42c18b69bcfe9ce4799fcbff5af1621c53ffcfdc4723c6f5ec4ee3ffb"
+    },
+    "fonts/poppins-latin-ext-500-normal.woff2": {
+      "bytes": 5484,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "5484",
+        "Content-Type": "font/woff2",
+        "ETag": "\"9c93cb8c866f38ca68abe30af6a6c1d8\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=rZjAMYOznJ1sGDArMWTEgWmjAzj3RNQCYcvO6Q%2F8BozGtbu8Vxb1hwFjTFp6PdsyJkg4WaHNMahwJwaOId%2BE%2BW9f0NZEjYp8eiphA%2FXViQfOrnFOH2lGimvZwXZ4fa8uAp2UlIcRWwLWZ%2FXw\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-ext-500-normal.woff2",
+      "sha256": "af5fda16a19169e029a132374616728e1bf326d90bef5a552395c5053e21cd0f"
+    },
+    "fonts/poppins-latin-ext-600-normal.woff2": {
+      "bytes": 5524,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "5524",
+        "Content-Type": "font/woff2",
+        "ETag": "\"52360da33b8de804ff434eb6ce800ed2\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=q4GCZCSRlYmDags6UvAl5hU3t99PxQix%2FyfThSo7ekBV8eq%2F3L8a%2FWQFjj2FmKKss1zrLwednqf%2FN%2BgIcnpnTGqsiLc6jiMFAohI%2FrTnVYg1wDcUsuNJeloOtEARyMvCh%2FmbD86A7uMkWrz2\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-ext-600-normal.woff2",
+      "sha256": "bb1f2d582e7fba586ab70c91ef062d3becaf78b887654953863521b73665d171"
+    },
+    "fonts/poppins-latin-ext-700-normal.woff2": {
+      "bytes": 5432,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Length": "5432",
+        "Content-Type": "font/woff2",
+        "ETag": "\"a5e1b771caa7937959a3899ccee90f84\"",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=9XxmQfQcY1L5L5%2FEKdfj1rjJjgbKTV4%2FY2kxfCHc8Pv6kUSslOTU6bDxJnGd%2FZnxmkJ0z1%2F6%2FRKEosWYqzaoru5W1g7v%2B%2BznwTwwbY6dZ9B2VlEPiKGaReQxR7c%2BjUARBVj%2FXAa7LKdZAoes\"}]}",
+        "Server": "cloudflare",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/fonts/poppins-latin-ext-700-normal.woff2",
+      "sha256": "ccfd87f69ef00d811da3d06488cec4e79ec99d289cfbcbe4be42031cecae775a"
+    },
+    "index.html": {
+      "bytes": 177031,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=CAW%2FkxOoolI3Qv2iIVlr1eu1ReLyl%2FtLWS4sVhAfIPTP0jQNsQT7hShGqcsdiTdqHUqSIpIeKFx7uEqcT8ht3Y1muV9ZsU%2FUfFl59JfrRJHac7fGrrFzgYjIkv2Z9rQS3UcihnDl3oXbOLNq\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/",
+      "sha256": "9c492df9e7774e2394aab95691d0e58e33c0d22e9dc0167f1c4b08740bd8bc9f"
+    },
+    "privacy.html": {
+      "bytes": 104424,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=oVXbCtLZu6g8VnOrKJIYwPPYowTFZECmUy5zvR2pU8RNGmVAf2HE5k9SNBllg5czfCD7QDwJODwkvlrQ21dXMSW0qeYslu0Y6%2BlojVUG9SQZrr40yA0QQ1ns8jyIv1YtHl7r%2BOpKUzBrqWfH\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/privacy",
+      "sha256": "3f98fc5c5260550d5706de5163c39893f661514116424e29f5dd6dcdfcb9ccfe"
+    },
+    "refunds.html": {
+      "bytes": 42605,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=xI5xF0WYRvmwRUIwZTwZd2m1fYqgK2yNd56554%2BsLLnBNp1Y%2B6dnXEZXqfFZVaZsNJ9GDT9yeWWQkMfHmNXZvWYmyOG8J%2B4huI04mM83LuPC%2FOjXtPxQBgrfZAEtcWfQ31BKeQVROPWMF0cG\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/refunds",
+      "sha256": "43c1d48eabbf090fdaefeb7b8e4d7d888a458e4636c8a3a51200f01c4c4640d7"
+    },
+    "robots.txt": {
+      "bytes": 1248,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-store",
+        "Connection": "close",
+        "Content-Length": "1248",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=es5qxzdOR8hyJCO7SFWuYbR5kS1I6kAqLBSOJHgi054ia5335Sb3Yd%2FF5NzjE6i%2BEvbHLzny2hH89jl1PirNtF2ouSPcIU%2BGZs0%2FJZmGN7JBgZ2FiKXGQ1MgmtAzoTKWl7cPUfeZN20DFTft\"}]}",
+        "Server": "cloudflare",
+        "X-Content-Type-Options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "path": "/robots.txt",
+      "sha256": "8fa3036c68bfcbd32365f6225d24333264093b7cd38d306e106b4dbdc934fd5b"
+    },
+    "terms.html": {
+      "bytes": 52651,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Mepxta7uKUgMr55OeooyqGR16PjDisd4H6%2F9mpoc4cm0OJQyPh5zIGSLlDMoruB00QSj0tVp5oY%2F8MAYtrdpB3yogK%2BFgxVT9ri2AyHz7VbWrG60OXFBlPTK6tfodGynabH8%2BLqfObmmTMz%2F\"}]}",
+        "Server": "cloudflare",
+        "Transfer-Encoding": "chunked",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "path": "/terms",
+      "sha256": "6c8da9141a287cdb697f35537461f6b96957d0a4e4f75dbaceb45f11eaa73f57"
+    }
+  }
+}
