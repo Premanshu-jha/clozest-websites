@@ -19,15 +19,17 @@ change a policy in the app first, then here, word for word.
 
 ## Checks and deploys (`.github/workflows/sites.yml`)
 
-- **Every PR and push:** `scripts/check_sites.py` fails the build on a link to a file the site doesn't have (after
-  Pages' rules and `_redirects`), an invalid `assetlinks.json` or one without the test APK key's fingerprint, or a
-  `_redirects` line Pages wouldn't accept.
-- **A PR:** both sites are deployed as a preview named after the branch (`<branch>.clozest.pages.dev`,
-  `<branch>.clozest-partner.pages.dev`). Nothing live changes.
-- **A merge to main:** both live sites are deployed.
-- Deploying needs the `CLOUDFLARE_API_TOKEN` secret: a Cloudflare API token with only **Account › Cloudflare
-  Pages › Edit** on this account. Without it, the checks still run and the deploy is skipped with a notice.
+- **Every PR and push:** `scripts/check_sites.py` fails on a link (href, src, srcset, CSS url()) that either site
+  wouldn't answer with a file, a `_redirects` line Pages wouldn't accept or whose target has no file, and an
+  `assetlinks.json` that is invalid, lacks the test APK key's fingerprint, or that a `_redirects` rule would hide.
+  `scripts/check_policy_text.py` fails unless each privacy page carries the app's `privacy.json` (main) word for word
+  in all six languages, with the app's date.
+- **Deploys: Cloudflare pulls this repo** (Pages' Git integration, Cloudflare's GitHub app): a merge to `main` deploys
+  `customer/` to the `clozest` project and `partner/` to `clozest-partner`; any other branch gets a preview at
+  `<branch>.clozest.pages.dev` (slashes and other characters become hyphens). No API token exists anywhere, so none
+  can leak. `main` takes only a PR whose checks passed (branch protection).
 - **Undo a deploy:** Cloudflare dashboard › Workers & Pages › the project › Deployments › an earlier one › Rollback.
+- **After changing a policy in an app:** update the site's page to the same words (the check names what differs).
 
 ## What each site has beyond its pages
 
