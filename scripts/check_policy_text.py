@@ -3,7 +3,8 @@
 Usage: python scripts/check_policy_text.py <apni-dukan-customer checkout> <apni-dukan-partner checkout>
 
 For every key of the app's src/i18n/<lang>/privacy.json, each piece of its text between {placeholders} must appear
-in that language's part of the site's privacy.html (HTML tags removed, entities decoded). The date must be the app's
+on the site's privacy.html (HTML tags removed, entities decoded; the whole page, all languages together, so a short
+piece two languages share, like hi/mr "संपर्क", can't tell them apart). The date must be the app's
 policiesUpdated (business.ts), written as the app writes it. Run it after changing a policy in an app: it fails
 until the site says the same.
 """

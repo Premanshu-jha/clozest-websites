@@ -1,11 +1,15 @@
 # Checks both sites on every PR and push. Deploying isn't done here: Cloudflare Pages pulls this repo itself (its
-# GitHub app; no API token anywhere): main goes live, other branches get preview addresses on pages.dev. main only
-# takes a PR whose checks passed (branch protection), so nothing unchecked reaches the live sites.
+# GitHub app; no API token anywhere): main goes live, other branches get preview addresses on pages.dev. main is
+# protected (the "check" job must pass, through a PR), so nothing unchecked reaches the live sites.
 name: Sites
 on:
   pull_request:
   push:
     branches: [main]
+  # Daily: an app's privacy text may change without a PR here; this run goes red until the site says the same
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
