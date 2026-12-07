@@ -707,8 +707,10 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){fr[1].classList.add('
 const T=[5200,2600,2800,2600,2600,4000];let t=0;
 const set=i=>{sc.forEach((e,j)=>e.classList.toggle('on',j==i));beats.forEach((e,j)=>e.classList.toggle('on',j==i));
  dots.forEach((e,j)=>{e.classList.remove('on');if(j<i)e.classList.add('done');void e.offsetWidth;if(j==i){e.style.setProperty('--t',T[i]+'ms');e.classList.add('on')}})};
-set(0);setTimeout(()=>{fr[0].classList.remove('on');fr[1].classList.add('on')},2600);
+const play=()=>{t=0;dots.forEach(e=>e.classList.remove('done'));set(0);hp.classList.add('on');fr[1].classList.remove('on');fr[0].classList.add('on');
+setTimeout(()=>{fr[0].classList.remove('on');fr[1].classList.add('on')},2600);
 T.slice(0,-1).forEach((d,i)=>{t+=d;setTimeout(()=>{set(i+1);if(i==0)hp.classList.remove('on')},t)});
+setTimeout(play,t+T[T.length-1])};play();
 })();
 </script>
 </body>
