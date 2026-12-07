@@ -428,11 +428,11 @@ footer a{color:var(--mu)}footer a:hover{color:var(--ink)}
 footer .row2 a,footer p a{display:inline-block;padding:11px 0}
 html{scroll-behavior:smooth}
 .ah{position:relative;height:100svh;min-height:600px;overflow:hidden}
-.ah .sc{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
-.ah .sc.on{opacity:1}
-.ah .sc img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1);transition:transform 4s linear}
-.ah .sc.on img{transform:scale(1.06)}
-.ah .sc:first-child img{object-position:24% 100%}
+.ah .ss{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.ah .ss.on{opacity:1}
+.ah .ss img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1);transition:transform 4s linear}
+.ah .ss.on img{transform:scale(1.06)}
+.ah .ss:first-child img{object-position:24% 100%}
 .ah .shade{position:absolute;inset:0;background:linear-gradient(rgba(11,15,38,.9) 0%,rgba(11,15,38,.55) 18%,rgba(11,15,38,0) 32%,rgba(11,15,38,0) 74%,rgba(11,15,38,.85) 100%);pointer-events:none}
 .ahc{position:absolute;top:76px;left:20px;right:20px;z-index:3;max-width:620px}
 .ahc .h1{font-size:clamp(22px,6.2vw,48px);line-height:1.15;text-wrap:balance;text-shadow:0 2px 16px rgba(11,15,38,.85)}
@@ -451,15 +451,15 @@ html{scroll-behavior:smooth}
 .hp .fr{position:absolute;inset:0;opacity:0;transition:opacity .45s;animation:none}
 .hp .fr.on{opacity:1}
 .codeb{position:absolute;left:58%;top:57%;padding:6px 12px;border-radius:12px;background:#eef0fb;color:#0b0f26;font-weight:700;letter-spacing:3px;font-size:18px;box-shadow:0 8px 20px rgba(0,0,0,.4);opacity:0;transform:scale(.6);transition:opacity .4s .8s,transform .5s .8s var(--e)}
-.sc.on .codeb{opacity:1;transform:none}
+.ss.on .codeb{opacity:1;transform:none}
 .scrollcue{position:absolute;right:20px;bottom:30px;z-index:3;width:26px;height:40px;border:2px solid rgba(238,240,251,.7);border-radius:14px}
 .scrollcue span{position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s ease-in-out infinite}
 @keyframes cue{50%{transform:translateY(10px);opacity:.3}}
 .intro .free{font-size:clamp(19px,5vw,24px);font-weight:600;color:var(--gd)}
 .intro .cta{margin-top:24px}.intro .proof{margin-top:16px}.intro .owner{margin-top:16px}
-@media(min-width:900px){.ahc{left:max(32px,calc((100vw - 1160px)/2));top:110px}.beats,.dots2{left:max(32px,calc((100vw - 1160px)/2))}.hp{right:max(32px,calc((100vw - 1160px)/2));width:230px}.ah .sc img{object-position:50% 85%}}
+@media(min-width:900px){.ahc{left:max(32px,calc((100vw - 1160px)/2));top:110px}.beats,.dots2{left:max(32px,calc((100vw - 1160px)/2))}.hp{right:max(32px,calc((100vw - 1160px)/2));width:230px}.ah .ss img{object-position:50% 85%}}
 @media(max-height:700px){.hp{width:min(32vw,180px)}}
-@media(prefers-reduced-motion:reduce){.ah .sc img{transition:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.ah .ss img{transition:none;transform:none}}
 
 .h2o .free{font-size:clamp(17px,4.4vw,20px);color:var(--gd);font-weight:600;margin-top:12px}
 .svcs{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -523,8 +523,27 @@ html{scroll-behavior:smooth}
 <a class="btn pri dl" href="#get"><span data-i="nDl">Download</span></a>
 </nav>
 <main id="main"><section class="ah" id="top" aria-label="A morning with Clozest">
-<div class="sc on"><img src="img/anime-home-600.webp" srcset="img/anime-home-600.webp 600w, img/anime-home-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="9 AM: his hair has grown out and his interview is at 2 PM, so he books a salon time from the sofa" fetchpriority="high"></div><div class="sc"><img data-src="img/anime-walk-600.webp" data-srcset="img/anime-walk-600.webp 600w, img/anime-walk-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="He strolls down his Hyderabad lane at his booked time" decoding="async"></div><div class="sc"><img data-src="img/anime-arrive-600.webp" data-srcset="img/anime-arrive-600.webp 600w, img/anime-arrive-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="At the neighbourhood barber shop he is welcomed to a chair kept ready for him; nobody waits on the bench" decoding="async"><span class=codeb aria-hidden=true>4821 ✓</span></div><div class="sc"><img data-src="img/anime-cut-600.webp" data-srcset="img/anime-cut-600.webp 600w, img/anime-cut-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="Straight into the chair: the haircut he booked is under way" decoding="async"></div><div class="sc"><img data-src="img/anime-after-600.webp" data-srcset="img/anime-after-600.webp 600w, img/anime-after-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="Fresh haircut and beard trim: he grins at the mirror" decoding="async"></div><div class="sc"><img data-src="img/anime-interview-600.webp" data-srcset="img/anime-interview-600.webp 600w, img/anime-interview-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="He walks into the interview early and looking sharp" decoding="async"></div><div class="shade"></div>
-<div class="hp on" aria-hidden="true"><div class="phone"><div class="fr on"><div class="scr" aria-hidden="true"><div class="sb"><span>10:05</span><span>●●● 4G</span></div>
+<div class="ss on"><img src="img/anime-home-600.webp" srcset="img/anime-home-600.webp 600w, img/anime-home-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="9 AM: his hair has grown out and his interview is at 2 PM, so he books a salon time from the sofa" fetchpriority="high"></div><div class="ss"><img data-src="img/anime-walk-600.webp" data-srcset="img/anime-walk-600.webp 600w, img/anime-walk-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="He strolls down his Hyderabad lane at his booked time" decoding="async"></div><div class="ss"><img data-src="img/anime-arrive-600.webp" data-srcset="img/anime-arrive-600.webp 600w, img/anime-arrive-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="At the neighbourhood barber shop he is welcomed to a chair kept ready for him; nobody waits on the bench" decoding="async"><span class=codeb aria-hidden=true>4821 ✓</span></div><div class="ss"><img data-src="img/anime-cut-600.webp" data-srcset="img/anime-cut-600.webp 600w, img/anime-cut-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="Straight into the chair: the haircut he booked is under way" decoding="async"></div><div class="ss"><img data-src="img/anime-after-600.webp" data-srcset="img/anime-after-600.webp 600w, img/anime-after-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="Fresh haircut and beard trim: he grins at the mirror" decoding="async"></div><div class="ss"><img data-src="img/anime-interview-600.webp" data-srcset="img/anime-interview-600.webp 600w, img/anime-interview-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="He walks into the interview early and looking sharp" decoding="async"></div><div class="shade"></div>
+<div class="hp on" aria-hidden="true"><div class="phone"><div class="fr on"><div class="scr" aria-hidden="true"><div class="sb"><span>6:12</span><span>●●● 4G</span></div>
+<p class="mu sm" data-i="lhead">3 salons within 2 km, nearest first</p>
+<div class="c sc"><div class="ph"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#1a2048"/><rect x="6" y="14" width="48" height="40" fill="#2a3a8a"/><path d="M4 14h52l-4 8H8z" fill="#ff8a1f"/><rect x="12" y="28" width="14" height="14" rx="1" fill="#ffd27a" opacity=".85"/><rect x="32" y="28" width="16" height="26" rx="1" fill="#0b0f26"/></svg></div><div class="col"><div class="row"><span class="b">Sri Sai Hair Studio</span><span class="acc b sm">★ 4.6 (120)</span></div><span class="mu sm">Main Road, Yapral</span><span class="sm"><span class="gd"><i class="dot"></i><span data-i="lc1busy">Many free times</span></span><span class="mu"> · <span data-i="lc1next">Next free: 6:30 PM</span></span></span><span><span class="pill p-off" data-i="lc1off">20% off · today</span></span><span class="sm" data-i="lc1svc">Haircut ₹150 · Beard trim ₹80 · +3 more</span><span class="sm"><span class="pill p-lic" data-i="lc1lic">Licensed</span> <span class="lk" data-i="lc1km">0.4 km away</span><span class="gd"> · <span data-i="lc1open">Open · till 9:00 PM</span></span></span></div></div>
+<div class="c sc"><div class="ph"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#1a2048"/><rect x="6" y="14" width="48" height="40" fill="#4a2a7a"/><path d="M4 14h52l-4 8H8z" fill="#ff8a1f"/><rect x="12" y="28" width="14" height="14" rx="1" fill="#ffd27a" opacity=".85"/><rect x="32" y="28" width="16" height="26" rx="1" fill="#0b0f26"/></svg></div><div class="col"><div class="row"><span class="b">Style Point Unisex Salon</span><span class="acc b sm">★ 4.3 (48)</span></div><span class="mu sm">Sainikpuri</span><span class="sm"><span class="wn"><i class="dot"></i><span data-i="lc2busy">Filling fast</span></span><span class="mu"> · <span data-i="lc2next">Next free: 7:45 PM</span></span></span><span class="sm" data-i="lc2svc">Haircut ₹200 · Facial ₹600 · +6 more</span><span class="sm"><span class="pill p-lic" data-i="lc2lic">Licensed</span> <span class="lk" data-i="lc2km">1.1 km away</span><span class="gd"> · <span data-i="lc2open">Open · till 9:30 PM</span></span></span></div></div>
+<div class="c sc"><div class="ph"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#1a2048"/><rect x="6" y="14" width="48" height="40" fill="#1f4a5a"/><path d="M4 14h52l-4 8H8z" fill="#ff8a1f"/><rect x="12" y="28" width="14" height="14" rx="1" fill="#ffd27a" opacity=".85"/><rect x="32" y="28" width="16" height="26" rx="1" fill="#0b0f26"/></svg></div><div class="col"><div class="row"><span class="b">New Look Gents Parlour</span><span class="mu sm" data-i="lc3new">New</span></div><span class="mu sm">Krishna Nagar, Yapral</span><span class="sm"><span class="rd"><i class="dot"></i><span data-i="lc3busy">Full today</span></span><span class="mu"> · <span data-i="lc3next">Next free: Tomorrow 10:00 AM</span></span></span><span class="sm" data-i="lc3svc">Haircut ₹120 · Clean shave ₹60 · +2 more</span><span class="sm"><span class="lk" data-i="lc3km">1.6 km away</span><span class="gd"> · <span data-i="lc3open">Open · till 9:00 PM</span></span></span></div></div>
+</div></div><div class="fr"><div class="scr" aria-hidden="true"><div class="sb"><span>10:04</span><span>●●● 4G</span></div>
+<div class="hd"><span class="bk">‹</span>Sri Sai Hair Studio</div>
+<span class="acc b sm">★ 4.6 (120)</span>
+<span><span class="pill p-lic" data-i="sp_lic">Licensed</span></span>
+<span class="mu xs">Main Road, Yapral, Secunderabad 500087</span>
+<div class="ob q sm"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="sp_dir">Get directions</span></div>
+<div class="duo"><div class="ob xs"><span data-i="sp_sh">Share location</span></div><div class="ob xs"><span data-i="sp_cp">Copy location</span></div></div>
+<span class="b sm" data-i="sp_svcs">Services</span>
+<div class="svc on"><span class="cb"></span><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg><span style="flex:1;display:flex;flex-direction:column"><span data-i="ss1">Haircut</span><span class="mu xs" data-i="sd1">30 min</span></span><span class="b">₹150</span></div>
+<div class="svc on"><span class="cb"></span><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v6c0 6.5 3 11 7 11s7-4.5 7-11V4"/><path d="M8 10.5c1 3 2.3 4 4 4s3-1 4-4"/><path d="M9 12.5c1-.8 2-.8 3 0 1-.8 2-.8 3 0"/><path d="M10.5 17.5h3"/></svg><span style="flex:1;display:flex;flex-direction:column"><span data-i="ss2">Beard trim</span><span class="mu xs" data-i="sd2">15 min</span></span><span class="b">₹80</span></div>
+<div class="svc"><span class="cb"></span><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a7.5 9.5 0 0 0 0 19 7.5 9.5 0 0 0 0-19z"/><path d="M4.8 7.5c4.5-1.6 9.9-1.6 14.4 0"/><path d="M5 9.5c4.5-1.4 9.5-1.4 14 0"/><path d="M8 12.5c.7.6 1.6.6 2.3 0M13.7 12.5c.7.6 1.6.6 2.3 0"/><path d="M7.5 15.5h.01M16.5 15.5h.01M12 17.8h.01"/></svg><span style="flex:1;display:flex;flex-direction:column"><span data-i="ss3">Facial</span><span class="mu xs" data-i="sd3">45 min</span></span><span class="b">₹500</span></div>
+<div class="foot"><div class="row sm" style="align-items:center"><span style="display:flex;flex-direction:column"><span class="b"><span data-i="sp_cnt">2 services · ₹230</span></span>
+<span class="mu xs" data-i="sp_dur">About 45 min</span></span>
+<span class="pb" style="padding:.6em .9em"><span data-i="sp_pick">Pick a time</span></span></div></div>
+</div></div><div class="fr"><div class="scr" aria-hidden="true"><div class="sb"><span>10:05</span><span>●●● 4G</span></div>
 <div class="hd"><span class="bk">‹</span><span data-i="pt_t">Pick a time</span></div>
 <div class="chips"><span class="ch on"><i class="dot gd"></i><span data-i="pt_d0">Today</span></span><span class="ch"><i class="dot wn"></i><span data-i="pt_d1">Tomorrow</span></span></div>
 <span class="b sm" data-i="pt_mo">Morning</span>
@@ -700,15 +719,15 @@ addEventListener('scroll',light,{passive:true});light();
 }
 
 (()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
-const sc=qa('.ah .sc'),beats=qa('.ah .beat'),hp=q('.hp'),fr=qa('.hp .fr'),dots=qa('.dots2 i');
+const sc=qa('.ah .ss'),beats=qa('.ah .beat'),hp=q('.hp'),fr=qa('.hp .fr'),dots=qa('.dots2 i');
 const load=()=>qa('img[data-src]').forEach(i=>{i.srcset=i.dataset.srcset;i.src=i.dataset.src});
 if(document.readyState==='complete')load();else addEventListener('load',load);
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){fr[1].classList.add('on');fr[0].classList.remove('on');return}
-const T=[5200,2600,2800,2600,2600,4000];let t=0;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){fr[3].classList.add('on');fr[0].classList.remove('on');return}
+const T=[8000,2600,2800,2600,2600,4000];let t=0;
 const set=i=>{sc.forEach((e,j)=>e.classList.toggle('on',j==i));beats.forEach((e,j)=>e.classList.toggle('on',j==i));
  dots.forEach((e,j)=>{e.classList.remove('on');if(j<i)e.classList.add('done');void e.offsetWidth;if(j==i){e.style.setProperty('--t',T[i]+'ms');e.classList.add('on')}})};
-const play=()=>{t=0;dots.forEach(e=>e.classList.remove('done'));set(0);hp.classList.add('on');fr[1].classList.remove('on');fr[0].classList.add('on');
-setTimeout(()=>{fr[0].classList.remove('on');fr[1].classList.add('on')},2600);
+const play=()=>{t=0;dots.forEach(e=>e.classList.remove('done'));set(0);hp.classList.add('on');fr.forEach((e,n)=>e.classList.toggle('on',n==0));
+[1900,3800,5700].forEach((ms,j)=>setTimeout(()=>fr.forEach((e,n)=>e.classList.toggle('on',n==j+1)),ms));
 T.slice(0,-1).forEach((d,i)=>{t+=d;setTimeout(()=>{set(i+1);if(i==0)hp.classList.remove('on')},t)});
 setTimeout(play,t+T[T.length-1])};play();
 })();
