@@ -29,5 +29,5 @@ Every story picture is made from these sheets. A picture whose people don't matc
 ## Salon rules (all shop scenes)
 - The salon must never look empty or half-used. Either it has a single barber chair, or a second barber is cutting another customer's hair in the second chair. No empty extra barber chairs.
 - Exactly the people the scene needs; no duplicated or pasted people.
-- The salon is busy (Premanshu's choice): the second barber is always cutting the second customer's hair in the second chair, in every shop scene.
+- **Single-chair salon (Premanshu's final choice, 7 Dec):** one barber chair only, framed so the shop doesn't look empty. Only the main barber and the customer appear. The second barber and second customer sheets are kept for later use but are not in these scenes.
 - Arriving scene: the customer's phone screen must be visible to the viewer and show the booking code, held out toward the barber.
