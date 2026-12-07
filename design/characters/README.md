@@ -8,5 +8,12 @@ Every story picture is made from these sheets. A picture whose people don't matc
 - **Clothes:** cream half-sleeve shirt with a pen in the breast pocket, dark brown trousers, black belt, dark brown sandals.
 - **Style:** the sheet is flat. In scenes he is painted in the scenes' style with the same face.
 
-## Customer, before and after the haircut
-To be added (`customer-before-sheet.jpg`, `customer-after-sheet.jpg`).
+## Customer before the haircut (`customer-before-sheet.jpg`)
+- **Who:** about 25, slim, warm medium-brown skin. Face as in the sofa scene, with natural calm brown eyes.
+- **Hair and beard:** long messy wavy dark hair to the ears; medium untidy beard and moustache (short, never bushy).
+- **Clothes:** blue crew-neck t-shirt, olive cargo trousers, white sneakers, black backpack on both shoulders.
+
+## Customer after the haircut (`customer-after-sheet.jpg`)
+- **Face:** the same face and body as before.
+- **Hair and beard:** short fade on the sides and back, textured hair on top; short neatly trimmed light beard.
+- **Clothes:** the same, with no backpack (he takes it off at the salon). For the interview he wears formal clothes; only the clothes change.
