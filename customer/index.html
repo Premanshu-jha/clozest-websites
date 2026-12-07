@@ -479,7 +479,7 @@ html{scroll-behavior:smooth}
  .ah .shade{background:linear-gradient(rgba(11,15,38,.94) 0%,rgba(11,15,38,.8) 22%,rgba(11,15,38,.35) 34%,rgba(11,15,38,0) 46%,rgba(11,15,38,0) 74%,rgba(11,15,38,.85) 100%)}
  .ahc .h1{background:none;-webkit-text-fill-color:#fff;color:#fff}
 }
-@media (max-aspect-ratio:1/1){.ah .ss:nth-child(3) img{object-position:100% 100%}.ah .ss:nth-child(6) img{object-position:100% 100%}.hp{right:auto!important;left:calc(16px + 2vw);transform-origin:0 100%;transform:translateY(40px) rotate(-3deg) scale(var(--s,.6))}.hp.on{transform:rotate(-3deg) scale(var(--s,.6))}}
+@media (max-aspect-ratio:1/1){.ah .ss:nth-child(3) img{object-position:100% 100%}.codeb{left:4%;top:61%}.ah .ss:nth-child(6) img{object-position:100% 100%}.hp{right:auto!important;left:calc(16px + 2vw);transform-origin:0 100%;transform:translateY(40px) rotate(-3deg) scale(var(--s,.6))}.hp.on{transform:rotate(-3deg) scale(var(--s,.6))}}
 @media (min-aspect-ratio:1/1){
  .ah .ss img{object-position:50% 50%!important}
  .ah .ss:nth-child(2) img{object-position:50% 0%!important}
@@ -600,7 +600,7 @@ html,body{overflow-x:clip}
 <div class="c xs" style="padding:.5em .7em"><div class="row"><span><span data-i="bk_tot">Total · about 45 min</span></span><span class="b">₹230</span></div><span class="mu" data-i="bk_pay">Pay at the salon.</span></div>
 <div class="ob xs" style="padding:.45em"><span data-i="bk_move">Move to another time</span></div>
 <div class="ob xs" style="padding:.45em;border-color:var(--bad);background:rgba(255,123,123,.12);color:var(--bad)"><span data-i="bk_cancel">Cancel booking</span></div>
-</div></div><div class="fr"><div class="scr" aria-hidden="true"><div class="sb"><span>10:07</span><span>●●● 4G</span></div><div class="hd"><span><span data-i="mb_title">My bookings</span></span></div><div class="chips"><span class="ch on"><span data-i="mb_up">Upcoming</span></span><span class="ch"><span data-i="mb_past">Past</span></span></div><div class="c mbc"><div class="row"><span class="b">Sri Sai Hair Studio</span><span class="pill mbconf"><span data-i="mb_conf">Booked</span></span></div><span class="lk"><span class="dd" data-o="0"></span>, 11:30 AM</span><span class="mu sm"><span data-i="mb_hc">Haircut</span>, <span data-i="mb_bt">Beard trim</span> · ₹230</span></div><div class="mbnav"><span>⌂<br><span data-i="mb_home">Home</span></span><span class="on">▤<br><span data-i="mb_bk">Bookings</span></span><span>◉<br><span data-i="mb_you">You</span></span></div></div></div><div class="fr"><div class="scr" aria-hidden="true"><div class="sb"><span>10:07</span><span>●●● 4G</span></div><div class="hd"><span><span data-i="mb_title">My bookings</span></span></div><div class="chips"><span class="ch"><span data-i="mb_up">Upcoming</span></span><span class="ch on"><span data-i="mb_past">Past</span></span></div><div class="c mbc"><div class="row"><span class="b">Sri Sai Hair Studio</span><span class="pill mbdone"><span data-i="mb_done">Done</span></span></div><span class="lk"><span class="dd" data-o="-12"></span>, 10:00 AM</span><span class="mu sm"><span data-i="mb_fc">Facial</span> · ₹500</span><span class="ac sm b"><span data-i="mb_rate">★ Rate your visit</span></span></div><div class="mbnav"><span>⌂<br><span data-i="mb_home">Home</span></span><span class="on">▤<br><span data-i="mb_bk">Bookings</span></span><span>◉<br><span data-i="mb_you">You</span></span></div></div></div></div></div>
+</div></div></div></div>
 <div class="ahc"><h1 class="h1"><span data-i="heroH">You book your movie seat. Why still queue for your haircut?</span></h1></div>
 <div class="beats"><p class="beat on"><i>9:00</i>Interview at 2. Booked a cut from the sofa.</p><p class="beat"><i>11:20</i>Walks over at his booked time.</p><p class="beat"><i>11:30</i>Shows his code. Chair ready. No queue.</p><p class="beat"><i>11:31</i>Haircut and beard trim, as booked.</p><p class="beat"><i>12:15</i>Done. Paid at the salon.</p><p class="beat"><i>1:50</i>Walks into the interview early, looking sharp.</p></div>
 <div class="dots2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -761,11 +761,11 @@ const fit=()=>{if(matchMedia('(min-aspect-ratio:1/1)').matches){const ph=hp.quer
 const bgi=()=>sc.forEach(s=>{const i=s.querySelector('img');const u=i&&(i.currentSrc||i.src||i.dataset.src);if(u)s.style.setProperty('--bgi','url'+'('+u+')')});const load=()=>{qa('source[data-srcset]').forEach(e=>{e.srcset=e.dataset.srcset});qa('img[data-src]').forEach(i=>{i.srcset=i.dataset.srcset;i.src=i.dataset.src});bgi()};bgi();
 if(document.readyState==='complete')load();else addEventListener('load',load);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){fr[3].classList.add('on');fr[0].classList.remove('on');return}
-const T=[12200,2600,2800,2600,2600,4000];let t=0;
+const T=[9000,2600,2800,2600,2600,4000];let t=0;
 const set=i=>{sc.forEach((e,j)=>e.classList.toggle('on',j==i));beats.forEach((e,j)=>e.classList.toggle('on',j==i));
  dots.forEach((e,j)=>{e.classList.remove('on');if(j<i)e.classList.add('done');void e.offsetWidth;if(j==i){e.style.setProperty('--t',T[i]+'ms');e.classList.add('on')}})};
 const play=()=>{t=0;dots.forEach(e=>e.classList.remove('done'));set(0);hp.classList.remove('on');setTimeout(()=>hp.classList.add('on'),1300);fr.forEach((e,n)=>e.classList.toggle('on',n==0));
-[3000,4700,6400,8600,10400].forEach((ms,j)=>setTimeout(()=>fr.forEach((e,n)=>e.classList.toggle('on',n==j+1)),ms));
+[3000,4700,6400].forEach((ms,j)=>setTimeout(()=>fr.forEach((e,n)=>e.classList.toggle('on',n==j+1)),ms));
 T.slice(0,-1).forEach((d,i)=>{t+=d;setTimeout(()=>{set(i+1);if(i==0)hp.classList.remove('on')},t)});
 setTimeout(play,t+T[T.length-1])};play();
 })();
