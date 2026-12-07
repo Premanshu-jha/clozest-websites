@@ -18,6 +18,16 @@ Every story picture is made from these sheets. A picture whose people don't matc
 - **Hair and beard:** short fade on the sides and back, textured hair on top; short neatly trimmed light beard.
 - **Clothes:** the same, with no backpack (he takes it off at the salon). For the interview he wears formal clothes; only the clothes change.
 
+## Second barber (`barber2-sheet.jpg`)
+- **Who:** about 28, slim, warm brown skin; short neat black hair with a slight quiff, short trimmed full beard, calm natural eyes.
+- **Clothes:** light sky-blue half-sleeve shirt with a black comb in the pocket, black trousers, black belt, black sandals.
+
+## Second customer (`customer2-sheet.jpg`)
+- **Who:** about 55, short grey-and-black side-parted hair, grey moustache, clean chin, thin rectangular glasses, wristwatch.
+- **Clothes:** white half-sleeve shirt, grey trousers, brown belt, brown sandals.
+
 ## Salon rules (all shop scenes)
 - The salon must never look empty or half-used. Either it has a single barber chair, or a second barber is cutting another customer's hair in the second chair. No empty extra barber chairs.
 - Exactly the people the scene needs; no duplicated or pasted people.
+- The salon is busy (Premanshu's choice): the second barber is always cutting the second customer's hair in the second chair, in every shop scene.
+- Arriving scene: the customer's phone screen must be visible to the viewer and show the booking code, held out toward the barber.
