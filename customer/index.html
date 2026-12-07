@@ -8,7 +8,7 @@
 <meta property="og:title" content="Clozest: see free times at salons near you and book one">
 <meta property="og:description" content="Salons near you, how busy they are today, and a time booked in a few taps. Free for customers.">
 <meta name="theme-color" content="#0b0f26">
-<link rel="preload" as="image" href="img/heroD-800.webp" imagesrcset="img/heroD-480.webp 480w, img/heroD-800.webp 800w, img/heroD-1200.webp 1200w" imagesizes="(min-width:900px) 600px, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/anime-home-600.webp" imagesrcset="img/anime-home-600.webp 600w, img/anime-home-1024.webp 1024w" imagesizes="100vw" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><title>Clozest</title><defs><linearGradient id='f' gradientUnits='userSpaceOnUse' x1='20' y1='10' x2='180' y2='222'><stop offset='0' stop-color='%2318b4ff'/><stop offset='0.5' stop-color='%233d5bff'/><stop offset='1' stop-color='%235b21e6'/></linearGradient><mask id='c' maskUnits='userSpaceOnUse' x='-20' y='-100' width='340' height='380'><rect x='-20' y='-100' width='340' height='380' fill='%23fff'/><circle cx='100' cy='100' r='52' fill='%23000'/><path d='M100 100 L248.6 -33.8 L320 -33.8 L320 233.8 L248.6 233.8 Z' fill='%23000'/></mask></defs><rect width='512' height='512' rx='112' fill='%230b0f26'/><g transform='translate(86 58.8) scale(1.7)'><g fill='url(%23f)'><path mask='url(%23c)' d='M100 222 L39.2 166.3 A90 90 0 1 1 160.8 166.3 Z'/><circle cx='152.8' cy='52.5' r='19'/><circle cx='152.8' cy='147.5' r='19'/></g><rect x='67' y='66' width='66' height='7' rx='3.5' fill='%23ff7a00'/><g fill='%23ff7a00'><rect x='70' y='72' width='12' height='14'/><circle cx='76' cy='86' r='6'/><rect x='94' y='72' width='12' height='14'/><circle cx='100' cy='86' r='6'/><rect x='118' y='72' width='12' height='14'/><circle cx='124' cy='86' r='6'/></g><g fill='%23ffd2a8'><rect x='82' y='72' width='12' height='14'/><circle cx='88' cy='86' r='6'/><rect x='106' y='72' width='12' height='14'/><circle cx='112' cy='86' r='6'/></g><rect x='74' y='94' width='52' height='40' rx='3' fill='%23ffffff'/><rect x='80' y='104' width='15' height='30' rx='2' fill='%230b0f26'/><rect x='101' y='104' width='19' height='13' rx='2' fill='%230b0f26'/></g></svg>">
 
 <style>@font-face {
@@ -426,6 +426,41 @@ footer a{color:var(--mu)}footer a:hover{color:var(--ink)}
 .share p{color:var(--mu)}
 .share svg{width:20px;height:20px;color:#25d366}
 footer .row2 a,footer p a{display:inline-block;padding:11px 0}
+html{scroll-behavior:smooth}
+.ah{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.ah .sc{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.ah .sc.on{opacity:1}
+.ah .sc img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1);transition:transform 4s linear}
+.ah .sc.on img{transform:scale(1.06)}
+.ah .sc:first-child img{object-position:24% 100%}
+.ah .shade{position:absolute;inset:0;background:linear-gradient(rgba(11,15,38,.9) 0%,rgba(11,15,38,.55) 18%,rgba(11,15,38,0) 32%,rgba(11,15,38,0) 74%,rgba(11,15,38,.85) 100%);pointer-events:none}
+.ahc{position:absolute;top:76px;left:20px;right:20px;z-index:3;max-width:620px}
+.ahc .h1{font-size:clamp(22px,6.2vw,48px);line-height:1.15;text-wrap:balance;text-shadow:0 2px 16px rgba(11,15,38,.85)}
+.beats{position:absolute;left:16px;right:16px;bottom:56px;z-index:3;height:44px}
+.beat{position:absolute;left:0;bottom:0;max-width:100%;display:flex;gap:10px;align-items:center;margin:0;padding:8px 14px;border-radius:999px;background:rgba(11,15,38,.82);border:1px solid var(--ln);font-weight:600;font-size:14px;line-height:1.3;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.beat.on{opacity:1;transform:none}
+.beat i{font-style:normal;flex:none;padding:2px 8px;border-radius:999px;background:var(--ac);color:#0b0f26;font-size:13px}
+.dots2{position:absolute;left:16px;bottom:38px;z-index:3;display:flex;gap:6px}
+.dots2 i{width:22px;height:4px;border-radius:2px;background:rgba(238,240,251,.3);position:relative;overflow:hidden}
+.dots2 i.on::after,.dots2 i.done::after{content:"";position:absolute;inset:0;background:var(--ac)}
+.dots2 i.on::after{transform-origin:left;animation:fill var(--t) linear forwards}
+@keyframes fill{from{transform:scaleX(0)}}
+.hp{position:absolute;right:12px;bottom:118px;width:min(40vw,210px);z-index:2;opacity:0;transform:translateY(40px) rotate(4deg);transition:opacity .6s,transform .8s var(--e)}
+.hp.on{opacity:1;transform:rotate(-3deg)}
+.hp .phone{position:relative;inset:auto;transform:none;width:100%;max-width:none;aspect-ratio:9/17;margin:0;animation:none;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.hp .fr{position:absolute;inset:0;opacity:0;transition:opacity .45s;animation:none}
+.hp .fr.on{opacity:1}
+.codeb{position:absolute;left:58%;top:57%;padding:6px 12px;border-radius:12px;background:#eef0fb;color:#0b0f26;font-weight:700;letter-spacing:3px;font-size:18px;box-shadow:0 8px 20px rgba(0,0,0,.4);opacity:0;transform:scale(.6);transition:opacity .4s .8s,transform .5s .8s var(--e)}
+.sc.on .codeb{opacity:1;transform:none}
+.scrollcue{position:absolute;right:20px;bottom:30px;z-index:3;width:26px;height:40px;border:2px solid rgba(238,240,251,.7);border-radius:14px}
+.scrollcue span{position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(10px);opacity:.3}}
+.intro .free{font-size:clamp(19px,5vw,24px);font-weight:600;color:var(--gd)}
+.intro .cta{margin-top:24px}.intro .proof{margin-top:16px}.intro .owner{margin-top:16px}
+@media(min-width:900px){.ahc{left:max(32px,calc((100vw - 1160px)/2));top:110px}.beats,.dots2{left:max(32px,calc((100vw - 1160px)/2))}.hp{right:max(32px,calc((100vw - 1160px)/2));width:230px}.ah .sc img{object-position:50% 85%}}
+@media(max-height:700px){.hp{width:min(32vw,180px)}}
+@media(prefers-reduced-motion:reduce){.ah .sc img{transition:none;transform:none}}
+
 .h2o .free{font-size:clamp(17px,4.4vw,20px);color:var(--gd);font-weight:600;margin-top:12px}
 .svcs{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .svcs li{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink)}
@@ -487,26 +522,50 @@ footer .row2 a,footer p a{display:inline-block;padding:11px 0}
 <label class="lang"><span class="vh">Language</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option><option value="te" lang="te">తెలుగు</option><option value="ta" lang="ta">தமிழ்</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="mr" lang="mr">मराठी</option></select></label>
 <a class="btn pri dl" href="#get"><span data-i="nDl">Download</span></a>
 </nav>
-<main id="main"><section class="h2o" id="top">
-<div class="hpic"><picture class="pho hpho"><img src="img/heroD-800.webp" srcset="img/heroD-480.webp 480w, img/heroD-800.webp 800w, img/heroD-1200.webp 1200w" sizes="(min-width:900px) 600px, 100vw" width="1536" height="1024" alt="A man and a woman smiling at their reflections in side-by-side salon chairs" fetchpriority="high" decoding="async"></picture></div>
-<div class="wrap htext">
-<h1 class="h1"><span data-i="heroH">You book your movie seat. Why still queue for your haircut?</span></h1>
-<p class="free" data-i="eS">Free for customers. Pay the salon at the salon.</p>
-<ul class="svcs"><li><span data-i="svc_haircut">Haircut</span></li><li><span data-i="svc_beard">Beard</span></li><li><span data-i="svc_facial">Facial</span></li><li><span data-i="svc_hairColour">Hair colour</span></li><li><span data-i="svc_headMassage">Head massage</span></li><li><span data-i="svc_threading">Threading</span></li><li><span data-i="svc_waxing">Waxing</span></li></ul>
-<div class="cta"><div><a class="btn pri dl" href="#get"><span data-i="heroDl">Download the app</span></a><span class="soon" data-i="soon1">Coming soon on Google Play</span></div>
-<a class="btn sec" href="#how"><span data-i="heroHow">See how it works</span></a></div>
-<p class="proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="heroProof">The Clozest field team visits and checks every salon before it goes live.</span></p>
-<p class="proof where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="a5">We are starting in a few areas of Hyderabad and adding more salons and areas as they join.</span></p>
-<a class="owner" href="#partners"><svg class="oi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg><span data-i="heroOwn">Own a salon? Partner with us</span></a>
+<main id="main"><section class="ah" id="top" aria-label="A morning with Clozest">
+<div class="sc on"><img src="img/anime-home-600.webp" srcset="img/anime-home-600.webp 600w, img/anime-home-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="9 AM: his hair has grown out and his interview is at 2 PM, so he books a salon time from the sofa" fetchpriority="high"></div><div class="sc"><img data-src="img/anime-walk-600.webp" data-srcset="img/anime-walk-600.webp 600w, img/anime-walk-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="He strolls down his Hyderabad lane at his booked time" decoding="async"></div><div class="sc"><img data-src="img/anime-arrive-600.webp" data-srcset="img/anime-arrive-600.webp 600w, img/anime-arrive-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="At the neighbourhood barber shop he is welcomed to a chair kept ready for him; nobody waits on the bench" decoding="async"><span class=codeb aria-hidden=true>4821 ✓</span></div><div class="sc"><img data-src="img/anime-cut-600.webp" data-srcset="img/anime-cut-600.webp 600w, img/anime-cut-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="Straight into the chair: the haircut he booked is under way" decoding="async"></div><div class="sc"><img data-src="img/anime-after-600.webp" data-srcset="img/anime-after-600.webp 600w, img/anime-after-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="Fresh haircut and beard trim: he grins at the mirror" decoding="async"></div><div class="sc"><img data-src="img/anime-interview-600.webp" data-srcset="img/anime-interview-600.webp 600w, img/anime-interview-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="He walks into the interview early and looking sharp" decoding="async"></div><div class="shade"></div>
+<div class="hp on" aria-hidden="true"><div class="phone"><div class="fr on"><div class="scr" aria-hidden="true"><div class="sb"><span>10:05</span><span>●●● 4G</span></div>
+<div class="hd"><span class="bk">‹</span><span data-i="pt_t">Pick a time</span></div>
+<div class="chips"><span class="ch on"><i class="dot gd"></i><span data-i="pt_d0">Today</span></span><span class="ch"><i class="dot wn"></i><span data-i="pt_d1">Tomorrow</span></span></div>
+<span class="b sm" data-i="pt_mo">Morning</span>
+<div class="slots"><div class="sl">11:00 AM<small><span data-i="pt_e1100AM">to 11:45 AM</span></small></div><div class="sl on">11:30 AM<small><span data-i="pt_e1130AM">to 12:15 PM</span></small></div><div class="sl">11:45 AM<small><span data-i="pt_e1145AM">to 12:30 PM</span></small></div></div>
+<span class="b sm" data-i="pt_af">Afternoon</span>
+<div class="slots"><div class="sl">2:00 PM<small><span data-i="pt_e200PM">to 2:45 PM</span></small></div><div class="sl">2:30 PM<small><span data-i="pt_e230PM">to 3:15 PM</span></small></div><div class="sl">3:15 PM<small><span data-i="pt_e315PM">to 4:00 PM</span></small></div></div>
+<span class="b sm" data-i="pt_ev">Evening</span>
+<div class="slots"><div class="sl">6:30 PM<small><span data-i="pt_e630PM">to 7:15 PM</span></small></div><div class="sl">7:00 PM<small><span data-i="pt_e700PM">to 7:45 PM</span></small></div><div class="sl">7:30 PM<small><span data-i="pt_e730PM">to 8:15 PM</span></small></div></div>
+<div class="foot"><div class="pb"><span data-i="pt_go">Continue with 11:30 AM</span></div></div>
+</div></div><div class="fr"><div class="scr" aria-hidden="true" style="gap:.45em"><div class="sb"><span>10:06</span><span>●●● 4G</span></div>
+<div class="ban xs"><span data-i="bk_ok">You're booked! See you at 11:30 AM.</span></div>
+<div class="c xs" style="padding:.5em .7em"><span class="b sm">Sri Sai Hair Studio</span><br><span class="mu" data-i="bk_when">Today, 11:30 AM</span></div>
+<div class="c xs" style="padding:.5em .7em"><span class="b"><span data-i="bk_nt">What happens next</span></span><br><span class="mu" data-i="bk_na">Come 5 minutes early and show your code at the salon.</span></div>
+<div class="c" style="text-align:center;padding:.5em"><span class="xs mu" data-i="bk_show">Show this code at the salon when you arrive</span><div class="code" style="font-size:2.2em"><i>4</i><i>8</i><i>2</i><i>1</i></div><span class="xs mu" data-i="bk_arr">Arrive by 11:40 AM or the booking may be marked missed.</span></div>
+<div class="pb xs" style="display:flex;align-items:center;justify-content:center;gap:.4em;padding:.55em"><svg class="si w" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="bk_dir">Get directions</span></div>
+<div class="duo"><div class="ob xs" style="padding:.4em"><span data-i="bk_share">Share location</span></div><div class="ob xs" style="padding:.4em"><span data-i="bk_cp">Copy location</span></div></div>
+<div class="c xs" style="padding:.5em .7em"><div class="row"><span><span data-i="bk_tot">Total · about 45 min</span></span><span class="b">₹230</span></div><span class="mu" data-i="bk_pay">Pay at the salon.</span></div>
+<div class="ob xs" style="padding:.45em"><span data-i="bk_move">Move to another time</span></div>
+<div class="ob xs" style="padding:.45em;border-color:var(--bad);background:rgba(255,123,123,.12);color:var(--bad)"><span data-i="bk_cancel">Cancel booking</span></div>
+</div></div></div></div>
+<div class="ahc"><h1 class="h1"><span data-i="heroH">You book your movie seat. Why still queue for your haircut?</span></h1></div>
+<div class="beats"><p class="beat on"><i>9:00</i>Interview at 2. Booked a cut from the sofa.</p><p class="beat"><i>11:20</i>Walks over at his booked time.</p><p class="beat"><i>11:30</i>Shows his code. Chair ready. No queue.</p><p class="beat"><i>11:31</i>Haircut and beard trim, as booked.</p><p class="beat"><i>12:15</i>Done. Paid at the salon.</p><p class="beat"><i>1:50</i>Walks into the interview early, looking sharp.</p></div>
+<div class="dots2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<a class="scrollcue" href="#more" aria-label="Scroll"><span></span></a>
+</section>
+<section class="band intro" id="more"><div class="wrap">
+<p class="free rv" data-i="eS">Free for customers. Pay the salon at the salon.</p>
+<ul class="svcs rv"><li><span data-i="svc_haircut">Haircut</span></li><li><span data-i="svc_beard">Beard</span></li><li><span data-i="svc_facial">Facial</span></li><li><span data-i="svc_hairColour">Hair colour</span></li><li><span data-i="svc_headMassage">Head massage</span></li><li><span data-i="svc_threading">Threading</span></li><li><span data-i="svc_waxing">Waxing</span></li></ul>
+<div class="cta rv"><div><a class="btn pri dl" href="#get"><span data-i="heroDl">Download the app</span></a><span class="soon" data-i="soon1">Coming soon on Google Play</span></div></div>
+<p class="proof rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="heroProof">The Clozest field team visits and checks every salon before it goes live.</span></p>
+<p class="proof where rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="a5">We are starting in a few areas of Hyderabad and adding more salons and areas as they join.</span></p>
+<a class="owner rv" href="#partners"><svg class="oi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg><span data-i="heroOwn">Own a salon? Partner with us</span></a>
 </div></section><section class="band story" aria-labelledby="pH"><div class="wrap">
 <p class="opener rv" data-i="heroS">You visit a salon far more often than a cinema. Pick the salon, your services and a free time on your phone, walk in at your time and show your code. The price and the time are clear before you leave home.</p>
 <p class="kick" data-i="pK">The usual way</p><h2 class="h2" id="pH"><span data-i="pH">Your time is worth more than a salon bench</span></h2>
 <div class="duo2">
-<article class="pc rv"><picture class="pho "><source type="image/avif" srcset="img/bench-480.avif 480w, img/bench-800.avif 800w" sizes="(min-width:900px) 520px, 100vw"><img src="img/bench-800.webp" srcset="img/bench-480.webp 480w, img/bench-800.webp 800w" sizes="(min-width:900px) 520px, 100vw" width="1024" height="1280" alt="A crowded salon bench; a young man checks his watch" loading="lazy" decoding="async"></picture><div class="pt"><h3><span data-i="p1H">Without Clozest</span></h3><p data-i="p1P">You walk to the salon, find people waiting, and either sit for an hour or try another salon. You only learn the prices once you are in the chair.</p></div></article>
-<article class="pc rv good"><picture class="pho "><source type="image/avif" srcset="img/sofa-480.avif 480w, img/sofa-800.avif 800w" sizes="(min-width:900px) 520px, 100vw"><img src="img/sofa-800.webp" srcset="img/sofa-480.webp 480w, img/sofa-800.webp 800w" sizes="(min-width:900px) 520px, 100vw" width="1024" height="1280" alt="A woman on her sofa at home in the evening, booking on her phone" loading="lazy" decoding="async"></picture><div class="pt"><h3><span data-i="p2H">With Clozest</span></h3><p data-i="p2P">Before you leave home you see each salon's services and prices, how busy it is today and its next free time. You book a time, come 5 minutes early and show your code.</p></div></article>
+<article class="pc rv"><picture class="pho "><source type="image/avif" srcset="img/anime-bench-480.avif 480w, img/anime-bench-800.avif 800w" sizes="(min-width:900px) 520px, 100vw"><img src="img/anime-bench-800.webp" srcset="img/anime-bench-480.webp 480w, img/anime-bench-800.webp 800w" sizes="(min-width:900px) 520px, 100vw" width="1024" height="1280" alt="A crowded salon bench on a Sunday morning; a young man stares at the clock" loading="lazy" decoding="async"></picture><div class="pt"><h3><span data-i="p1H">Without Clozest</span></h3><p data-i="p1P">You walk to the salon, find people waiting, and either sit for an hour or try another salon. You only learn the prices once you are in the chair.</p></div></article>
+<article class="pc rv good"><picture class="pho "><source type="image/avif" srcset="img/anime-arrive-480.avif 480w, img/anime-arrive-800.avif 800w" sizes="(min-width:900px) 520px, 100vw"><img src="img/anime-arrive-800.webp" srcset="img/anime-arrive-480.webp 480w, img/anime-arrive-800.webp 800w" sizes="(min-width:900px) 520px, 100vw" width="1024" height="1280" alt="With a booked time, the barber welcomes him to a ready chair and the bench is empty" loading="lazy" decoding="async"></picture><div class="pt"><h3><span data-i="p2H">With Clozest</span></h3><p data-i="p2P">Before you leave home you see each salon's services and prices, how busy it is today and its next free time. You book a time, come 5 minutes early and show your code.</p></div></article>
 </div></div></section><section class="band alt" aria-labelledby="mH"><div class="wrap">
 <p class="kick" data-i="mK">Your time back</p><h2 class="h2" id="mH"><span data-i="mH">Moments that get easier</span></h2>
-<div class="tri"><article class="pc rv"><picture class="pho "><source type="image/avif" srcset="img/sunday-480.avif 480w, img/sunday-800.avif 800w" sizes="(min-width:900px) 520px, 100vw"><img src="img/sunday-800.webp" srcset="img/sunday-480.webp 480w, img/sunday-800.webp 800w" sizes="(min-width:900px) 520px, 100vw" width="1024" height="1280" alt="A boy grins in the barber chair while his father watches on a sunny morning" loading="lazy" decoding="async"></picture><div class="pt"><h3><span data-i="m1H">The Sunday rush</span></h3><p data-i="m1P">Book on Saturday night. On Sunday, come at your time instead of joining the morning queue.</p></div></article><article class="pc rv"><picture class="pho "><source type="image/avif" srcset="img/bigday-480.avif 480w, img/bigday-800.avif 800w" sizes="(min-width:900px) 520px, 100vw"><img src="img/bigday-800.webp" srcset="img/bigday-480.webp 480w, img/bigday-800.webp 800w" sizes="(min-width:900px) 520px, 100vw" width="1024" height="1280" alt="A stylist pins jasmine into a woman's hair before a wedding" loading="lazy" decoding="async"></picture><div class="pt"><h3><span data-i="m2H">The big day</span></h3><p data-i="m2P">A wedding, an interview or a date? Book a fixed time the day before, so you aren't hoping for a free chair.</p></div></article><article class="pc rv"><picture class="pho "><source type="image/avif" srcset="img/afterwork-480.avif 480w, img/afterwork-800.avif 800w" sizes="(min-width:900px) 520px, 100vw"><img src="img/afterwork-800.webp" srcset="img/afterwork-480.webp 480w, img/afterwork-800.webp 800w" sizes="(min-width:900px) 520px, 100vw" width="1024" height="1280" alt="A man relaxes during an evening beard trim, city lights outside" loading="lazy" decoding="async"></picture><div class="pt"><h3><span data-i="m3H">After work</span></h3><p data-i="m3P">See which salon near you still has evening times, without walking around to check.</p></div></article></div>
+<div class="tri"><article class="pc rv"><picture class="pho "><source type="image/avif" srcset="img/anime-sunday-480.avif 480w, img/anime-sunday-800.avif 800w" sizes="(min-width:900px) 520px, 100vw"><img src="img/anime-sunday-800.webp" srcset="img/anime-sunday-480.webp 480w, img/anime-sunday-800.webp 800w" sizes="(min-width:900px) 520px, 100vw" width="1024" height="1280" alt="A boy grins in the barber chair while his father watches on a Sunday morning" loading="lazy" decoding="async"></picture><div class="pt"><h3><span data-i="m1H">The Sunday rush</span></h3><p data-i="m1P">Book on Saturday night. On Sunday, come at your time instead of joining the morning queue.</p></div></article><article class="pc rv"><picture class="pho "><source type="image/avif" srcset="img/anime-bigday-480.avif 480w, img/anime-bigday-800.avif 800w" sizes="(min-width:900px) 520px, 100vw"><img src="img/anime-bigday-800.webp" srcset="img/anime-bigday-480.webp 480w, img/anime-bigday-800.webp 800w" sizes="(min-width:900px) 520px, 100vw" width="1024" height="1280" alt="A bride in a red silk saree smiles as jasmine is pinned into her hair" loading="lazy" decoding="async"></picture><div class="pt"><h3><span data-i="m2H">The big day</span></h3><p data-i="m2P">A wedding, an interview or a date? Book a fixed time the day before, so you aren't hoping for a free chair.</p></div></article><article class="pc rv"><picture class="pho "><source type="image/avif" srcset="img/anime-evening-480.avif 480w, img/anime-evening-800.avif 800w" sizes="(min-width:900px) 520px, 100vw"><img src="img/anime-evening-800.webp" srcset="img/anime-evening-480.webp 480w, img/anime-evening-800.webp 800w" sizes="(min-width:900px) 520px, 100vw" width="1024" height="1280" alt="A tired office worker relaxes during an evening beard trim" loading="lazy" decoding="async"></picture><div class="pt"><h3><span data-i="m3H">After work</span></h3><p data-i="m3P">See which salon near you still has evening times, without walking around to check.</p></div></article></div>
 <p class="bridge rv" data-i="noHope">No more hoping for a free chair.</p>
 </div></section><section class="band" aria-labelledby="tH"><div class="wrap">
 <p class="opener rv" data-i="weGo">We go to the salon before you do.</p>
@@ -639,6 +698,18 @@ const words=[...document.querySelectorAll('.tag span')];
 const light=()=>{const vh=innerHeight;words.forEach(w=>w.classList.toggle('on',w.getBoundingClientRect().top<vh*.75))};
 addEventListener('scroll',light,{passive:true});light();
 }
+
+(()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const sc=qa('.ah .sc'),beats=qa('.ah .beat'),hp=q('.hp'),fr=qa('.hp .fr'),dots=qa('.dots2 i');
+const load=()=>qa('img[data-src]').forEach(i=>{i.srcset=i.dataset.srcset;i.src=i.dataset.src});
+if(document.readyState==='complete')load();else addEventListener('load',load);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){fr[1].classList.add('on');fr[0].classList.remove('on');return}
+const T=[5200,2600,2800,2600,2600,4000];let t=0;
+const set=i=>{sc.forEach((e,j)=>e.classList.toggle('on',j==i));beats.forEach((e,j)=>e.classList.toggle('on',j==i));
+ dots.forEach((e,j)=>{e.classList.remove('on');if(j<i)e.classList.add('done');void e.offsetWidth;if(j==i){e.style.setProperty('--t',T[i]+'ms');e.classList.add('on')}})};
+set(0);setTimeout(()=>{fr[0].classList.remove('on');fr[1].classList.add('on')},2600);
+T.slice(0,-1).forEach((d,i)=>{t+=d;setTimeout(()=>{set(i+1);if(i==0)hp.classList.remove('on')},t)});
+})();
 </script>
 </body>
 </html>
