@@ -720,7 +720,7 @@ addEventListener('scroll',light,{passive:true});light();
 
 (()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 const sc=qa('.ah .ss'),beats=qa('.ah .beat'),hp=q('.hp'),fr=qa('.hp .fr'),dots=qa('.dots2 i');
-const fit=()=>{const h=q('.ahc').getBoundingClientRect().bottom+12,bt=q('.beats').getBoundingClientRect().top-12,ph=hp.querySelector('.phone').offsetHeight||510;const s=Math.min(Math.min(innerWidth*.4,210)/270,(bt-h)/ph*.85);hp.style.setProperty('--s',s.toFixed(3))};fit();addEventListener('resize',fit);addEventListener('load',fit);
+const fit=()=>{const h=q('.ahc').getBoundingClientRect().bottom+12,bt=q('.beats').getBoundingClientRect().top-12,ph=hp.querySelector('.phone').offsetHeight||510;const s=Math.min(Math.min(innerWidth*.33,170)/270,(bt-h)/ph*.85);hp.style.setProperty('--s',s.toFixed(3))};fit();addEventListener('resize',fit);addEventListener('load',fit);
 const load=()=>qa('img[data-src]').forEach(i=>{i.srcset=i.dataset.srcset;i.src=i.dataset.src});
 if(document.readyState==='complete')load();else addEventListener('load',load);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){fr[3].classList.add('on');fr[0].classList.remove('on');return}
