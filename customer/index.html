@@ -518,7 +518,9 @@ html{scroll-behavior:smooth}
 .anim .pc.in .pho img{transform:none}
 .anim .hpic img{animation:settle 1.6s var(--e) both}
 @keyframes settle{from{transform:scale(1.06)}}
-.anim .tc .stamp{opacity:0;transform:scale(2) rotate(-12deg);transition:opacity .4s .3s,transform .6s .3s var(--e)}
+.anim .tc .pill.big{max-width:100%;white-space:normal;text-align:center}
+html,body{overflow-x:clip}
+.stamp{opacity:0;transform:scale(2) rotate(-12deg);transition:opacity .4s .3s,transform .6s .3s var(--e)}
 .anim .tc.in .stamp{opacity:1;transform:none}
 .anim .tc .coin svg{transition:transform 1s .3s var(--e)}
 .anim .tc.in .coin svg{transform:rotateY(360deg)}
