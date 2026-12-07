@@ -17,3 +17,7 @@ Every story picture is made from these sheets. A picture whose people don't matc
 - **Face:** the same face and body as before.
 - **Hair and beard:** short fade on the sides and back, textured hair on top; short neatly trimmed light beard.
 - **Clothes:** the same, with no backpack (he takes it off at the salon). For the interview he wears formal clothes; only the clothes change.
+
+## Salon rules (all shop scenes)
+- The salon must never look empty or half-used. Either it has a single barber chair, or a second barber is cutting another customer's hair in the second chair. No empty extra barber chairs.
+- Exactly the people the scene needs; no duplicated or pasted people.
