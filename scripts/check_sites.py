@@ -5,7 +5,10 @@
 - a _redirects line Pages wouldn't accept, or one whose target (same site) has no file;
 - an assetlinks.json that isn't valid, names the wrong app, lacks the test APK key's fingerprint, or that a
   _redirects rule would hide (Pages applies _redirects before files, and Android refuses a redirected file);
-- a page whose HTML the parser can't read through.
+- a page whose HTML the parser can't read through;
+- a page with the old support number (93812 51613) or any phone number other than the support line +91 63016 47629
+  (tel: and wa.me links, +91 numbers and bare 10-digit mobile numbers; the partner app's sample customer number
+  "90000 12345" in its drawn screens is allowed).
 """
 import html.parser, json, re, sys, urllib.parse
 from pathlib import Path
@@ -17,6 +20,12 @@ DEBUG_FINGERPRINT = "E1:A2:BD:B4:23:36:87:43:FD:93:F8:2F:B0:BC:C9:38:E2:5C:71:11
 ASSETLINKS = "/.well-known/assetlinks.json"
 REF = re.compile(r'(?:href|src)=["\']([^"\']+)["\']|url\(\s*["\']?([^)"\']+)["\']?\s*\)|srcset=["\']([^"\']+)["\']')
 SKIP = ("#", "%23", "mailto:", "tel:", "data:", "javascript:")  # "%23x" is url(#x) inside an inline (data:) SVG
+# The support line (calls and WhatsApp); every phone number a page shows or links to must be this one.
+SUPPORT = "916301647629"
+OLD_SUPPORT = re.compile(r"93812|9381251613")
+SAMPLE_NUMBERS = {"9000012345"}  # the partner app's own example customer number, shown inside its drawn screens
+PHONE = re.compile(r"(?<![\w+])(?:\+?91[\s\u00a0-]?)?[6-9]\d{4}[\s\u00a0-]?\d{5}(?!\d)")
+TEL_WA = re.compile(r"tel:([^\"'<>\s]*)|wa\.me/(\d[^?\"'<>\s]*)")
 errors = []
 
 
@@ -98,6 +107,21 @@ def check_assetlinks(site, package, rules):
         errors.append(f"{links}: {e}")
 
 
+def check_phones(page, text):
+    if OLD_SUPPORT.search(text):
+        errors.append(f"{page}: still has the old support number (93812 51613)")
+    for m in TEL_WA.finditer(text):
+        digits = re.sub(r"\D", "", m.group(1) or m.group(2))
+        if digits != SUPPORT:
+            errors.append(f"{page}: '{m.group(0)}' isn't the support line +91 63016 47629")
+    for m in PHONE.finditer(text):
+        digits = re.sub(r"\D", "", m.group(0))
+        if digits[-10:] in SAMPLE_NUMBERS and len(digits) == 10:
+            continue
+        if digits.removeprefix("91") != SUPPORT[2:] or len(digits) not in (10, 12):
+            errors.append(f"{page}: phone number '{m.group(0)}' isn't the support line +91 63016 47629")
+
+
 def main():
     rules_by_site = {site: read_redirects(site) for site in SITES}
     for site, package in SITES.items():
@@ -109,6 +133,7 @@ def main():
                 html.parser.HTMLParser().feed(text)
             except Exception as e:  # noqa: BLE001 - any parse failure is a finding
                 errors.append(f"{page}: HTML can't be read: {e}")
+            check_phones(page, text)
             base = "/" + str(page.relative_to(site)).replace("index.html", "")
             for m in REF.finditer(text):
                 refs = [r.strip().split(" ")[0] for r in m.group(3).split(",")] if m.group(3) else [m.group(1) or m.group(2)]
@@ -118,7 +143,8 @@ def main():
     if errors:
         print("\n".join(errors))
         return 1
-    print("Both sites: every link has its file, _redirects targets exist, assetlinks.json is valid and unredirected.")
+    print("Both sites: every link has its file, _redirects targets exist, assetlinks.json is valid and unredirected,\n"
+          "and the only phone number is the support line +91 63016 47629.")
     return 0
 
 
