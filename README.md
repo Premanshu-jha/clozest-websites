@@ -43,7 +43,7 @@ change a policy in the app first, then here, word for word.
   answers with the 404 page's words ("Open this in the Clozest app…") but status 200 (`customer/_redirects`), so a
   printed poster never lands on an error. With the app installed, Android opens the app instead.
 - **`/about` (both):** the apps' old first page; sends to the home page, which carries the About content.
-- **`/icon-512.png` (partner):** the app icon, made from the brand's `icon.svg` with
+- **`/icon-512.png` (partner):** the app icon, made from the brand icon (variant D, `D-icon.svg`) with
   `rsvg-convert -w 512 -h 512`; Razorpay's checkout shows it as the logo (`SUBSCRIPTIONS_LOGO_URL` in the backend).
-- **`/icon.svg` and `/brand/logo-on-dark.svg` (both):** the favicon (the brand's `icon.svg`, through svgo) and the
-  header and footer logo (the apps' optimised, viewBox-cropped `public/brand/logo-on-dark.svg`).
+- **`/icon.svg` and `/brand/logo-on-dark.svg` (both):** the favicon (`D-icon.svg`, through svgo) and the
+  header and footer logo (`D-logo.svg` through svgo, viewBox cropped to the artwork like the apps' copy).
