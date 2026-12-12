@@ -22,6 +22,8 @@ change a policy in the app first, then here, word for word.
 - **Every PR and push:** `scripts/check_sites.py` fails on a link (href, src, srcset, CSS url()) that either site
   wouldn't answer with a file, a `_redirects` line Pages wouldn't accept or whose target has no file, and an
   `assetlinks.json` that is invalid, lacks the test APK key's fingerprint, or that a `_redirects` rule would hide.
+  `scripts/check_content.py` fails if a home page loses any text, translation, picture or alt text that
+  `scripts/content-baseline.json` lists (taken before the Dec 2026 booking redesign; `--update` when a change is meant).
   `scripts/check_policy_text.py` fails unless each privacy page carries the app's `privacy.json` (main) word for word
   in all six languages, with the app's date.
 - **Deploys: Cloudflare pulls this repo** (Pages' Git integration, Cloudflare's GitHub app): a merge to `main` deploys
@@ -31,6 +33,15 @@ change a policy in the app first, then here, word for word.
   and force-pushes and deleting `main` are blocked (branch protection).
 - **Undo a deploy:** Cloudflare dashboard › Workers & Pages › the project › Deployments › an earlier one › Rollback.
 - **After changing a policy in an app:** update the site's page to the same words (the check names what differs).
+
+## Design (booking redesign, Dec 2026)
+
+Both home pages are laid out like booking products (Fresha, Booksy, Urban Company, BookMyShow; header after
+vidyavriti.com): a booking panel after the story, a checkout-style stepper, venue-style cards, a price card (partner) and
+a ticket at the end. The styles are one block per page between `/* ==== booking redesign (Dec 2026)` and
+`/* ==== end booking redesign (all) ==== */`. Orange is only the Download button and the booking word in a headline
+(`<em class="bw">`, set per language by the small `bk-redesign` script); the header's Download turns orange only while no
+other Download is on screen. The drawn app screens keep the apps' own colours.
 
 ## What each site has beyond its pages
 

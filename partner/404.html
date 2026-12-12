@@ -348,6 +348,117 @@ footer a{color:var(--mu)}footer a:hover{color:var(--ink)}
 .stage{min-height:620px}
 @media(max-width:600px){.stage{min-height:800px}.caps{left:16px;right:16px;width:auto;bottom:16px}.stage .phone.story{width:min(72%,260px)}}
 @media(prefers-reduced-motion:reduce){.fr,.cap,.tap,.dots i{animation:none!important}.fr.f0,.cap.f0{opacity:1}.tap{opacity:0}}
+
+
+
+
+
+
+
+
+
+
+/* ==== booking redesign (Dec 2026): one bold accent; references: Fresha, Booksy, Urban Company, BookMyShow, vidyavriti header ==== */
+:root{--sh-bar:0 2px 12px rgb(2 8 24/.55)}
+html{scroll-padding-top:76px}
+/* header: a solid bar, like vidyavriti (design-spec §6): 56px at 360, 60px from 390 */
+.nav{top:0;left:0;right:0;max-width:none;margin:0;height:56px;padding:0 max(12px,calc((100vw - 1160px)/2 + 16px));gap:8px;border:0;border-radius:0;background:var(--sf);box-shadow:var(--sh-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
+.brand{min-height:44px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.logo-svg{height:28px}
+.brand span{display:block;font-size:10px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:500}
+@media(min-width:390px){.nav{height:60px;padding-left:max(16px,calc((100vw - 1160px)/2 + 16px));padding-right:max(16px,calc((100vw - 1160px)/2 + 16px))}.logo-svg{height:32px}.brand span{font-size:11px}}
+.links{gap:4px}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);font-weight:500;white-space:nowrap}
+.links a:hover{color:var(--lk);background:var(--rs)}
+.lang{border-radius:999px;border-color:var(--ln);background:transparent;color:var(--lk)}
+.lang select{color:var(--lk);min-height:44px;border-radius:999px;font-weight:500}
+.lang:hover{border-color:var(--br)}
+.mnav>summary{width:44px;height:44px;border-radius:999px}
+.mnav .mpanel{left:8px;right:8px;top:calc(100% + 8px);border-radius:16px}
+.nav .btn{min-height:40px;padding:8px 16px;border-radius:999px}
+/* the one bold accent: orange only on the Download button and the booking word */
+.btn{border-radius:12px}
+.btn.pri{box-shadow:none}
+.btn.pri:hover{filter:none;background:#ff9a1a}.btn.pri:active{background:#e36a00;transform:scale(.98)}
+.btn.sec{background:transparent;color:var(--lk);border-color:var(--br)}.btn.sec:hover{background:rgba(61,155,255,.1)}
+.btn.blu{background:var(--br);color:var(--bri)}.btn.blu:hover{background:var(--lk)}
+/* the header's Download is outlined; it turns orange only while no other Download is on screen (script) */
+.nav .btn.pri{background:transparent;color:var(--lk);border-color:var(--br)}
+.nav .btn.pri:hover{background:rgba(61,155,255,.1)}
+.js .nav .btn.pri.solo{background:var(--act);color:var(--acti);border-color:var(--act)}
+.js .nav .btn.pri.solo:hover{background:#ff9a1a}
+em.bw{font-style:normal;color:var(--ac);-webkit-text-fill-color:var(--ac)}
+.kick{color:var(--lk);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+html:is([lang=hi],[lang=te],[lang=ta],[lang=kn],[lang=mr]) .kick{letter-spacing:0;font-size:15px}
+.h2{font-size:clamp(26px,5.6vw,40px)}
+.band{padding:56px 0}
+@media(min-width:900px){.band{padding:88px 0}}
+/* story reel: the same pictures and words; time chips and progress in blue instead of orange */
+.beat i{background:var(--br);color:var(--bri)}
+.dots2 i.on::after,.dots2 i.done::after{background:var(--br)}
+.codeb{background:var(--sf);color:var(--ink);border:2px solid var(--br)}
+/* the drawn screens' tap ripple in blue, not white */
+.tap,.pa .tap{background:rgba(111,178,255,.55);box-shadow:0 0 0 .4em rgba(111,178,255,.18)}
+/* cards: surface, quiet line, rounded, no shadow (design-spec §3) */
+.pc,.tc,.pane,.bn,.blist li,.st-card{border-radius:20px}
+.pc{background:var(--sf);padding:8px}
+.band.alt .pc{background:var(--bg)}
+.pc .pho{border-radius:14px}
+.pc .pt{padding:16px 12px 12px}
+.pc.good{border-color:var(--br)}
+.bridge{color:var(--ink)}
+.tag .o{color:var(--lk)}
+/* trust: a row of equal badge cards (Urban Company) */
+.tc{background:var(--sf);display:flex;flex-direction:column}
+.band:not(.alt) .tc{background:var(--sf)}
+.tic{height:64px}
+.tic svg{width:56px;height:56px}
+/* tiles (Urban Company / Booksy Biz) */
+.bi,.bn .ic{background:rgba(61,155,255,.12);color:var(--lk);border-radius:14px}
+/* FAQ: accordion cards beside a sticky heading */
+.faq{border-top:0;display:grid;gap:12px}
+.faq details{border:1px solid var(--ln);border-radius:16px;background:var(--sf);padding:0 20px;transition:border-color .3s var(--e)}
+.band.alt .faq details{background:var(--bg)}
+.faq details[open]{border-color:var(--br)}
+.faq summary{padding:16px 0;align-items:center}
+.faq summary::after{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--ln);font-size:20px}
+.faq details p{padding:0 0 18px}
+@media(min-width:960px){
+ #faq .wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:64px;align-items:start}
+ #faq .kick,#faq .h2{grid-column:1}
+ #faq .h2{position:sticky;top:96px}
+ #faq .faq{grid-column:2;grid-row:1/span 3;margin-top:0}
+}
+/* the closing band as a booking ticket with a perforated stub (BookMyShow) */
+.end{position:relative;overflow:visible;border:1px solid var(--ln);border-radius:24px;background:var(--sf);padding:40px 20px 0}
+.end .cta{justify-content:center}
+.end .cta>div{display:flex;flex-direction:column;align-items:center}
+.end .share{position:relative;margin:32px -20px 0;padding:28px 20px 32px;border-top:2px dashed var(--ln);background:var(--rs);border-radius:0 0 23px 23px}
+.end .share::before,.end .share::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--ln)}
+.end .share::before{left:-15px;clip-path:inset(0 0 0 50%)}
+.end .share::after{right:-15px;clip-path:inset(0 50% 0 0)}
+.band.alt .end .share::before,.band.alt .end .share::after{background:var(--sf)}
+.end:not(:has(.share)){padding-bottom:40px}
+@media(min-width:760px){.end{padding:56px 48px 0}.end .share{margin:40px -48px 0;padding:28px 48px 32px}.end:not(:has(.share)){padding-bottom:56px}}
+/* footer: three columns on a laptop (vidyavriti) */
+footer{background:var(--sf);border-top:0;box-shadow:0 -1px 0 var(--ln)}
+@media(min-width:900px){
+ footer .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:64px;align-items:start}
+ footer .logo-svg{grid-column:1;grid-row:1}
+ footer .row2{grid-column:2;grid-row:1/span 4;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0}
+ footer .wrap>p{grid-column:1}
+}
+/* phones: the panel's Download spans the card, like a booking app's main button */
+@media(max-width:599px){.intro .cta>div{width:100%}.intro .cta>div>.btn{width:100%}}
+/* reduced motion: nothing moves at all (the story shows its scenes still, as before) */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ==== end booking redesign core ==== */
+
+/* ==== booking redesign: policy, terms, contact and 404 pages share the header and footer above ==== */
+.legal{padding-top:104px}
+/* the 404 page's button is not the Download button: blue, not orange */
+.btn.pri:not(.dl){background:var(--br);color:var(--bri);border-color:var(--br)}.btn.pri:not(.dl):hover{background:var(--lk)}
+/* ==== end booking redesign (all) ==== */
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>

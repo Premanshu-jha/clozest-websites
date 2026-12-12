@@ -536,6 +536,181 @@ html{scroll-behavior:smooth}
  .ahc{top:70px}.ahc .h1{font-size:clamp(20px,3.4vw,34px)}
  .beats{bottom:34px}.dots2{bottom:2px}
 }
+
+
+
+
+
+
+
+
+
+
+/* ==== booking redesign (Dec 2026): one bold accent; references: Fresha, Booksy, Urban Company, BookMyShow, vidyavriti header ==== */
+:root{--sh-bar:0 2px 12px rgb(2 8 24/.55)}
+html{scroll-padding-top:76px}
+/* header: a solid bar, like vidyavriti (design-spec §6): 56px at 360, 60px from 390 */
+.nav{top:0;left:0;right:0;max-width:none;margin:0;height:56px;padding:0 max(12px,calc((100vw - 1160px)/2 + 16px));gap:8px;border:0;border-radius:0;background:var(--sf);box-shadow:var(--sh-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
+.brand{min-height:44px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.logo-svg{height:28px}
+.brand span{display:block;font-size:10px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:500}
+@media(min-width:390px){.nav{height:60px;padding-left:max(16px,calc((100vw - 1160px)/2 + 16px));padding-right:max(16px,calc((100vw - 1160px)/2 + 16px))}.logo-svg{height:32px}.brand span{font-size:11px}}
+.links{gap:4px}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);font-weight:500;white-space:nowrap}
+.links a:hover{color:var(--lk);background:var(--rs)}
+.lang{border-radius:999px;border-color:var(--ln);background:transparent;color:var(--lk)}
+.lang select{color:var(--lk);min-height:44px;border-radius:999px;font-weight:500}
+.lang:hover{border-color:var(--br)}
+.mnav>summary{width:44px;height:44px;border-radius:999px}
+.mnav .mpanel{left:8px;right:8px;top:calc(100% + 8px);border-radius:16px}
+.nav .btn{min-height:40px;padding:8px 16px;border-radius:999px}
+/* the one bold accent: orange only on the Download button and the booking word */
+.btn{border-radius:12px}
+.btn.pri{box-shadow:none}
+.btn.pri:hover{filter:none;background:#ff9a1a}.btn.pri:active{background:#e36a00;transform:scale(.98)}
+.btn.sec{background:transparent;color:var(--lk);border-color:var(--br)}.btn.sec:hover{background:rgba(61,155,255,.1)}
+.btn.blu{background:var(--br);color:var(--bri)}.btn.blu:hover{background:var(--lk)}
+/* the header's Download is outlined; it turns orange only while no other Download is on screen (script) */
+.nav .btn.pri{background:transparent;color:var(--lk);border-color:var(--br)}
+.nav .btn.pri:hover{background:rgba(61,155,255,.1)}
+.js .nav .btn.pri.solo{background:var(--act);color:var(--acti);border-color:var(--act)}
+.js .nav .btn.pri.solo:hover{background:#ff9a1a}
+em.bw{font-style:normal;color:var(--ac);-webkit-text-fill-color:var(--ac)}
+.kick{color:var(--lk);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+html:is([lang=hi],[lang=te],[lang=ta],[lang=kn],[lang=mr]) .kick{letter-spacing:0;font-size:15px}
+.h2{font-size:clamp(26px,5.6vw,40px)}
+.band{padding:56px 0}
+@media(min-width:900px){.band{padding:88px 0}}
+/* story reel: the same pictures and words; time chips and progress in blue instead of orange */
+.beat i{background:var(--br);color:var(--bri)}
+.dots2 i.on::after,.dots2 i.done::after{background:var(--br)}
+.codeb{background:var(--sf);color:var(--ink);border:2px solid var(--br)}
+/* the drawn screens' tap ripple in blue, not white */
+.tap,.pa .tap{background:rgba(111,178,255,.55);box-shadow:0 0 0 .4em rgba(111,178,255,.18)}
+/* cards: surface, quiet line, rounded, no shadow (design-spec §3) */
+.pc,.tc,.pane,.bn,.blist li,.st-card{border-radius:20px}
+.pc{background:var(--sf);padding:8px}
+.band.alt .pc{background:var(--bg)}
+.pc .pho{border-radius:14px}
+.pc .pt{padding:16px 12px 12px}
+.pc.good{border-color:var(--br)}
+.bridge{color:var(--ink)}
+.tag .o{color:var(--lk)}
+/* trust: a row of equal badge cards (Urban Company) */
+.tc{background:var(--sf);display:flex;flex-direction:column}
+.band:not(.alt) .tc{background:var(--sf)}
+.tic{height:64px}
+.tic svg{width:56px;height:56px}
+/* tiles (Urban Company / Booksy Biz) */
+.bi,.bn .ic{background:rgba(61,155,255,.12);color:var(--lk);border-radius:14px}
+/* FAQ: accordion cards beside a sticky heading */
+.faq{border-top:0;display:grid;gap:12px}
+.faq details{border:1px solid var(--ln);border-radius:16px;background:var(--sf);padding:0 20px;transition:border-color .3s var(--e)}
+.band.alt .faq details{background:var(--bg)}
+.faq details[open]{border-color:var(--br)}
+.faq summary{padding:16px 0;align-items:center}
+.faq summary::after{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--ln);font-size:20px}
+.faq details p{padding:0 0 18px}
+@media(min-width:960px){
+ #faq .wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:64px;align-items:start}
+ #faq .kick,#faq .h2{grid-column:1}
+ #faq .h2{position:sticky;top:96px}
+ #faq .faq{grid-column:2;grid-row:1/span 3;margin-top:0}
+}
+/* the closing band as a booking ticket with a perforated stub (BookMyShow) */
+.end{position:relative;overflow:visible;border:1px solid var(--ln);border-radius:24px;background:var(--sf);padding:40px 20px 0}
+.end .cta{justify-content:center}
+.end .cta>div{display:flex;flex-direction:column;align-items:center}
+.end .share{position:relative;margin:32px -20px 0;padding:28px 20px 32px;border-top:2px dashed var(--ln);background:var(--rs);border-radius:0 0 23px 23px}
+.end .share::before,.end .share::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--ln)}
+.end .share::before{left:-15px;clip-path:inset(0 0 0 50%)}
+.end .share::after{right:-15px;clip-path:inset(0 50% 0 0)}
+.band.alt .end .share::before,.band.alt .end .share::after{background:var(--sf)}
+.end:not(:has(.share)){padding-bottom:40px}
+@media(min-width:760px){.end{padding:56px 48px 0}.end .share{margin:40px -48px 0;padding:28px 48px 32px}.end:not(:has(.share)){padding-bottom:56px}}
+/* footer: three columns on a laptop (vidyavriti) */
+footer{background:var(--sf);border-top:0;box-shadow:0 -1px 0 var(--ln)}
+@media(min-width:900px){
+ footer .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:64px;align-items:start}
+ footer .logo-svg{grid-column:1;grid-row:1}
+ footer .row2{grid-column:2;grid-row:1/span 4;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0}
+ footer .wrap>p{grid-column:1}
+}
+/* phones: the panel's Download spans the card, like a booking app's main button */
+@media(max-width:599px){.intro .cta>div{width:100%}.intro .cta>div>.btn{width:100%}}
+/* reduced motion: nothing moves at all (the story shows its scenes still, as before) */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ==== end booking redesign core ==== */
+
+/* ==== booking redesign: partner page ==== */
+/* sign-up panel right after the story (Booksy Biz) */
+.band.intro{padding:24px 0 8px}
+.intro .wrap{position:relative;isolation:isolate}
+.intro .wrap::after{content:"";position:absolute;inset:0 16px;z-index:-1;border:1px solid var(--ln);border-radius:24px;background:var(--sf)}
+.intro .wrap>*{position:relative;padding-left:20px;padding-right:20px}
+.intro .sub{padding-top:24px;color:var(--ink);font-size:17px;max-width:none}
+.intro .cta{margin-top:20px;gap:12px}
+.intro .cta>div{display:flex;flex-direction:column}
+.intro .proof{margin-top:16px;padding-bottom:24px}
+@media(min-width:900px){
+ .band.intro{padding:40px 0 16px}
+ .intro .wrap>*{padding-left:40px;padding-right:40px}
+ .intro .sub{padding-top:36px;font-size:18px;max-width:880px}
+ .intro .cta{margin-top:24px}
+ .intro .proof{margin:24px 40px 0;padding:20px 0 32px;border-top:1px solid var(--ln)}
+}
+/* a day at the salon: an agenda, time labels on a blue rail */
+.st-list::before{background:var(--ln)}
+.st-chip{color:var(--lk);border-color:var(--br);background:var(--bg)}
+.st-time{color:var(--lk)}
+.st-card{background:var(--sf)}
+/* sound familiar: the with-Clozest card gets the selected edge */
+#day+.band.alt .pane{background:var(--bg);padding:8px 8px 20px}
+#day+.band.alt .pane h3,#day+.band.alt .pane p{padding:0 12px}
+#day+.band.alt .pane h3{margin-top:4px}
+#day+.band.alt .pane:last-child{border-color:var(--br)}
+.sfpic img{border-radius:14px}
+/* tiles */
+.bn{background:var(--sf)}
+.ben{gap:12px}
+@media(min-width:700px){.ben{gap:16px}}
+/* from sign-up to your first booking: a stepper */
+.steps{position:relative}
+.step .n{position:relative;z-index:1;width:40px;height:40px;border:0;background:var(--br);color:var(--bri);font-size:17px;box-shadow:0 0 0 6px var(--sf)}
+@media(max-width:899px){
+ .steps{padding-left:56px;gap:40px}
+ .steps::before{content:"";position:absolute;left:19px;top:20px;bottom:40px;width:2px;border-radius:2px;background:var(--ln)}
+ .step{position:relative}
+ .step .n{position:absolute;left:-56px;top:0;margin:0}
+}
+@media(min-width:700px) and (max-width:899px){
+ .step{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:32px;align-items:start}
+ .step .phone{grid-column:2;grid-row:1/span 4;max-width:240px;margin:0}
+ .step h3{grid-column:1;grid-row:1}.step p{grid-column:1;grid-row:2}
+ .step>.fpic{grid-column:1;grid-row:3;margin:16px 0 0;max-width:none}
+}
+@media(min-width:900px){
+ .steps{gap:40px}
+ .steps::before{content:"";position:absolute;left:20px;right:calc((100% - 80px)/3 - 20px);top:19px;height:2px;border-radius:2px;background:var(--ln)}
+ .step{display:flex;flex-direction:column}
+ .step .n{order:-1;margin-bottom:24px}
+ .step .phone{margin-left:0}
+ .step h3{margin-top:4px}
+}
+/* price: a single-plan card with ticks (Booksy), the AutoPay details as an info card */
+#price .two{align-items:start}
+#price .pane{padding:24px}
+#price .pane:first-child{border:1px solid var(--br);background:rgba(61,155,255,.08)}
+#price .pane ul{padding-left:0!important;list-style:none;gap:12px!important}
+#price .pane li{position:relative;padding-left:36px}
+#price .pane li::before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:rgba(61,155,255,.16)}
+#price .pane li::after{content:"";position:absolute;left:9px;top:7px;width:6px;height:11px;border:solid var(--lk);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#price .pane:last-child{background:var(--sf)}
+#price .pane:last-child li::after{left:8px;top:13px;width:8px;height:2px;border:0;background:var(--lk);transform:none}
+#price .pane li b{color:var(--ink)}
+@media(min-width:900px){#price .pane{padding:32px}}
+/* ==== end booking redesign: partner page ==== */
+/* ==== end booking redesign (all) ==== */
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -852,7 +1027,7 @@ html{scroll-behavior:smooth}
 
 <section class="band alt" id="how"><div class="wrap">
 <p class="kick" data-i="hK">How to join</p>
-<h2 class="h2" data-i="hH">From sign-up to your first booking</h2>
+<h2 class="h2" data-i="hH">From sign-up to your first <em class="bw">booking</em></h2>
 <div class="steps">
 <div class="step rv"><div class="phone" role="img" aria-label="Registering a salon in the partner app: the Check and submit step">
 <div class="scr" aria-hidden="true" style="gap:.45em"><div class="sb"><span>4:20</span><span>●●● 4G</span></div>
@@ -957,6 +1132,7 @@ function setLang(l){
   document.documentElement.lang=l;
   const sel=document.getElementById('lang');if(sel)sel.value=l;
   try{localStorage.setItem('clozest.lang',l)}catch(_){}
+  if(window.accentBW)accentBW(l);
 }
 document.getElementById('lang').addEventListener('change',e=>setLang(e.target.value));
 let saved='en';try{saved=localStorage.getItem('clozest.lang')||'en'}catch(_){}
@@ -1009,6 +1185,17 @@ qa('.dots2 .rnav').forEach(b=>b.addEventListener('click',()=>go(cur+ +b.dataset.
 {const ah=q('.ah');let x0=null,y0=0;ah.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
 ah.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>1.5*Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true})}
 if(still)set(0);else{hp.classList.remove('on');setTimeout(()=>hp.classList.add('on'),1300);go(0)}
+})();
+</script>
+<script id="bk-redesign">
+/* booking redesign: the booking word in orange in every language; the header's Download is orange only while no other Download is on screen */
+(()=>{const BW={"hH": {"en": "booking", "hi": "बुकिंग", "te": "బుకింగ్", "ta": "புக்கிங்", "kn": "ಬುಕಿಂಗ್", "mr": "बुकिंग"}};
+window.accentBW=l=>{for(const k in BW){const w=BW[k][l];if(!w)continue;document.querySelectorAll('[data-i="'+k+'"]').forEach(e=>{if(e.querySelector('em.bw'))return;const t=e.textContent,i=t.indexOf(w);if(i<0)return;const m=document.createElement('em');m.className='bw';m.textContent=w;e.textContent='';e.append(t.slice(0,i),m,t.slice(i+w.length))})}};
+accentBW(document.documentElement.lang||'en');
+const nb=document.querySelector('.nav .btn.pri');if(!nb||!('IntersectionObserver' in window))return;
+const seen=new Set(),upd=()=>nb.classList.toggle('solo',seen.size===0);
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));upd()},{rootMargin:'25% 0px 25% 0px'});
+document.querySelectorAll('main .btn.pri').forEach(b=>io.observe(b));upd();
 })();
 </script>
 </body>

@@ -554,6 +554,198 @@ html,body{overflow-x:clip}
 .anim .blist li:not(.in) .bchips .c1{opacity:1}
 @media(prefers-reduced-motion:reduce){.anim *{animation:none!important;transition:none!important}}
 .mnav{position:static;margin-left:auto}.mnav>summary{list-style:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--ln);cursor:pointer;color:var(--ink)}.mnav>summary::-webkit-details-marker{display:none}.mnav>summary:focus-visible{outline:2px solid var(--lk);outline-offset:2px}.mnav>summary svg{width:22px;height:22px}.mnav .x{display:none}.mnav[open] .x{display:block}.mnav[open] .b{display:none}.mnav .mpanel{position:absolute;left:0;right:0;top:calc(100% + 8px);display:grid;gap:4px;padding:8px;border:1px solid var(--ln);border-radius:20px;background:var(--sf);box-shadow:0 16px 40px rgba(0,0,0,.45)}.mnav .mpanel a{display:block;padding:14px 16px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:17px;font-weight:500}.mnav .mpanel a:hover,.mnav .mpanel a:focus-visible{background:var(--rs)}.mnav .mpanel a:focus-visible{outline:2px solid var(--lk);outline-offset:-2px}.mnav~.lang{margin-left:0}@media(min-width:960px){.mnav{display:none}}
+
+
+
+
+
+
+
+
+
+
+/* ==== booking redesign (Dec 2026): one bold accent; references: Fresha, Booksy, Urban Company, BookMyShow, vidyavriti header ==== */
+:root{--sh-bar:0 2px 12px rgb(2 8 24/.55)}
+html{scroll-padding-top:76px}
+/* header: a solid bar, like vidyavriti (design-spec §6): 56px at 360, 60px from 390 */
+.nav{top:0;left:0;right:0;max-width:none;margin:0;height:56px;padding:0 max(12px,calc((100vw - 1160px)/2 + 16px));gap:8px;border:0;border-radius:0;background:var(--sf);box-shadow:var(--sh-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
+.brand{min-height:44px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.logo-svg{height:28px}
+.brand span{display:block;font-size:10px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:500}
+@media(min-width:390px){.nav{height:60px;padding-left:max(16px,calc((100vw - 1160px)/2 + 16px));padding-right:max(16px,calc((100vw - 1160px)/2 + 16px))}.logo-svg{height:32px}.brand span{font-size:11px}}
+.links{gap:4px}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);font-weight:500;white-space:nowrap}
+.links a:hover{color:var(--lk);background:var(--rs)}
+.lang{border-radius:999px;border-color:var(--ln);background:transparent;color:var(--lk)}
+.lang select{color:var(--lk);min-height:44px;border-radius:999px;font-weight:500}
+.lang:hover{border-color:var(--br)}
+.mnav>summary{width:44px;height:44px;border-radius:999px}
+.mnav .mpanel{left:8px;right:8px;top:calc(100% + 8px);border-radius:16px}
+.nav .btn{min-height:40px;padding:8px 16px;border-radius:999px}
+/* the one bold accent: orange only on the Download button and the booking word */
+.btn{border-radius:12px}
+.btn.pri{box-shadow:none}
+.btn.pri:hover{filter:none;background:#ff9a1a}.btn.pri:active{background:#e36a00;transform:scale(.98)}
+.btn.sec{background:transparent;color:var(--lk);border-color:var(--br)}.btn.sec:hover{background:rgba(61,155,255,.1)}
+.btn.blu{background:var(--br);color:var(--bri)}.btn.blu:hover{background:var(--lk)}
+/* the header's Download is outlined; it turns orange only while no other Download is on screen (script) */
+.nav .btn.pri{background:transparent;color:var(--lk);border-color:var(--br)}
+.nav .btn.pri:hover{background:rgba(61,155,255,.1)}
+.js .nav .btn.pri.solo{background:var(--act);color:var(--acti);border-color:var(--act)}
+.js .nav .btn.pri.solo:hover{background:#ff9a1a}
+em.bw{font-style:normal;color:var(--ac);-webkit-text-fill-color:var(--ac)}
+.kick{color:var(--lk);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+html:is([lang=hi],[lang=te],[lang=ta],[lang=kn],[lang=mr]) .kick{letter-spacing:0;font-size:15px}
+.h2{font-size:clamp(26px,5.6vw,40px)}
+.band{padding:56px 0}
+@media(min-width:900px){.band{padding:88px 0}}
+/* story reel: the same pictures and words; time chips and progress in blue instead of orange */
+.beat i{background:var(--br);color:var(--bri)}
+.dots2 i.on::after,.dots2 i.done::after{background:var(--br)}
+.codeb{background:var(--sf);color:var(--ink);border:2px solid var(--br)}
+/* the drawn screens' tap ripple in blue, not white */
+.tap,.pa .tap{background:rgba(111,178,255,.55);box-shadow:0 0 0 .4em rgba(111,178,255,.18)}
+/* cards: surface, quiet line, rounded, no shadow (design-spec §3) */
+.pc,.tc,.pane,.bn,.blist li,.st-card{border-radius:20px}
+.pc{background:var(--sf);padding:8px}
+.band.alt .pc{background:var(--bg)}
+.pc .pho{border-radius:14px}
+.pc .pt{padding:16px 12px 12px}
+.pc.good{border-color:var(--br)}
+.bridge{color:var(--ink)}
+.tag .o{color:var(--lk)}
+/* trust: a row of equal badge cards (Urban Company) */
+.tc{background:var(--sf);display:flex;flex-direction:column}
+.band:not(.alt) .tc{background:var(--sf)}
+.tic{height:64px}
+.tic svg{width:56px;height:56px}
+/* tiles (Urban Company / Booksy Biz) */
+.bi,.bn .ic{background:rgba(61,155,255,.12);color:var(--lk);border-radius:14px}
+/* FAQ: accordion cards beside a sticky heading */
+.faq{border-top:0;display:grid;gap:12px}
+.faq details{border:1px solid var(--ln);border-radius:16px;background:var(--sf);padding:0 20px;transition:border-color .3s var(--e)}
+.band.alt .faq details{background:var(--bg)}
+.faq details[open]{border-color:var(--br)}
+.faq summary{padding:16px 0;align-items:center}
+.faq summary::after{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--ln);font-size:20px}
+.faq details p{padding:0 0 18px}
+@media(min-width:960px){
+ #faq .wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:64px;align-items:start}
+ #faq .kick,#faq .h2{grid-column:1}
+ #faq .h2{position:sticky;top:96px}
+ #faq .faq{grid-column:2;grid-row:1/span 3;margin-top:0}
+}
+/* the closing band as a booking ticket with a perforated stub (BookMyShow) */
+.end{position:relative;overflow:visible;border:1px solid var(--ln);border-radius:24px;background:var(--sf);padding:40px 20px 0}
+.end .cta{justify-content:center}
+.end .cta>div{display:flex;flex-direction:column;align-items:center}
+.end .share{position:relative;margin:32px -20px 0;padding:28px 20px 32px;border-top:2px dashed var(--ln);background:var(--rs);border-radius:0 0 23px 23px}
+.end .share::before,.end .share::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--ln)}
+.end .share::before{left:-15px;clip-path:inset(0 0 0 50%)}
+.end .share::after{right:-15px;clip-path:inset(0 50% 0 0)}
+.band.alt .end .share::before,.band.alt .end .share::after{background:var(--sf)}
+.end:not(:has(.share)){padding-bottom:40px}
+@media(min-width:760px){.end{padding:56px 48px 0}.end .share{margin:40px -48px 0;padding:28px 48px 32px}.end:not(:has(.share)){padding-bottom:56px}}
+/* footer: three columns on a laptop (vidyavriti) */
+footer{background:var(--sf);border-top:0;box-shadow:0 -1px 0 var(--ln)}
+@media(min-width:900px){
+ footer .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:64px;align-items:start}
+ footer .logo-svg{grid-column:1;grid-row:1}
+ footer .row2{grid-column:2;grid-row:1/span 4;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0}
+ footer .wrap>p{grid-column:1}
+}
+/* phones: the panel's Download spans the card, like a booking app's main button */
+@media(max-width:599px){.intro .cta>div{width:100%}.intro .cta>div>.btn{width:100%}}
+/* reduced motion: nothing moves at all (the story shows its scenes still, as before) */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ==== end booking redesign core ==== */
+
+/* ==== booking redesign: customer page ==== */
+/* booking panel right after the story, where Fresha and Booksy put their search bar */
+.band.intro{padding:24px 0 8px}
+.intro .wrap{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr)}
+.intro .wrap::after{content:"";position:absolute;inset:0 16px;z-index:-1;border:1px solid var(--ln);border-radius:24px;background:var(--sf)}
+.intro .wrap>*{position:relative;padding-left:20px;padding-right:20px}
+.intro .free{padding-top:24px;font-size:clamp(18px,4.6vw,22px);line-height:1.35}
+.intro .svcs{margin-top:16px;gap:8px}
+.svcs li{font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px;border:1px solid var(--edge,#5a7bb5);background:var(--bg);color:var(--ink)}
+.intro .cta{margin-top:20px}
+.intro .cta>div{display:flex;flex-direction:column}
+.intro .proof{margin-top:16px}
+.intro .proof.where{margin-top:8px}
+.intro .owner{justify-self:start;margin:16px 20px 24px;padding:8px 16px}
+.owner{border-color:var(--ln);background:var(--bg)}
+.owner:hover{border-color:var(--br);background:var(--rs)}
+.owner .oi{color:var(--lk)}
+@media(min-width:900px){
+ .band.intro{padding:40px 0 16px}
+ .intro .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:40px;align-items:start}
+ .intro .wrap>*{padding-left:40px;padding-right:0}
+ .intro .free{grid-column:1;grid-row:1;padding-top:36px}
+ .intro .svcs{grid-column:1;grid-row:2}
+ .intro .cta{grid-column:2;grid-row:1/span 2;align-self:center;justify-content:flex-end;margin-top:36px;padding:0 40px 0 0}
+ .intro .cta>div{align-items:flex-end}
+ .intro .proof{grid-column:1/span 2;margin-top:24px;padding-top:20px;border-top:1px solid var(--ln);margin-left:40px;margin-right:40px;padding-left:0}
+ .intro .proof.where{border-top:0;padding-top:0;margin-top:8px}
+ .intro .owner{grid-column:1/span 2;margin:16px 40px 32px;padding:8px 16px}
+}
+/* the usual way vs Clozest */
+.band.story{padding-top:48px}
+.opener{margin-bottom:40px}
+/* what you get: the salon list beside the tiles (sticky on a laptop) */
+.blist li{background:var(--bg);align-items:flex-start}
+@media(min-width:700px) and (max-width:1099px){.blist{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){
+ .band.alt[aria-labelledby=bH] .wrap{display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:56px;align-items:start}
+ .band.alt[aria-labelledby=bH] .kick,.band.alt[aria-labelledby=bH] .h2{grid-column:1/span 2}
+ .band.alt[aria-labelledby=bH] .listph{grid-column:1;grid-row:3;margin-top:32px;position:sticky;top:96px;display:flex;flex-direction:column;gap:16px}
+ .band.alt[aria-labelledby=bH] .blist{grid-column:2;grid-row:3;grid-template-columns:1fr 1fr}
+ .listph .phw{width:100%;max-width:300px;margin:0}
+ .listph .gt{order:2}
+}
+.listph{border:1px solid var(--ln);border-radius:24px;background:var(--bg);padding:20px}
+@media(min-width:1100px){.listph{padding:20px}}
+/* booked in three steps: a checkout stepper (BookMyShow) */
+.guide{counter-reset:none;position:relative}
+.gt .n{position:relative;z-index:1;background:var(--br);color:var(--bri);width:40px;height:40px;font-size:17px;box-shadow:0 0 0 6px var(--bg)}
+.band.alt .gt .n{box-shadow:0 0 0 6px var(--sf)}
+@media(max-width:1099px){
+ .guide{padding-left:56px}
+ .guide::before{content:"";position:absolute;left:19px;top:20px;bottom:40px;width:2px;border-radius:2px;background:var(--ln)}
+ .gt .n{position:absolute;left:-56px;top:0}
+ .gs .gt{position:relative}
+ .gt .hcap{margin-top:4px}
+}
+@media(min-width:700px) and (max-width:1099px){
+ .gs{grid-template-columns:minmax(0,1fr) 240px;gap:32px;align-items:start}
+ .gs:nth-child(even) .gt{order:0}
+ .phw{width:240px}
+}
+@media(min-width:1100px){
+ .guide{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:start}
+ .guide::before{content:"";position:absolute;left:20px;right:calc((100% - 80px)/3 - 20px);top:19px;height:2px;border-radius:2px;background:var(--ln)}
+ .gs{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+ .gs:nth-child(even) .gt{order:0}
+ .guide{grid-template-rows:auto auto}
+ .gs{grid-row:span 2;grid-template-rows:subgrid;row-gap:24px}
+ .phw{width:100%;max-width:280px;margin:0}
+}
+/* good to know: the booking rules as a policy card */
+.rules{list-style:none;counter-reset:r;padding:24px 20px;border:1px solid var(--ln);border-radius:24px;background:var(--bg);gap:0;max-width:none}
+.rules li{counter-increment:r;position:relative;padding:14px 0 14px 48px;border-top:1px solid var(--ln)}
+.rules li:first-child{border-top:0}
+.rules li::before{content:counter(r);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(61,155,255,.12);color:var(--lk);font-weight:600;font-size:15px}
+@media(min-width:900px){.rules{grid-template-columns:1fr 1fr;column-gap:48px;padding:16px 32px}.rules li:nth-child(2){border-top:0}}
+/* partner card */
+.collab{background:var(--sf);border-color:var(--ln)}
+.collab::after{content:none}
+.pts li{background:var(--bg)}
+/* header links that don't fit beside the language and Download (Tamil, Kannada on small laptops): the menu instead */
+html[lang=ta] .links a{padding:0 8px;font-size:14px}
+@media(min-width:960px) and (max-width:1179px){html[lang=ta] .links{display:none}html[lang=ta] .mnav{display:block}}
+@media(min-width:960px) and (max-width:1023px){html[lang=kn] .links{display:none}html[lang=kn] .mnav{display:block}}
+/* ==== end booking redesign: customer page ==== */
+/* ==== end booking redesign (all) ==== */
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -608,7 +800,7 @@ html,body{overflow-x:clip}
 <div class="ob xs" style="padding:.45em"><span data-i="bk_move">Move to another time</span></div>
 <div class="ob xs" style="padding:.45em;border-color:var(--bad);background:rgba(255,123,123,.12);color:var(--bad)"><span data-i="bk_cancel">Cancel booking</span></div>
 </div></div></div></div>
-<div class="ahc"><h1 class="h1"><span data-i="heroH">You book your movie seat. Why still queue for your haircut?</span></h1></div>
+<div class="ahc"><h1 class="h1"><span data-i="heroH">You <em class="bw">book</em> your movie seat. Why still queue for your haircut?</span></h1></div>
 <div class="beats"><p class="beat on"><i>9:00</i>Interview at 2. Booked a cut from the sofa.</p><p class="beat"><i>11:20</i>Walks over at his booked time.</p><p class="beat"><i>11:30</i>Shows his code. Chair ready. No queue.</p><p class="beat"><i>11:31</i>Haircut and beard trim, as booked.</p><p class="beat"><i>12:15</i>Done. Paid at the salon.</p><p class="beat"><i>1:50</i>Walks into the interview early, looking sharp.</p></div>
 <div class="dots2" role="group" aria-label="Scenes" data-ia="rbScn"><button type="button" class="rnav" data-d="-1" aria-label="Previous scene" data-ia="rbPrev" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="dt" aria-label="Scene 1: 9:00 am" data-ia="rbD1" disabled><i></i></button><button type="button" class="dt" aria-label="Scene 2: 11:20 am" data-ia="rbD2" disabled><i></i></button><button type="button" class="dt" aria-label="Scene 3: 11:30 am" data-ia="rbD3" disabled><i></i></button><button type="button" class="dt" aria-label="Scene 4: 11:31 am" data-ia="rbD4" disabled><i></i></button><button type="button" class="dt" aria-label="Scene 5: 12:15 pm" data-ia="rbD5" disabled><i></i></button><button type="button" class="dt" aria-label="Scene 6: 1:50 pm" data-ia="rbD6" disabled><i></i></button><button type="button" class="rnav" data-d="1" aria-label="Next scene" data-ia="rbNext" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <a class="scrollcue" href="#more" aria-label="Scroll"><span></span></a>
@@ -649,7 +841,7 @@ html,body{overflow-x:clip}
 <div class="c sc"><div class="ph"><img src="img/thumb-evening.webp?v=fe45704b" width="120" height="120" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></div><div class="col"><div class="row"><span class="b">New Look Gents Parlour</span><span class="mu sm" data-i="lc3new">New</span></div><span class="mu sm">Krishna Nagar, Yapral</span><span class="sm"><span class="rd"><i class="dot"></i><span data-i="lc3busy">Full today</span></span><span class="mu"> · <span data-i="lc3next">Next free: Tomorrow 10:00 AM</span></span></span><span class="sm" data-i="lc3svc">Haircut ₹120 · Clean shave ₹60 · +2 more</span><span class="sm"><span class="lk" data-i="lc3km">1.6 km away</span><span class="gd"> · <span data-i="lc3open">Open · till 9:00 PM</span></span></span></div></div>
 </div></div></div></div>
 </div></section><section class="band" id="how" aria-labelledby="hH"><div class="wrap">
-<p class="kick" data-i="hK">How it works</p><h2 class="h2" id="hH"><span data-i="hH">Booked in three steps</span></h2>
+<p class="kick" data-i="hK">How it works</p><h2 class="h2" id="hH"><span data-i="hH"><em class="bw">Booked</em> in three steps</span></h2>
 <ol class="guide"><li class="gs rv"><div class="gt"><span class="n">1</span><p class="hcap"><span data-i="hc2">Tick your services and see the total</span></p><h3><span data-i="s1H">Open a salon and tick your services</span></h3><p data-i="s1P">The total and about how long it takes show at the bottom. Then tap “Pick a time”.</p></div><div class="phw"><div class="phone" aria-hidden="true"><div class="scr" aria-hidden="true"><div class="sb"><span>10:04</span><span>●●● 4G</span></div>
 <div class="hd"><span class="bk">‹</span>Sri Sai Hair Studio</div><img src="img/salon-front.webp?v=489007c9" width="420" height="333" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:2.7/1;height:auto;object-fit:cover;object-position:50% 70%;border-radius:.8em;margin:.3em 0">
 <span class="acc b sm">★ 4.6 (120)</span>
@@ -704,9 +896,9 @@ html,body{overflow-x:clip}
 </div></div></section><section class="band" id="partners" aria-labelledby="partH"><div class="wrap"><div class="collab rv">
 <div>
 <p class="kick" data-i="ptK">Partner with us</p>
-<h2 class="h2" id="partH" data-i="ptH">Own a salon? Get bookings from customers near you</h2>
+<h2 class="h2" id="partH" data-i="ptH">Own a salon? Get <em class="bw">bookings</em> from customers near you</h2>
 <p class="lead" data-i="ptS">Clozest Partner is the app salon owners use to run the day: online bookings, walk-ins, barbers, prices and offers in one place. Our field team visits you before you go live.</p>
-<div class="cta"><a class="btn pri" href="https://partner.clozest.in"><span data-i="ptGo">Learn more</span></a>
+<div class="cta"><a class="btn blu" href="https://partner.clozest.in"><span data-i="ptGo">Learn more</span></a>
 <a class="btn sec" href="https://wa.me/916301647629?text=Hi%20Clozest%2C%20I%20want%20to%20put%20my%20salon%20on%20Clozest" target="_blank" rel="noopener"><span data-i="ptWa">Talk to us on WhatsApp</span></a></div>
 </div>
 <ul class="pts">
@@ -742,6 +934,7 @@ function setLang(l){
   document.documentElement.lang=l;
   const sel=document.getElementById('lang');if(sel)sel.value=l;
   try{localStorage.setItem('clozest.lang',l)}catch(_){}
+  if(window.accentBW)accentBW(l);
 }
 document.getElementById('lang').addEventListener('change',e=>setLang(e.target.value));
 let saved='en';try{saved=localStorage.getItem('clozest.lang')||'en'}catch(_){}
@@ -779,6 +972,17 @@ if(still){frm(3);dots[0].classList.add('done')}else go(0);
 })();
 
 (()=>{const m=document.querySelector('.mnav');if(!m)return;const c=()=>m.removeAttribute('open');m.querySelectorAll('.mpanel a').forEach(a=>a.addEventListener('click',c));addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){c();m.querySelector('summary').focus()}});document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))c()})})();
+</script>
+<script id="bk-redesign">
+/* booking redesign: the booking word in orange in every language; the header's Download is orange only while no other Download is on screen */
+(()=>{const BW={"heroH": {"en": "book", "hi": "बुक", "te": "బుక్", "ta": "புக்", "kn": "ಬುಕ್", "mr": "बुक"}, "hH": {"en": "Booked", "hi": "बुकिंग", "te": "బుకింగ్", "ta": "புக்கிங்", "kn": "ಬುಕಿಂಗ್", "mr": "बुकिंग"}, "ptH": {"en": "bookings", "hi": "बुकिंग", "te": "బుకింగ్", "ta": "புக்கிங்குகள்", "kn": "ಬುಕಿಂಗ್", "mr": "बुकिंग"}};
+window.accentBW=l=>{for(const k in BW){const w=BW[k][l];if(!w)continue;document.querySelectorAll('[data-i="'+k+'"]').forEach(e=>{if(e.querySelector('em.bw'))return;const t=e.textContent,i=t.indexOf(w);if(i<0)return;const m=document.createElement('em');m.className='bw';m.textContent=w;e.textContent='';e.append(t.slice(0,i),m,t.slice(i+w.length))})}};
+accentBW(document.documentElement.lang||'en');
+const nb=document.querySelector('.nav .btn.pri');if(!nb||!('IntersectionObserver' in window))return;
+const seen=new Set(),upd=()=>nb.classList.toggle('solo',seen.size===0);
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));upd()},{rootMargin:'25% 0px 25% 0px'});
+document.querySelectorAll('main .btn.pri').forEach(b=>io.observe(b));upd();
+})();
 </script>
 </body>
 </html>
