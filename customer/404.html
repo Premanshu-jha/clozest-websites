@@ -406,6 +406,11 @@ html:is([lang=hi],[lang=te],[lang=ta],[lang=kn],[lang=mr]) .kick{letter-spacing:
 /* story controls: 44 px tap targets (dots stay 24 px wide), the caption line moved up to make room */
 .dots2{bottom:12px}.dots2 .dt{height:44px}.dots2 .rnav{width:44px;height:44px}
 .beats{bottom:60px}
+/* captions share one grid cell, so the caption area is as tall as the longest caption in the page's language and the
+   story's phone is placed above it (no caption covers the phone) */
+.beats{height:auto;display:grid;align-items:end;justify-items:start}
+.beats .beat{position:relative;left:auto;bottom:auto;grid-area:1/1}
+@media(max-width:389px){html[lang=ta] .beat{font-size:13px}}
 @media (min-aspect-ratio:1/1) and (max-height:560px){.beats{bottom:48px}.dots2{bottom:2px}}
 /* phones: a sticky Download bar after the story, hidden whenever another Download is on screen (script); none without JS */
 .mbar{display:none}
