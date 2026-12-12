@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
       # The apps' main (public repos): the privacy pages must say what the apps say
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -35,5 +37,7 @@ jobs:
           python-version: "3.12"
       - name: Every link has its file; _redirects and assetlinks.json are valid
         run: python scripts/check_sites.py
+      - name: The home pages keep every text, translation, picture and alt text (redesigns change only presentation)
+        run: python scripts/check_content.py
       - name: The privacy pages carry the apps' policy word for word
         run: python scripts/check_policy_text.py apps/customer apps/partner
