@@ -22,8 +22,10 @@ change a policy in the app first, then here, word for word.
 - **Every PR and push:** `scripts/check_sites.py` fails on a link (href, src, srcset, CSS url()) that either site
   wouldn't answer with a file, a `_redirects` line Pages wouldn't accept or whose target has no file, and an
   `assetlinks.json` that is invalid, lacks the test APK key's fingerprint, or that a `_redirects` rule would hide.
-  `scripts/check_content.py` fails if a home page loses any text, translation, picture or alt text that
-  `scripts/content-baseline.json` lists (taken before the Dec 2026 booking redesign; `--update` when a change is meant).
+  `scripts/check_content.py` fails if any page of either site loses or gains a text, translation, alt/aria or meta
+  text, link target, picture (alt, sources, srcset and sizes as one unit), image URL or CSS rule that hides things, or if
+  the opening story's slides or captions change order, compared with `scripts/content-baseline.json` (`--update` only
+  when a change is meant, and say in the PR what changed).
   `scripts/check_policy_text.py` fails unless each privacy page carries the app's `privacy.json` (main) word for word
   in all six languages, with the app's date.
 - **Deploys: Cloudflare pulls this repo** (Pages' Git integration, Cloudflare's GitHub app): a merge to `main` deploys
