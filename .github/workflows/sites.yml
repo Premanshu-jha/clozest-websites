@@ -35,5 +35,7 @@ jobs:
           python-version: "3.12"
       - name: Every link has its file; _redirects and assetlinks.json are valid
         run: python scripts/check_sites.py
+      - name: The home pages keep every text, translation, picture and alt text (redesigns change only presentation)
+        run: python scripts/check_content.py
       - name: The privacy pages carry the apps' policy word for word
         run: python scripts/check_policy_text.py apps/customer apps/partner
