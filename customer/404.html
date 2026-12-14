@@ -176,7 +176,7 @@
    PICTURE: an evening street (customers) or a salon at work (owners), with the app's screens in phone frames
    COLOUR and TYPE: the apps' own navy tokens, brand blue for the one action, orange accents; Poppins
    LAYOUT: mobile first, one column; hero, problem, benefits, steps with screens, facts, tagline, questions, final call */
-:root{--bg:#0a1f44;--sf:#0f2752;--rs:#15305f;--ln:#24467e;--ink:#eef3ff;--mu:#a9b9da;--br:#3d9bff;--brd:#1c63c4;--bri:#0a1f44;--act:#f58a07;--acti:#0a1f44;--bd:#5b21e6;--lk:#6fb2ff;--ac:#ff9a1a;--gd:#3ddc97;--wn:#fbbf24;--bad:#ff7b7b;--e:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+:root{--bg:#0a1f44;--sf:#0f2752;--rs:#15305f;--ln:#24467e;--ink:#eef3ff;--mu:#a9b9da;--br:#3d9bff;--brd:#1c63c4;--bri:#0a1f44;--act:#f58a07;--acti:#0a1f44;--bd:#5b21e6;--lk:#6fb2ff;--ac:#ffbe7b;--gd:#3ddc97;--wn:#fbbf24;--bad:#ff7b7b;--e:cubic-bezier(.22,1,.36,1);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
@@ -391,7 +391,7 @@ html{scroll-padding-top:76px}
 .nav .btn.pri:hover{background:rgba(61,155,255,.1)}
 .js .nav .btn.pri.solo{background:var(--act);color:var(--acti);border-color:var(--act)}
 .js .nav .btn.pri.solo:hover{background:#ff9a1a}
-em.bw{font-style:normal;color:var(--ac);-webkit-text-fill-color:var(--ac)}
+em.bw{font-style:normal;color:var(--act);-webkit-text-fill-color:var(--act)}  /* the booking word is the MAIN orange */
 .kick{color:var(--lk);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
 html:is([lang=hi],[lang=te],[lang=ta],[lang=kn],[lang=mr]) .kick{letter-spacing:0;font-size:15px}
 .h2{font-size:clamp(26px,5.6vw,40px)}
@@ -423,6 +423,9 @@ html:is([lang=hi],[lang=te],[lang=ta],[lang=kn],[lang=mr]) .kick{letter-spacing:
 /* "Licensed" stamp: visible by default; hidden only while waiting to animate in */
 .stamp{opacity:1;transform:none}
 .anim .tc:not(.in) .stamp{opacity:0;transform:scale(2) rotate(-12deg)}
+/* peach (--ac) is only for good news: offer pills are a ring (the card's own background, a 1.5 px peach edge at
+   55%, peach text), never a fill; star ratings and offer prices are peach text */
+.p-off,.chip.off{background:transparent;border:1.5px solid rgb(255 190 123/.55);border-color:color-mix(in srgb,var(--ac) 55%,transparent);color:var(--ac)}
 /* cards: surface, quiet line, rounded, no shadow (design-spec §3) */
 .pc,.tc,.pane,.bn,.blist li,.st-card{border-radius:20px}
 .pc{background:var(--sf);padding:8px}
