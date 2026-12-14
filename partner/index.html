@@ -750,6 +750,10 @@ footer{background:var(--sf);border-top:0;box-shadow:0 -1px 0 var(--ln)}
  html:is([lang=ta],[lang=te]) .ah{--pl:min(330px,calc(40vh - 60px))}
  .ah .ss img{height:var(--ph,auto);aspect-ratio:16/9;max-height:calc(100% - var(--top,0px))}
 }
+/* the story script places the picture by moving its slide (a transform), never the picture's layout box: when the
+   heading or captions re-wrap as fonts arrive and the script re-fits, nothing shifts. Same place, size and crop. */
+.ah .ss{transform:translate(var(--pl,0px),var(--top,0px))}
+.ah .ss img{left:0;top:0}
 /* ==== end booking redesign: partner page ==== */
 /* ==== end booking redesign (all) ==== */
 </style>
