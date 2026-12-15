@@ -783,11 +783,13 @@ html[lang=ta] .links a{padding:0 8px;font-size:14px}
 @media (min-aspect-ratio:1/1){html[lang=ta] .ahc{max-width:min(600px,40vw)}html[lang=ta] .hp{left:calc(max(32px,(100vw - 1160px)/2) + min(600px,40vw) + 28px)!important}}
 /* phones: the drawn phone starts where the story script will place it (above the captions, which sit above the Download bar), so its first placement does not shift it */
 @media(max-width:430px){.js .ah .hp{bottom:calc(124px + 68px + env(safe-area-inset-bottom))}}
+/* Tamil captions run longer, so its drawn phone settles higher (measured 207-211 px) */
+@media(max-width:430px){html[lang=ta].js .ah .hp{bottom:calc(141px + 68px + env(safe-area-inset-bottom))}}
 /* ==== end booking redesign: customer page ==== */
 /* ==== end booking redesign (all) ==== */
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<script>(function(){if(!window.MutationObserver)return;var held=[],mo=new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName!=='IMG'||n.getAttribute('loading')!=='lazy')return;var p=n.parentNode;if(p&&p.tagName==='PICTURE')[].forEach.call(p.querySelectorAll('source[srcset]'),function(s){held.push([s,'srcset',s.getAttribute('srcset')]);s.removeAttribute('srcset')});['srcset','src'].forEach(function(a){if(n.hasAttribute(a)){held.push([n,a,n.getAttribute(a)]);n.removeAttribute(a)}})})})});mo.observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){setTimeout(function(){mo.disconnect();held.forEach(function(h){h[0].setAttribute(h[1],h[2])});held=[]},0)})})})()</script>
+<script>(function(){if(!window.MutationObserver)return;var held=[],mo=new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName!=='IMG'||n.getAttribute('loading')!=='lazy')return;var p=n.parentNode;if(p&&p.tagName==='PICTURE')[].forEach.call(p.querySelectorAll('source[srcset]'),function(s){held.push([s,'srcset',s.getAttribute('srcset')]);s.removeAttribute('srcset')});['srcset','src'].forEach(function(a){if(n.hasAttribute(a)){held.push([n,a,n.getAttribute(a)]);n.removeAttribute(a)}})})})});mo.observe(document.documentElement,{childList:true,subtree:true});var done=0,go=function(){if(done)return;done=1;mo.disconnect();held.forEach(function(h){h[0].setAttribute(h[1],h[2])});held=[]};var pt=window.PerformanceObserver&&PerformanceObserver.supportedEntryTypes&&PerformanceObserver.supportedEntryTypes.indexOf('paint')>=0;if(pt)new PerformanceObserver(function(l){if(l.getEntriesByName('first-contentful-paint').length)setTimeout(go,0)}).observe({type:'paint',buffered:true});else addEventListener('load',go);setTimeout(go,3000)})()</script>
 </head>
 <body>
 <a class="skip" href="#main"><span data-i="skip">Skip to content</span></a>
@@ -1029,7 +1031,10 @@ if(hpC&&btC){const place=()=>{if(matchMedia('(min-aspect-ratio:1/1)').matches){h
  const a=ahC.getBoundingClientRect(),t=btC.getBoundingClientRect().top-a.top;hpC.style.bottom=Math.max(112,Math.round(a.height-t+10))+'px'};
  place();addEventListener('resize',place);addEventListener('load',place);new MutationObserver(()=>requestAnimationFrame(place)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}}
 const nb=document.querySelector('.nav .btn.pri'),bar=document.getElementById('mbar'),ah=document.querySelector('.ah');if(!('IntersectionObserver' in window))return;
-const seen=new Set();let hero=!!ah;const upd=()=>{if(nb)nb.classList.toggle('solo',seen.size===0);if(bar)bar.classList.toggle('show',seen.size===0)};
+const seen=new Set();let hero=!!ah;/* --bardefer (partner, narrow phones): the story's drawn phone needs the room, so the bar waits until the story's controls have scrolled clear of it */
+const clear=()=>{if(!ah||getComputedStyle(document.documentElement).getPropertyValue('--bardefer').trim()!=='1')return true;const lim=innerHeight-(bar?bar.offsetHeight:0);return [...ah.querySelectorAll('.beats,.dots2,.scrollcue')].every(e=>getComputedStyle(e).display==='none'||e.getBoundingClientRect().bottom<=lim)};
+const upd=()=>{if(nb)nb.classList.toggle('solo',seen.size===0);if(bar)bar.classList.toggle('show',seen.size===0&&clear())};
+{let rq=0;const later=()=>{if(!rq){rq=1;requestAnimationFrame(()=>{rq=0;upd()})}};addEventListener('scroll',later,{passive:true});addEventListener('resize',later);new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));upd()});
 document.querySelectorAll('main .btn.pri').forEach(b=>io.observe(b));
 if(ah)new IntersectionObserver(es=>{hero=es[0].isIntersecting;upd()},{rootMargin:'0px 0px -60% 0px'}).observe(ah);upd();
