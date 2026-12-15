@@ -485,6 +485,8 @@ footer{background:var(--sf);border-top:0;box-shadow:0 -1px 0 var(--ln)}
 /* the 404 page's button is not the Download button: blue, not orange */
 .btn.pri:not(.dl){background:var(--br);color:var(--bri);border-color:var(--br)}.btn.pri:not(.dl):hover{background:var(--lk)}
 @media(max-width:389px){html[lang=ta] .legal h1{font-size:24px}}
+/* the phone number never wraps, as in the apps (Contact.tsx: whitespace-nowrap) */
+.legal a[href^="tel:"]{white-space:nowrap}
 /* ==== end booking redesign (all) ==== */
 </style>
 <script>document.documentElement.classList.add('js')</script>

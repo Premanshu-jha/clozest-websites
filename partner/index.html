@@ -754,6 +754,9 @@ footer{background:var(--sf);border-top:0;box-shadow:0 -1px 0 var(--ln)}
    heading or captions re-wrap as fonts arrive and the script re-fits, nothing shifts. Same place, size and crop. */
 .ah .ss{transform:translate(var(--pl,0px),var(--top,0px))}
 .ah .ss img{left:0;top:0}
+/* narrow phones: the 9 story dots and arrows reach the scroll cue, which would take taps meant for "Next scene";
+   the cue is only decoration (the page scrolls as usual), so it goes below 381 px */
+@media(max-width:380px){.scrollcue{display:none}}
 /* ==== end booking redesign: partner page ==== */
 /* ==== end booking redesign (all) ==== */
 </style>
