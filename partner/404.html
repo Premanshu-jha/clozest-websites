@@ -418,6 +418,10 @@ html:is([lang=hi],[lang=te],[lang=ta],[lang=kn],[lang=mr]) .kick{letter-spacing:
  .js .mbar.show{transform:none;visibility:visible;transition:transform .3s var(--e)}
  .js .mbar .btn{width:100%;min-height:48px}
  .js body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ /* the bar shows from the first screen: the story's captions, dots and scroll cue sit above it */
+ .js .beats{bottom:calc(60px + 68px + env(safe-area-inset-bottom))}
+ .js .dots2{bottom:calc(12px + 68px + env(safe-area-inset-bottom))}
+ .js .scrollcue{bottom:calc(30px + 68px + env(safe-area-inset-bottom))}
 }
 /* "Licensed" stamp: visible by default; hidden only while waiting to animate in */
 .stamp{opacity:1;transform:none}

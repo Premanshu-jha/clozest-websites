@@ -10,6 +10,8 @@
 <meta name="theme-color" content="#0a1f44">
 <link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio:1/1)" imagesrcset="img/anime-home-640.avif?v=1fab2fc2 640w, img/anime-home-960.avif?v=c2b288c3 960w, img/anime-home-1280.avif?v=0c7a6fc6 1280w, img/anime-home-1600.avif?v=7d2e6c73 1600w, img/anime-home-1920.avif?v=e28053cc 1920w, img/anime-home-2560.avif?v=1ca38d64 2560w" imagesizes="(max-aspect-ratio:563/1000) 59.7vh, 106vw" fetchpriority="high">
 <link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio:1/1)" imagesrcset="img/anime-home-w640.avif?v=8790d912 640w, img/anime-home-w960.avif?v=09022f04 960w, img/anime-home-w1280.avif?v=febe049c 1280w, img/anime-home-w1920.avif?v=6a7a73a5 1920w, img/anime-home-w2240.avif?v=28f06533 2240w, img/anime-home-w2560.avif?v=43fe0ec2 2560w, img/anime-home-w3840.avif?v=9a112a2e 3840w, img/anime-home-w4320.avif?v=df58448c 4320w" imagesizes="(max-aspect-ratio:1792/1000) 190vh, 106vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/poppins-latin-600-normal.woff2" crossorigin>
+<script>try{var f={hi:'/fonts/noto-sans-devanagari-devanagari-600-normal.woff2',mr:'/fonts/noto-sans-devanagari-devanagari-600-normal.woff2',te:'/fonts/noto-sans-telugu-telugu-600-normal.woff2',ta:'/fonts/noto-sans-tamil-tamil-600-normal.woff2',kn:'/fonts/noto-sans-kannada-kannada-600-normal.woff2'}[localStorage.getItem('clozest.lang')];if(f){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='anonymous';k.href=f;document.head.appendChild(k)}}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1331be5d">
 
 <style>@font-face {
@@ -625,6 +627,10 @@ html:is([lang=hi],[lang=te],[lang=ta],[lang=kn],[lang=mr]) .kick{letter-spacing:
  .js .mbar.show{transform:none;visibility:visible;transition:transform .3s var(--e)}
  .js .mbar .btn{width:100%;min-height:48px}
  .js body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ /* the bar shows from the first screen: the story's captions, dots and scroll cue sit above it */
+ .js .beats{bottom:calc(60px + 68px + env(safe-area-inset-bottom))}
+ .js .dots2{bottom:calc(12px + 68px + env(safe-area-inset-bottom))}
+ .js .scrollcue{bottom:calc(30px + 68px + env(safe-area-inset-bottom))}
 }
 /* "Licensed" stamp: visible by default; hidden only while waiting to animate in */
 .stamp{opacity:1;transform:none}
@@ -775,10 +781,13 @@ html[lang=ta] .links a{padding:0 8px;font-size:14px}
 /* Tamil: long words */
 @media(max-width:389px){html[lang=ta] #partH{font-size:23px}}
 @media (min-aspect-ratio:1/1){html[lang=ta] .ahc{max-width:min(600px,40vw)}html[lang=ta] .hp{left:calc(max(32px,(100vw - 1160px)/2) + min(600px,40vw) + 28px)!important}}
+/* phones: the drawn phone starts where the story script will place it (above the captions, which sit above the Download bar), so its first placement does not shift it */
+@media(max-width:430px){.js .ah .hp{bottom:calc(124px + 68px + env(safe-area-inset-bottom))}}
 /* ==== end booking redesign: customer page ==== */
 /* ==== end booking redesign (all) ==== */
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<script>(function(){if(!window.MutationObserver)return;var held=[],mo=new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName!=='IMG'||n.getAttribute('loading')!=='lazy')return;var p=n.parentNode;if(p&&p.tagName==='PICTURE')[].forEach.call(p.querySelectorAll('source[srcset]'),function(s){held.push([s,'srcset',s.getAttribute('srcset')]);s.removeAttribute('srcset')});['srcset','src'].forEach(function(a){if(n.hasAttribute(a)){held.push([n,a,n.getAttribute(a)]);n.removeAttribute(a)}})})})});mo.observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){setTimeout(function(){mo.disconnect();held.forEach(function(h){h[0].setAttribute(h[1],h[2])});held=[]},0)})})})()</script>
 </head>
 <body>
 <a class="skip" href="#main"><span data-i="skip">Skip to content</span></a>
@@ -968,6 +977,7 @@ function setLang(l){
   try{localStorage.setItem('clozest.lang',l)}catch(_){}
   if(window.accentBW)accentBW(l);
 }
+window.__setLang=setLang;
 document.getElementById('lang').addEventListener('change',e=>setLang(e.target.value));
 let saved='en';try{saved=localStorage.getItem('clozest.lang')||'en'}catch(_){}
 if(saved!=='en'&&T[saved])setLang(saved);
@@ -977,21 +987,23 @@ const rev=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.tar
 document.querySelectorAll('.rv').forEach(x=>rev.observe(x));
 const words=[...document.querySelectorAll('.tag span')];
 const light=()=>{const vh=innerHeight;words.forEach(w=>w.classList.toggle('on',w.getBoundingClientRect().top<vh*.75))};
-addEventListener('scroll',light,{passive:true});light();
+addEventListener('scroll',light,{passive:true});requestAnimationFrame(()=>setTimeout(light,0));
 }
 (()=>{const L=document.documentElement.lang||'en';const f=()=>{const l=document.documentElement.lang||'en';document.querySelectorAll('.dd').forEach(e=>{const d=new Date(Date.now()+ +e.dataset.o*864e5);let s;try{s=d.toLocaleDateString(l==='en'?'en-IN':l+'-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'Asia/Kolkata'})}catch(x){s=d.toDateString().slice(0,10)}e.textContent=s.replace(/,/g,'')})};f();new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();
-(()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+{const h=document.querySelector('.ah .hp');if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.remove('on')}
+/* the story is set up after the first frame, so the headline paints first */
+requestAnimationFrame(()=>setTimeout(()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 const sc=qa('.ah .ss'),beats=qa('.ah .beat'),hp=q('.hp'),fr=qa('.hp .fr'),dots=qa('.dots2 i');
 const fit=()=>{if(matchMedia('(min-aspect-ratio:1/1)').matches){const ph=hp.querySelector('.phone').offsetHeight||510;hp.style.setProperty('--s',Math.min(innerHeight*.64/ph,1.15).toFixed(3));return}const h=q('.ahc').getBoundingClientRect().bottom+12,bt=q('.beats').getBoundingClientRect().top-12,ph=hp.querySelector('.phone').offsetHeight||510;const s=Math.min(Math.min(innerWidth*.33,innerWidth>=600?250:170)/270,(bt-h)/ph*.85);hp.style.setProperty('--s',s.toFixed(3))};fit();addEventListener('resize',fit);addEventListener('load',fit);
-const bgi=()=>sc.forEach(s=>{const i=s.querySelector('img');const u=i&&(i.currentSrc||i.src||i.dataset.src);if(u)s.style.setProperty('--bgi','url'+'('+u+')')});const load=()=>{qa('source[data-srcset]').forEach(e=>{e.srcset=e.dataset.srcset});qa('img[data-src]').forEach(i=>{i.srcset=i.dataset.srcset;i.src=i.dataset.src});bgi()};bgi();
-if(document.readyState==='complete')load();else addEventListener('load',load);
+const bgi=()=>sc.forEach(s=>{const i=s.querySelector('img');const u=i&&(i.currentSrc||i.src||i.dataset.src);if(u)s.style.setProperty('--bgi','url'+'('+u+')')});let ld=0;const load=()=>{if(ld)return;ld=1;qa('source[data-srcset]').forEach(e=>{e.srcset=e.dataset.srcset});qa('img[data-src]').forEach(i=>{i.srcset=i.dataset.srcset;i.src=i.dataset.src});bgi()};bgi();
+{const later=()=>setTimeout(load,1500);if(document.readyState==='complete')later();else addEventListener('load',later)}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T=[9000,2600,2800,2600,2600,4000];let cur=0,tm=[];const dbs=qa('.dots2 .dt');
 const set=i=>{sc.forEach((e,j)=>e.classList.toggle('on',j==i));beats.forEach((e,j)=>e.classList.toggle('on',j==i));
  dbs.forEach((b,j)=>{if(j==i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
  dots.forEach((e,j)=>{e.classList.remove('on');e.classList.toggle('done',still?j<=i:j<i);if(!still&&j==i){void e.offsetWidth;e.style.setProperty('--t',T[i]+'ms');e.classList.add('on')}})};
 const frm=n=>fr.forEach((e,k)=>e.classList.toggle('on',k==n));
-const go=i=>{tm.forEach(clearTimeout);tm=[];cur=(i+sc.length)%sc.length;set(cur);
+const go=i=>{tm.forEach(clearTimeout);tm=[];cur=(i+sc.length)%sc.length;if(cur)load();set(cur);
  if(still){frm(3);hp.classList.toggle('on',cur==0);return}
  hp.classList.remove('on');if(cur==0){frm(0);tm.push(setTimeout(()=>hp.classList.add('on'),1300));[3000,4700,6400].forEach((ms,j)=>tm.push(setTimeout(()=>frm(j+1),ms)))}
  tm.push(setTimeout(()=>go(cur+1),T[cur]))};
@@ -1001,7 +1013,7 @@ qa('.dots2 .rnav').forEach(b=>b.addEventListener('click',()=>go(cur+ +b.dataset.
 {const ah=q('.ah');let x0=null,y0=0;ah.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
 ah.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>1.5*Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true})}
 if(still){frm(3);dots[0].classList.add('done')}else go(0);
-})();
+},0));
 
 (()=>{const m=document.querySelector('.mnav');if(!m)return;const c=()=>m.removeAttribute('open');m.querySelectorAll('.mpanel a').forEach(a=>a.addEventListener('click',c));addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){c();m.querySelector('summary').focus()}});document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))c()})})();
 </script>
@@ -1010,12 +1022,14 @@ if(still){frm(3);dots[0].classList.add('done')}else go(0);
 (()=>{const BW={"heroH": {"en": "book", "hi": "बुक", "te": "బుక్", "ta": "புக்", "kn": "ಬುಕ್", "mr": "बुक"}, "hH": {"en": "Booked", "hi": "बुकिंग", "te": "బుకింగ్", "ta": "புக்கிங்", "kn": "ಬುಕಿಂಗ್", "mr": "बुकिंग"}, "ptH": {"en": "bookings", "hi": "बुकिंग", "te": "బుకింగ్‌లు", "ta": "புக்கிங்குகள்", "kn": "ಬುಕಿಂಗ್", "mr": "बुकिंग"}};
 window.accentBW=l=>{for(const k in BW){const w=BW[k][l];if(!w)continue;document.querySelectorAll('[data-i="'+k+'"]').forEach(e=>{if(e.querySelector('em.bw'))return;const t=e.textContent,i=t.indexOf(w);if(i<0)return;const m=document.createElement('em');m.className='bw';m.textContent=w;e.textContent='';e.append(t.slice(0,i),m,t.slice(i+w.length))})}};
 accentBW(document.documentElement.lang||'en');
+{const day=document.getElementById('day');if(day){const real=()=>{day.style.contentVisibility='visible'};
+ if(location.hash&&location.hash!=='#top')real();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href^="#"]'))real()},true)}}
 {const ahC=document.querySelector('.ah:not([data-ia])'),hpC=ahC&&ahC.querySelector('.hp'),btC=ahC&&ahC.querySelector('.beats');
 if(hpC&&btC){const place=()=>{if(matchMedia('(min-aspect-ratio:1/1)').matches){hpC.style.removeProperty('bottom');return}
  const a=ahC.getBoundingClientRect(),t=btC.getBoundingClientRect().top-a.top;hpC.style.bottom=Math.max(112,Math.round(a.height-t+10))+'px'};
  place();addEventListener('resize',place);addEventListener('load',place);new MutationObserver(()=>requestAnimationFrame(place)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}}
 const nb=document.querySelector('.nav .btn.pri'),bar=document.getElementById('mbar'),ah=document.querySelector('.ah');if(!('IntersectionObserver' in window))return;
-const seen=new Set();let hero=!!ah;const upd=()=>{if(nb)nb.classList.toggle('solo',seen.size===0);if(bar)bar.classList.toggle('show',seen.size===0&&!hero)};
+const seen=new Set();let hero=!!ah;const upd=()=>{if(nb)nb.classList.toggle('solo',seen.size===0);if(bar)bar.classList.toggle('show',seen.size===0)};
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));upd()});
 document.querySelectorAll('main .btn.pri').forEach(b=>io.observe(b));
 if(ah)new IntersectionObserver(es=>{hero=es[0].isIntersecting;upd()},{rootMargin:'0px 0px -60% 0px'}).observe(ah);upd();
