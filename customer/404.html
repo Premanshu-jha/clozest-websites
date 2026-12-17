@@ -511,7 +511,7 @@ const T={"hi": {"_title": "इसे Clozest ऐप में खोलें", 
 const EN={};document.querySelectorAll('[data-i]').forEach(e=>{if(!(e.dataset.i in EN))EN[e.dataset.i]=e.textContent});
 const ENA={};document.querySelectorAll('[data-ia]').forEach(e=>{ENA[e.dataset.ia]=e.getAttribute('aria-label')});
 const TITLE=document.title;
-function setLang(l){
+function setLang(l,keep){
   const d=l==='en'?EN:T[l];
   document.querySelectorAll('[data-i]').forEach(e=>{const v=d[e.dataset.i]??EN[e.dataset.i];if(v!=null)e.textContent=v});
   document.querySelectorAll('[data-ia]').forEach(e=>{const v=(l==='en'?null:T[l][e.dataset.ia])??ENA[e.dataset.ia];e.setAttribute('aria-label',v)});
@@ -519,11 +519,15 @@ function setLang(l){
   const wa=document.getElementById('wa');if(wa)wa.href=l==='en'?"https://wa.me/916301647629?text=Hi%20Clozest%2C%20I%20need%20help.":(T[l]._wa||wa.href);
   document.documentElement.lang=l;
   const sel=document.getElementById('lang');if(sel)sel.value=l;
-  try{localStorage.setItem('clozest.lang',l)}catch(_){}
+  if(keep!==false)try{localStorage.setItem('clozest.lang',l)}catch(_){}
 }
 document.getElementById('lang').addEventListener('change',e=>setLang(e.target.value));
-let saved='en';try{saved=localStorage.getItem('clozest.lang')||'en'}catch(_){}
-if(saved!=='en'&&T[saved])setLang(saved);
+let stored=null;try{stored=localStorage.getItem('clozest.lang')}catch(_){}
+let saved=stored||'en';
+// A link can name the language: ?lang=en|hi|te|ta|kn|mr (e.g. the walk-ins' WhatsApp: /privacy?lang=te#walk-in).
+// It is used for this visit; it is saved only if no language was chosen before (as in the customer app).
+const qLang=new URLSearchParams(location.search).get('lang');const fromLink=['en','hi','te','ta','kn','mr'].includes(qLang);if(fromLink)saved=qLang;
+if(saved!=='en'&&T[saved])setLang(saved,!fromLink||!stored);else if(fromLink&&!stored)setLang('en');else if(fromLink)setLang('en',false);
 // No Play Store listing yet: the button is shown and does nothing until it exists (decided)
 document.querySelectorAll('.dl').forEach(b=>b.addEventListener('click',e=>e.preventDefault()));
 const rev=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rev.unobserve(x.target)}}),{threshold:.12});
