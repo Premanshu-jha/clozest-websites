@@ -521,7 +521,9 @@ function setLang(l){
 }
 document.getElementById('lang').addEventListener('change',e=>setLang(e.target.value));
 let saved='en';try{saved=localStorage.getItem('clozest.lang')||'en'}catch(_){}
-if(saved!=='en'&&T[saved])setLang(saved);
+// A link can name the language: ?lang=en|hi|te|ta|kn|mr (e.g. the walk-ins' WhatsApp: /privacy?lang=te#walk-in)
+const qLang=new URLSearchParams(location.search).get('lang');if(['en','hi','te','ta','kn','mr'].includes(qLang))saved=qLang;
+if(saved!=='en'&&T[saved])setLang(saved);else if(qLang==='en')setLang('en');
 // No Play Store listing yet: the button is shown and does nothing until it exists (decided)
 document.querySelectorAll('.dl').forEach(b=>b.addEventListener('click',e=>e.preventDefault()));
 const rev=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rev.unobserve(x.target)}}),{threshold:.12});
