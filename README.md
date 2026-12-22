@@ -16,6 +16,10 @@ change a policy in the app first, then here, word for word.
 - **3 Dec 2026:** both sites uploaded to Pages by hand (no repo).
 - **4 Dec 2026:** imported into this repo exactly as served (`docs/import_live.py`; `docs/import-report.json` has
   every file's SHA-256 and the headers Pages sent). Fonts are Fontsource 5.3.0, byte for byte.
+- **22 Dec 2026 (websites round, after the apps' big release):** both sites brought up to the apps on main: no field visit or
+  trade licence, one WhatsApp thank-you on every plan, reminders and birthday wishes in the app, barber choice, salon level
+  and kind, support chat and 7 days, the owner's Dashboard tab; privacy and terms pages rendered from the apps' page
+  components and i18n. The policy date stays 17 December 2026 until the apps move it.
 
 ## Checks and deploys (`.github/workflows/sites.yml`)
 
