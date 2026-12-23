@@ -36,6 +36,20 @@ change a policy in the app first, then here, word for word.
 - **Undo a deploy:** Cloudflare dashboard › Workers & Pages › the project › Deployments › an earlier one › Rollback.
 - **After changing a policy in an app:** update the site's page to the same words (the check names what differs).
 
+## The salon page (a shared salon link)
+
+`clozest.in/salons/<id>` and `clozest.in/s/<code>` are made by a Pages Function (`customer/functions`): the salon's
+name, photos or card, services and, for a day's link, up to three free times. For anything that goes wrong it serves
+the general page (`404.html`).
+
+- **Settings on the `clozest` Pages project:** `SALON_WEB_PAGE_SECRET` (encrypted, the same value as the backend's;
+  without it the page is off), `EDGE_SECRET` (encrypted), and `SALON_WEB_PAGE_PLAY_LISTED` = `true` once the app is on
+  Google Play (until then no Play link is shown). The backend can switch the page off too.
+- **Built files are committed** (Pages has no build step). After a change under `web-src`, or to `customer/web/page.js`:
+  `npm ci --prefix tests`, `node web-src/build-words.mjs <customer app checkout>`, `node web-src/build.mjs`.
+  `web-src/SOURCE.md` says what is copied from the customer app.
+- **Tests:** `npm test --prefix tests` (a fake backend; nothing leaves the computer).
+
 ## Design (booking redesign, Dec 2026)
 
 Both home pages are laid out like booking products (Fresha, Booksy, Urban Company, BookMyShow; header after
