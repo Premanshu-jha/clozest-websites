@@ -39,5 +39,14 @@ jobs:
         run: python scripts/check_sites.py
       - name: The home pages keep every text, translation, picture and alt text (redesigns change only presentation)
         run: python scripts/check_content.py
+      # The salon page behind a shared link (customer/functions): every case against a fake backend
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "22"
+      - run: npm ci --prefix tests
+      - name: The salon page answers every case
+        run: npm test --prefix tests
+      - name: Its built files are current and its copies match the customer app
+        run: node scripts/check_salon_page.mjs apps/customer
       - name: The privacy pages carry the apps' policy word for word
         run: python scripts/check_policy_text.py apps/customer apps/partner
