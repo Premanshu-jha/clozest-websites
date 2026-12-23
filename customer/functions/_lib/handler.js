@@ -3,7 +3,9 @@
  * only, never from the browser), keeps the answer for as long as the backend says, keeps a last good copy for an hour,
  * and falls back to the general "open this in the app" page (404.html) for everything that goes wrong.
  *
- * Pages settings (names only): SALON_WEB_PAGE_SECRET (without it this page is off), EDGE_SECRET (optional),
+ * It answers only on clozest.in. A limit per visitor is a rule on the zone, not in here (README).
+ *
+ * Pages settings (names only), Production only: SALON_WEB_PAGE_SECRET (without it this page is off), EDGE_SECRET,
  * SALON_WEB_PAGE_PLAY_LISTED ("true" once the app is on Google Play). Never log a secret or an answer.
  */
 import { renderGone, renderSalon, respond } from './render.js'
@@ -61,24 +63,37 @@ async function page(context) {
   const [, kind, raw] = /^\/(salons|s)\/([^/]+)\/?$/.exec(url.pathname) ?? []
   const ref = raw?.toLowerCase()
   const ok = kind === 'salons' ? UUID.test(ref) : kind === 's' ? CODE.test(ref) : false
-  if (!ok || !env.SALON_WEB_PAGE_SECRET) return general(context)
+  // A preview has no secret: today's general page
+  if (!env.SALON_WEB_PAGE_SECRET) return general(context)
+  // The zone's limit per visitor covers only our own address
+  if (url.hostname !== 'clozest.in') return Response.redirect(`${HOST}${url.pathname}${url.search}`, 302)
+  if (!ok) return general(context)
 
   const day = realDay(url.searchParams.get('day'))
   const asked = url.searchParams.get('service')?.toLowerCase()
-  const service = asked && UUID.test(asked) ? asked : null
+  // A service counts only with a day
+  const wanted = day && asked && UUID.test(asked) ? asked : null
   const from = url.searchParams.get('from')
   const view = {
     lang: language(url, request),
     ua: request.headers.get('User-Agent') ?? '',
     day,
-    service,
+    service: null,
     // The shop number of a walk-in's link: for Google Play only, never sent to the backend
     from: /^[0-9]{4,12}$/.test(from ?? '') ? from : null,
     path: `/${kind}/${ref}`,
     playListed: env.SALON_WEB_PAGE_PLAY_LISTED === 'true',
   }
 
-  const found = await look(context, ref, day, service)
+  // Without the service first: one the salon doesn't have never becomes a cache key or a call of its own
+  let found = await look(context, ref, day, null)
+  if (wanted && found.data && !found.stale && found.data.services.some((s) => s?.id === wanted)) {
+    view.service = wanted
+    if (found.data.day?.free?.service?.id !== wanted) {
+      const its = await look(context, ref, day, wanted)
+      if (its.gone || (its.data && !its.stale)) found = its
+    }
+  }
   if (found.gone) return respond(await renderGone(view), 404)
   if (found.data) return respond(await renderSalon({ ...view, data: found.data, stale: found.stale }), 200)
   return general(context)
@@ -88,7 +103,14 @@ async function page(context) {
 async function look(context, ref, day, service) {
   const cache = caches.default
   const key = `${HOST}/_salon/${ref}?day=${day ?? ''}&service=${service ?? ''}`
-  const lastKey = `${HOST}/_salon_last/${ref}`
+  // One last good copy, under the salon's id; a short code only points to it, so a 404 on either address removes both
+  const lastKey = (id) => `${HOST}/_salon_last/${id}`
+  const codeKey = `${HOST}/_salon_code/${ref}`
+  const salonId = async () => (UUID.test(ref) ? ref : (await (await cache.match(codeKey))?.json())?.id)
+  const drop = async () => {
+    const id = await salonId()
+    if (id) await cache.delete(lastKey(id))
+  }
   const later = (p) => context.waitUntil(p.catch(() => {}))
   const keep = (k, value, seconds) =>
     later(cache.put(k, new Response(JSON.stringify(value), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${seconds}` } })))
@@ -104,17 +126,19 @@ async function look(context, ref, day, service) {
     const data = answer.body
     const seconds = Math.min(300, Math.max(0, Math.floor(Number(data.keepSeconds) || 0)))
     if (seconds > 0) keep(key, { data }, seconds)
-    keep(lastKey, { data: { ...data, day: null } }, LAST_GOOD_S)
+    // The copy has no times, and no card or link: our team may have taken them off since
+    keep(lastKey(data.id), { data: { ...data, day: null, card: null, link: null } }, LAST_GOOD_S)
+    if (data.id !== ref) keep(codeKey, { id: data.id }, LAST_GOOD_S)
     return { data }
   }
   const code = answer.body?.code
   if (answer.status === 404 && code === 'SALON_NOT_FOUND') {
-    later(cache.delete(lastKey))
+    await drop()
     keep(key, { gone: true }, GONE_S)
     return { gone: true }
   }
   if (answer.status === 503 && code === 'WEB_PAGE_OFF') {
-    later(cache.delete(lastKey))
+    await drop()
     return {}
   }
   if (answer.status === 403) {
@@ -122,7 +146,8 @@ async function look(context, ref, day, service) {
     return {}
   }
   if (answer.status === 400) return {}
-  const last = await cache.match(lastKey)
+  const id = await salonId()
+  const last = id && (await cache.match(lastKey(id)))
   return last ? { data: (await last.json()).data, stale: true } : {}
 }
 

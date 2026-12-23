@@ -42,7 +42,10 @@ change a policy in the app first, then here, word for word.
 name, photos or card, services and, for a day's link, up to three free times. For anything that goes wrong it serves
 the general page (`404.html`).
 
-- **Settings on the `clozest` Pages project:** `SALON_WEB_PAGE_SECRET` (encrypted, the same value as the backend's;
+- **A limit per visitor, set on the `clozest.in` zone at go-live** (Security rules, rate limiting; the free plan has one
+  rule and none is set yet): when the URI path starts with `/s/` or `/salons/`, more than 50 requests in 10 seconds from
+  one IP address are blocked for 10 seconds. The page answers only on `clozest.in`; other addresses redirect there.
+- **Settings on the `clozest` Pages project, Production only (never Preview):** `SALON_WEB_PAGE_SECRET` (encrypted, the same value as the backend's;
   without it the page is off), `EDGE_SECRET` (encrypted), and `SALON_WEB_PAGE_PLAY_LISTED` = `true` once the app is on
   Google Play (until then no Play link is shown). The backend can switch the page off too.
 - **Built files are committed** (Pages has no build step). After a change under `web-src`, or to `customer/web/page.js`:

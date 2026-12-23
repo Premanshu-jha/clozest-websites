@@ -12,7 +12,7 @@ const withDay = (state = 'FREE', more) => [200, salon({ day: freeDay(state, more
 test('the salon page: name, area, rating, open line, services, registration, one button', async () => {
   const r = await visit(PAGE)
   assert.equal(r.status, 200)
-  for (const s of ['Sri Lakshmi Hair Studio', 'Yapral, Secunderabad', '★ 4.6 (12)', "Men's", 'Open till 8 PM', 'Haircut', '₹200', 'from ₹80', 'UDYAM-TS-02-0000000', 'Get directions', 'Book in the Clozest app'])
+  for (const s of ['Sri Lakshmi Hair Studio', 'Yapral, Secunderabad', '★ 4.6 (12)', "Men's", 'Open till 8 PM', 'Haircut', '₹200', 'from ₹80', 'Business registration: Udyam', 'Something wrong on this page? Write to support@clozest.in', 'Get directions', 'Book in the Clozest app'])
     assert.ok(r.text.includes(s), s)
   assert.equal(r.html.match(/class="btn act" href="(?!")/g).length, 1)
 })
@@ -191,6 +191,61 @@ test('only the secret and the edge header go to the backend, nothing of the visi
   assert.ok(!r.html.includes('test-value') && !r.html.includes('edge-value'))
   const other = await visit(PAGE, { env: { SALON_WEB_PAGE_API: 'https://example.com' } })
   assert.ok(other.asked[0].url.startsWith('https://api.clozest.in/'))
+})
+
+test('registration: the kind only, never the number', async () => {
+  for (const [paper, said] of [['GST', 'Business registration: GST'], ['UDYAM', 'Business registration: Udyam'], ['COMPANY', 'Business registration: company'], ['TRADE_LICENCE', 'Trade licence: yes']]) {
+    const r = await visit(PAGE, { backend: [200, salon({ registration: { paper, number: 'SECRET-NUMBER' } })] })
+    assert.ok(r.text.includes(said) && !r.html.includes('SECRET-NUMBER') && !r.text.includes(`${said},`), paper)
+    assert.ok((await visit(PAGE, { backend: [200, salon({ registration: { paper } })] })).text.includes(said), paper)
+  }
+})
+
+test('the last good copy has no card and no link: our team may have taken them off', async () => {
+  const card = { design: 1, words: 'Taken off words', photoUrl: PHOTO('card') }
+  const link = { site: 'YOUTUBE', page: 'VIDEO', url: 'https://youtu.be/taken-off' }
+  for (const backend of [[429, {}], [503, { code: 'SERVICE_BUSY' }]]) {
+    const cache = memoryCache()
+    await visit(PAGE, { cache, backend: [200, salon({ card, link })] })
+    cache.store.delete(`https://clozest.in/_salon/${ID}?day=&service=`)
+    const r = await visit(PAGE, { cache, backend })
+    assert.ok(r.text.includes('Sri Lakshmi Hair Studio'))
+    assert.ok(!r.html.includes('card-data') && !r.html.includes('Taken off') && !r.html.includes('taken-off'))
+  }
+})
+
+for (const [gone, other] of [[PAGE, '/s/abc2345'], ['/s/abc2345', PAGE]]) {
+  test(`a 404 on ${gone.slice(0, 3)} drops the last good copy of both addresses`, async () => {
+    const cache = memoryCache()
+    await visit(PAGE, { cache })
+    await visit('/s/abc2345', { cache })
+    for (const k of [...cache.store.keys()]) if (k.includes('/_salon/')) cache.store.delete(k)
+    await visit(gone, { cache, backend: [404, { code: 'SALON_NOT_FOUND' }] })
+    assert.equal((await visit(other, { cache, backend: null })).html, general)
+  })
+}
+
+test('a service counts only with a day, and only one the salon has', async () => {
+  const other = '77777777-2222-4333-8444-555555555555'
+  const cache = memoryCache()
+  assert.ok((await visit(`${PAGE}?service=${SERVICE}`, { cache })).asked.every((a) => !a.url.includes('service=')))
+  const first = await visit(`${PAGE}?day=${later(1)}&service=${other}`, { cache, backend: withDay() })
+  assert.equal(first.asked.length, 1)
+  assert.ok(!first.asked[0].url.includes('service=') && !first.html.includes(other))
+  const again = await visit(`${PAGE}?day=${later(1)}&service=88888888-2222-4333-8444-555555555555`, { cache, backend: withDay() })
+  assert.equal(again.asked.length, 0)
+  assert.ok([...cache.store.keys()].every((k) => !k.includes('77777777') && !k.includes('88888888')))
+  // The salon's second service: asked for after the salon's own list has it
+  const second = await visit(`${PAGE}?day=${later(1)}&service=${ID}`, { backend: withDay() })
+  assert.deepEqual(second.asked.map((a) => new URL(a.url).searchParams.get('service')), [null, ID])
+})
+
+test('only on clozest.in: another address redirects there; a preview without the secret shows the general page', async () => {
+  const r = await visit('/s/abc2345?day=2026-12-29', { host: 'clozest.pages.dev' })
+  assert.equal(r.status, 302)
+  assert.equal(r.headers.get('Location'), 'https://clozest.in/s/abc2345?day=2026-12-29')
+  assert.equal(r.asked.length, 0)
+  assert.equal((await visit(PAGE, { host: 'x.clozest.pages.dev', env: { SALON_WEB_PAGE_SECRET: '' } })).html, general)
 })
 
 test('everything is escaped; only our photo store and https links', async () => {

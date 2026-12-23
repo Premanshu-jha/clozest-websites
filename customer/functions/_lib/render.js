@@ -224,8 +224,9 @@ export async function renderSalon(view) {
   /* registration: always one line, at the very end */
   const reg = d.registration ?? {}
   const regKey = { GST: 'salon.regGst', UDYAM: 'salon.regUdyam', COMPANY: 'salon.regCompany', TRADE_LICENCE: 'salon.regTrade', SHOP_REGISTRATION: 'salon.regShop', NONE_GIVEN: 'salon.regNone' }[reg.paper]
-  const needsNumber = ['GST', 'UDYAM', 'COMPANY'].includes(reg.paper)
-  const registration = `<p class="reg">${esc(t(regKey && !(needsNumber && !reg.number) ? regKey : 'salon.regNotTold', { number: reg.number }))}</p>`
+  // The kind only, never the number: this page is open to anyone
+  const registration = `<p class="reg">${esc(t(regKey ?? 'salon.regNotTold').replace(/,?\s*\{number\}/, ''))}</p>`
+  const contact = `<p class="reg"><!--email_off-->${esc(t('wrong')).replace('{email}', '<a href="mailto:support@clozest.in">support@clozest.in</a>')}<!--/email_off--></p>`
 
   /* the one button */
   const buttonDay = day(d.day?.free?.date) ?? asked
@@ -296,7 +297,7 @@ export async function renderSalon(view) {
   return doc(view, {
     title: `${name}, ${d.area} | Clozest`,
     head,
-    body: `<main>${top}${box}${actions}${services}${registration}</main>\n<div class="bar">${bar}</div>`,
+    body: `<main>${top}${box}${actions}${services}${contact}${registration}</main>\n<div class="bar">${bar}</div>`,
     scripts,
   })
 }

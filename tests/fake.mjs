@@ -42,7 +42,7 @@ export const memoryCache = () => {
 export const assets = { fetch: async () => new Response(await readFile(new URL('../customer/404.html', import.meta.url), 'utf8'), { status: 200, headers: { 'Content-Type': 'text/html' } }) }
 
 /** One visit. `backend` is what the backend answers: [status, body], or a function, or nothing (it can't be reached). */
-export async function visit(path, { backend = [200, salon()], env = {}, ua = ANDROID, headers = {}, cache = memoryCache(), method = 'GET' } = {}) {
+export async function visit(path, { backend = [200, salon()], env = {}, ua = ANDROID, headers = {}, cache = memoryCache(), method = 'GET', host = 'clozest.in' } = {}) {
   const asked = []
   const waits = []
   globalThis.caches = { default: cache }
@@ -54,7 +54,7 @@ export async function visit(path, { backend = [200, salon()], env = {}, ua = AND
     return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status })
   }
   const res = await handle({
-    request: new Request(`https://clozest.in${path}`, { method, headers: { 'User-Agent': ua, ...headers } }),
+    request: new Request(`https://${host}${path}`, { method, headers: { 'User-Agent': ua, ...headers } }),
     env: { SALON_WEB_PAGE_SECRET: 'test-value', SALON_WEB_PAGE_PLAY_LISTED: 'true', ASSETS: assets, ...env },
     waitUntil: (p) => waits.push(p),
   })

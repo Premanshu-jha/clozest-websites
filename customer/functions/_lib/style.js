@@ -70,7 +70,7 @@ main{flex:1;display:flex;flex-direction:column;gap:16px;padding-bottom:20px}
 .ic{flex:none;width:22px;height:22px;color:var(--lk)}
 .name{flex:1;font-weight:600}.price{font-weight:600;white-space:nowrap}
 .dated{flex-basis:100%;text-align:right;font-size:14px;color:var(--mu)}
-.reg{padding:0 16px;font-size:13px;color:var(--mu)}
+.reg{padding:0 16px;font-size:13px;color:var(--mu)}.reg a{display:inline-block;padding:4px 0}
 .bar{position:sticky;bottom:0;z-index:4;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--ln);text-align:center}
 .small{font-size:14px;color:var(--mu)}.note{font-size:14px;margin-bottom:6px}
 .gone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px 24px 48px}
