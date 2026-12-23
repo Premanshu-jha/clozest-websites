@@ -257,6 +257,59 @@ test('his own picture: his words, or the ready line, under it in the page', asyn
     assert.ok(!(await visit(PAGE, own(more))).html.includes('class="said"'), JSON.stringify(more))
 })
 
+test('the card drawing is told when a picture was made with AI', async () => {
+  for (const madeWithAi of [true, false]) {
+    const r = await visit(PAGE, { backend: [200, salon({ card: { design: 1, photoUrl: PHOTO('x'), madeWithAi, services: [] } })] })
+    assert.equal(JSON.parse(/<script type="application\/json" id="card-data">([^<]*)</.exec(r.html)[1]).ai, madeWithAi)
+  }
+})
+
+test('kept as long as the backend says; the last good copy one hour', async () => {
+  const cache = memoryCache()
+  await visit(PAGE, { cache, backend: [200, salon({ keepSeconds: 60 })] })
+  const age = (k) => cache.store.get(k).headers.get('Cache-Control')
+  assert.equal(age(`https://clozest.in/_salon/${ID}?day=&service=`), 'public, max-age=60')
+  assert.equal(age(`https://clozest.in/_salon_last/${ID}`), 'public, max-age=3600')
+})
+
+test('search engines are asked not to list the page: in the page and in the header', async () => {
+  for (const backend of [[200, salon()], [404, { code: 'SALON_NOT_FOUND' }]]) {
+    const r = await visit(PAGE, { backend })
+    assert.ok(r.html.includes('<meta name="robots" content="noindex">'))
+    assert.equal(r.headers.get('X-Robots-Tag'), 'noindex')
+  }
+})
+
+test('switched off drops the last good copy: a busy backend afterwards gets the general page', async () => {
+  const cache = memoryCache()
+  await visit(PAGE, { cache })
+  cache.store.delete(`https://clozest.in/_salon/${ID}?day=&service=`)
+  await visit(PAGE, { cache, backend: [503, { code: 'WEB_PAGE_OFF' }] })
+  assert.equal((await visit(PAGE, { cache, backend: [503, { code: 'SERVICE_BUSY' }] })).html, general)
+})
+
+test('the last good copy shows no offer: it may have ended', async () => {
+  const cache = memoryCache()
+  await visit(PAGE, { cache, backend: [200, salon({ services: [{ ...haircut, offer: offer() }] })] })
+  cache.store.delete(`https://clozest.in/_salon/${ID}?day=&service=`)
+  const r = await visit(PAGE, { cache, backend: [429, {}] })
+  assert.ok(r.text.includes('₹200') && !r.text.includes('₹160') && !r.html.includes('<s>'))
+})
+
+test('an offer that is not lower is not one; a pause that has passed is over; the call has a time limit', async () => {
+  const same = offer()
+  same.price.lower = false
+  assert.ok(!(await visit(PAGE, { backend: [200, salon({ services: [{ ...haircut, offer: same }] })] })).text.includes('₹160'))
+  const past = await visit(PAGE, { backend: [200, salon({ takingBookings: false, pausedUntil: '2020-01-01T00:00:00Z' })] })
+  assert.ok(!past.text.includes("isn't taking bookings"))
+  assert.ok(past.asked[0].init.signal instanceof AbortSignal)
+})
+
+test('iPhone with free times: says we cannot keep one here', async () => {
+  const r = await visit(`${PAGE}?day=${later(1)}`, { ua: IPHONE, backend: withDay() })
+  assert.ok(r.text.includes("Free right now. We can't keep a time for you here."))
+})
+
 test('everything is escaped; only our photo store and https links', async () => {
   const bad = '"><img src=x onerror=alert(1)></script><script>alert(2)</script>'
   const day = freeDay()

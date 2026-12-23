@@ -126,8 +126,9 @@ async function look(context, ref, day, service) {
     const data = answer.body
     const seconds = Math.min(300, Math.max(0, Math.floor(Number(data.keepSeconds) || 0)))
     if (seconds > 0) keep(key, { data }, seconds)
-    // The copy has no times, and no card or link: our team may have taken them off since
-    keep(lastKey(data.id), { data: { ...data, day: null, card: null, link: null } }, LAST_GOOD_S)
+    // The copy has no times, offers, card or link: an offer may have ended since, and our team may have taken one off
+    const services = data.services.map((s) => ({ ...s, offer: null }))
+    keep(lastKey(data.id), { data: { ...data, services, day: null, card: null, link: null } }, LAST_GOOD_S)
     if (data.id !== ref) keep(codeKey, { id: data.id }, LAST_GOOD_S)
     return { data }
   }

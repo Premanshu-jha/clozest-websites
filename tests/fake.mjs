@@ -18,7 +18,7 @@ export const salon = (more = {}) => ({
   rating: { average: 4.6, count: 12, fewerThan5: false }, hours: { openNow: true, openUntil: '20:00', opensAt: null, closedToday: false },
   takingBookings: true, pausedUntil: null, mapLink: 'https://www.google.com/maps/search/?api=1&query=17.5,78.5',
   services: [haircut, { ...haircut, id: ID, name: 'Beard trim', icon: 'BEARD', pricePaise: 8000, durationMinutes: 15, priceIsFrom: true }],
-  registration: { paper: 'UDYAM', number: 'UDYAM-TS-02-0000000' }, frontPhotoUrl: PHOTO('front'), insidePhotoUrls: [PHOTO('in1'), PHOTO('in2')],
+  registration: { paper: 'UDYAM' }, frontPhotoUrl: PHOTO('front'), insidePhotoUrls: [PHOTO('in1'), PHOTO('in2')],
   previewPhotoUrl: PHOTO('preview'), day: null, keepSeconds: 60, ...more,
 })
 export const freeDay = (state = 'FREE', more = {}) => ({
