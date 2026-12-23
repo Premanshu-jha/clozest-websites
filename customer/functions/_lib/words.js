@@ -176,7 +176,7 @@ export const WORDS = {
   "service.sareeDraping": "साड़ी ड्रेपिंग",
   "card.before": "आने से पहले अपना समय बुक करें।",
   "card.ai": "AI से बना",
-  "wrong": "इस पेज पर कुछ गलत है? {email} पर लिखें",
+  "wrong": "इस पेज पर कुछ ग़लत है? {email} पर लिखें",
   "language": "भाषा",
   "book": "Clozest ऐप में बुक करें",
   "openSalon": "मुफ़्त इंस्टॉल करें। यही सैलून खुलेगा।",

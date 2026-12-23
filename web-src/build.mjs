@@ -32,5 +32,10 @@ await build({
   absWorkingDir: root, entryPoints: ['web-src/serviceIcons.ts'], bundle: true, minify: true, format: 'esm', target: 'es2022',
   outfile: join(lib, 'icons.js'), charset: 'utf8',
 })
+// The ready lines' words, as the app puts them together: for the words under a salon's own picture
+await build({
+  absWorkingDir: root, stdin: { contents: "export { lineText } from './cards/rules'", resolveDir: join(root, 'web-src'), loader: 'ts' }, bundle: true,
+  minify: true, format: 'esm', target: 'es2022', outfile: join(lib, 'lines.js'), charset: 'utf8',
+})
 const hash = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8)
 writeFileSync(join(lib, 'versions.js'), `// Built by web-src/build.mjs\nexport const V = { card: '${hash(join(web, 'card.js'))}', page: '${hash(join(root, 'customer/web/page.js'))}' }\n`)

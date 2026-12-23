@@ -3,6 +3,7 @@
  * taken only when they are https (pictures only from our photo store).
  */
 import { iconOf, ICON_DRAWINGS } from './icons.js'
+import { lineText } from './lines.js'
 import { CSS } from './style.js'
 import { V } from './versions.js'
 import { WORDS } from './words.js'
@@ -268,7 +269,9 @@ export async function renderSalon(view) {
         services: (Array.isArray(card.services) ? card.services : []).map((s) => serviceName(lang, s)), ai: Boolean(card.madeWithAi),
       }
       const ai = card.madeWithAi && cardPhoto ? `<span id="ai" class="ai">${esc(t('card.ai'))}</span>` : ''
-      hero = `<div class="hero glow"><div class="cardbox${card.design === 0 ? ' own' : ''}"><div id="card" data-pic="card">${fallback ? `<img src="${esc(fallback)}" alt="${esc(name)}">` : letter}</div>${ai}</div>${watch}</div>`
+      // His own picture is shown as it is: his words, or the ready line he picked, go under it
+      const said = card.design === 0 && cardPhoto ? data.text?.trim() || (typeof data.line === 'string' && /^[A-Z]+$/.test(data.line) ? lineText(data.line, lang, data.services) : '') : ''
+      hero = `<div class="hero glow"><div class="cardbox${card.design === 0 ? ' own' : ''}"><div id="card" data-pic="card">${fallback ? `<img src="${esc(fallback)}" alt="${esc(name)}">` : letter}</div>${ai}</div>${said ? `<p class="said">${esc(said)}</p>` : ''}${watch}</div>`
       scripts = `\n<script type="application/json" id="card-data">${json(data)}</script><script type="module" src="/web/card.js?v=${V.card}"></script>`
     } else {
       hero = front

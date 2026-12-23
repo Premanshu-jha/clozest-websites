@@ -248,6 +248,15 @@ test('only on clozest.in: another address redirects there; a preview without the
   assert.equal((await visit(PAGE, { host: 'x.clozest.pages.dev', env: { SALON_WEB_PAGE_SECRET: '' } })).html, general)
 })
 
+test('his own picture: his words, or the ready line, under it in the page', async () => {
+  const own = (more) => ({ backend: [200, salon({ card: { design: 0, line: null, words: null, services: ['Haircut'], photoUrl: PHOTO('own'), madeWithAi: false, ...more } })] })
+  assert.ok((await visit(PAGE, own({ words: 'Come for Sankranti <3' }))).html.includes('<p class="said">Come for Sankranti &#60;3</p>'))
+  assert.ok((await visit(PAGE, own({ line: 'CHAIR' }))).html.includes('<p class="said">Your chair is waiting.</p>'))
+  assert.match((await visit(`${PAGE}?lang=te`, own({ line: 'CHAIR' }))).html, /<p class="said">[^<]*[\u0C00-\u0C7F]/)
+  for (const more of [{}, { line: 'nonsense' }, { words: 'x', design: 1 }, { words: 'x', photoUrl: null }])
+    assert.ok(!(await visit(PAGE, own(more))).html.includes('class="said"'), JSON.stringify(more))
+})
+
 test('everything is escaped; only our photo store and https links', async () => {
   const bad = '"><img src=x onerror=alert(1)></script><script>alert(2)</script>'
   const day = freeDay()

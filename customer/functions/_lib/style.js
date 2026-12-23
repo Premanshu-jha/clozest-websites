@@ -40,6 +40,7 @@ main{flex:1;display:flex;flex-direction:column;gap:16px;padding-bottom:20px}
 #card img,#card svg{width:100%;height:100%;object-fit:cover}
 .own #card img{height:auto}
 .ai{display:block;background:var(--bg);text-align:center;font-weight:700;font-size:16px;padding:4px 8px}
+.said{padding:0 24px;text-align:center;font-weight:600;white-space:pre-line}
 .front{align-self:stretch;height:240px;background:var(--rs)}.front img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .letter{display:flex;flex:none;align-items:center;justify-content:center;width:144px;height:144px;margin:24px 0;border-radius:50%;background:var(--rs);color:var(--lk);font-size:64px;font-weight:700}
 .head .letter{width:64px;height:64px;margin:0;border-radius:12px;font-size:28px}
