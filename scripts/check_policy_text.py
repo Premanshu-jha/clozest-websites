@@ -1,6 +1,9 @@
 """Checks that each site's privacy page carries the app's privacy policy word for word, in all six languages.
 
-Usage: python scripts/check_policy_text.py <apni-dukan-customer checkout> <apni-dukan-partner checkout>
+Usage: python scripts/check_policy_text.py <apni-dukan-customer checkout> <apni-dukan-partner checkout> [--fixes=<file>]
+
+--fixes takes the same translator's list as build_policy.mjs: where an app still has a text's "old" wording, the page
+must carry its "new" one.
 
 For every key of the app's src/i18n/<lang>/privacy.json, each piece of its text between {placeholders} must appear
 on the site's privacy.html (HTML tags removed, entities decoded; the whole page, all languages together, so a short
@@ -17,16 +20,20 @@ from pathlib import Path
 
 LANGS = ["en", "hi", "te", "ta", "kn", "mr"]
 # How the apps print policiesUpdated (toLocaleDateString(`${lang}-IN-u-nu-latn`, day numeric, month long, year)).
-MONTHS = {"en": "December", "hi": "दिसंबर", "te": "డిసెంబర్", "ta": "டிசம்பர்", "kn": "ಡಿಸೆಂಬರ್", "mr": "डिसेंबर"}
+MONTHS = {
+    "en": "January February March April May June July August September October November December".split(),
+    "hi": "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split(),
+    "te": "జనవరి ఫిబ్రవరి మార్చి ఏప్రిల్ మే జూన్ జులై ఆగస్టు సెప్టెంబర్ అక్టోబర్ నవంబర్ డిసెంబర్".split(),
+    "ta": "ஜனவரி பிப்ரவரி மார்ச் ஏப்ரல் மே ஜூன் ஜூலை ஆகஸ்ட் செப்டம்பர் அக்டோபர் நவம்பர் டிசம்பர்".split(),
+    "kn": "ಜನವರಿ ಫೆಬ್ರವರಿ ಮಾರ್ಚ್ ಏಪ್ರಿಲ್ ಮೇ ಜೂನ್ ಜುಲೈ ಆಗಸ್ಟ್ ಸೆಪ್ಟೆಂಬರ್ ಅಕ್ಟೋಬರ್ ನವೆಂಬರ್ ಡಿಸೆಂಬರ್".split(),
+    "mr": "जानेवारी फेब्रुवारी मार्च एप्रिल मे जून जुलै ऑगस्ट सप्टेंबर ऑक्टोबर नोव्हेंबर डिसेंबर".split(),
+}
 
 
 def date_text(lang, iso):
     y, m, d = iso.split("-")
-    if m != "12":
-        raise SystemExit(f"policiesUpdated {iso}: add the month's names to MONTHS first")
-    d = str(int(d))
-    return {"en": f"{d} {MONTHS[lang]} {y}", "hi": f"{d} {MONTHS[lang]} {y}", "kn": f"{MONTHS[lang]} {d}, {y}"}.get(
-        lang, f"{d} {MONTHS[lang]}, {y}")
+    month, d = MONTHS[lang][int(m) - 1], str(int(d))
+    return {"en": f"{d} {month} {y}", "hi": f"{d} {month} {y}", "kn": f"{month} {d}, {y}"}.get(lang, f"{d} {month}, {y}")
 
 
 def page_text(path):
@@ -35,8 +42,14 @@ def page_text(path):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
 
 
-def main(customer, partner):
+def main(customer, partner, *options):
     errors = []
+    fixes = {}
+    for option in options:
+        if not option.startswith("--fixes="):
+            raise SystemExit(f"Unknown option {option}")
+        for f in json.loads(Path(option[len("--fixes="):]).read_text(encoding="utf-8")):
+            fixes[f"{f['repo']}/{f['file']}:{f['key']}"] = f
     for site, app in (("customer", customer), ("partner", partner)):
         text = page_text(f"{site}/privacy.html")
         business = Path(app, "src/lib/business.ts").read_text(encoding="utf-8")
@@ -46,6 +59,9 @@ def main(customer, partner):
             for key, value in strings.items():
                 if not isinstance(value, str):
                     continue
+                fix = fixes.get(f"apni-dukan-{site}/src/i18n/{lang}/privacy.json:{key}")
+                if fix and value == fix["old"]:
+                    value = fix["new"]
                 for piece in re.split(r"\{[^}]+\}", value):
                     piece = re.sub(r"\s+", " ", piece).strip(" ,.:;")
                     if len(piece) >= 4 and piece not in text:
@@ -75,4 +91,4 @@ def main(customer, partner):
 
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:3]))
+    sys.exit(main(*sys.argv[1:]))
