@@ -13,10 +13,10 @@ const OPEN = `${PAGE}?service=${SERVICE}`
 const link = (r, find) => [...r.html.matchAll(/<a [^>]*href="([^"]*)"[^>]*>/g)].map((m) => m[1].replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))).find(find)
 const local = (href) => href.split('#')[0]
 
-test('the salon page: name, area, rating, one sentence, services, registration, one button', async () => {
+test('the salon page: name, area, rating, two lines, services, registration, one button', async () => {
   const r = await visit(PAGE)
   assert.equal(r.status, 200)
-  for (const s of ['Sri Lakshmi Hair Studio', 'Yapral, Secunderabad', '★ 4.6 (12)', "Men's Salon in Yapral. Haircut ₹200, Beard trim from ₹80. Open today till 8 PM.", '30 min', 'Tap a service to see its free times.', 'Business registration: Udyam', 'Something wrong on this page? Write to support@clozest.in', 'Get directions', 'Book in the Clozest app'])
+  for (const s of ['Sri Lakshmi Hair Studio', 'Yapral, Secunderabad', '★ 4.6 (12)', "★ 4.6 (12) · Men's Salon in Yapral", 'Open today till 8 PM.', '30 min', 'Tap a service to see its free times.', 'Business registration: Udyam', 'Something wrong on this page? Write to support@clozest.in', 'Get directions', 'Book in the Clozest app'])
     assert.ok(r.text.includes(s), s)
   assert.equal(r.html.match(/class="btn act" href="(?!")/g).length, 1)
 })
@@ -54,7 +54,7 @@ test('a row open: every free time of the day, by part of the day; today without 
   const r = await visit(OPEN, { backend: contract({ services: [haircut, ...NINE] }) })
   assert.deepEqual(r.asked.map((a) => new URL(a.url).search), ['', `?day=${later(0)}&service=${SERVICE}`])
   for (const s of ['Morning', 'Afternoon', 'Evening', '10:00 AM', '12:45 PM', '2:30 PM', '8:15 PM', 'Today, ', 'Book in the app to keep one.']) assert.ok(r.text.includes(s), s)
-  assert.equal([...r.html.matchAll(/<ul class="times">([\s\S]*?)<\/ul>/g)].map((m) => m[1]).join('').split('<li>').length - 1, 36)
+  assert.equal([...r.html.matchAll(/<ul class="times">([\s\S]*?)<\/ul>/g)].map((m) => m[1]).join('').split('<li ').length - 1, 36)
   assert.equal(r.html.match(/aria-expanded="true"/g).length, 1)
   assert.ok(href(r).includes(`?day=${later(0)}#Intent`))
   // The same row closes it
@@ -75,7 +75,7 @@ test('tap every service, then several days: each shows its own times, and closed
     assert.ok(open, s.name)
     const r = await visit(local(open), { backend })
     assert.ok(r.html.includes(`id="s-${s.id}" class="open"`) && r.html.includes('class="times"'), s.name)
-    assert.ok(r.text.includes('Crossed out: closed') && r.text.includes('Dot: full'))
+    assert.ok(r.html.includes('<em>Closed</em>') && r.html.includes('<em>Full</em>'))
     assert.equal(r.html.match(/class="day shutday"/g).length, 1)
     for (const n of [2, 5, 13]) {
       const its = link(r, (h) => h.includes(`day=${later(n)}`) && h.includes(`service=${s.id}`))
@@ -137,7 +137,7 @@ test("the link's day, salon-wide: past, closed, too far", async () => {
 test('iPhone: says Android only, no Play link, directions as the main button; never a phone number', async () => {
   const r = await visit(PAGE, { ua: IPHONE, backend: [200, salon({ phone: '9000000000' })] })
   assert.ok(!r.html.includes('play.google.com') && !r.html.includes('intent://'))
-  assert.ok(r.text.includes('only on Android for now'))
+  assert.ok(r.text.includes('Android phones for now'))
   assert.ok(href(r).startsWith('https://www.google.com/maps/'))
   assert.ok(!r.html.includes('tel:') && !r.html.includes('9000000000'))
 })
@@ -149,11 +149,11 @@ test('app not on Google Play yet: no Play link', async () => {
 
 test('a Start salon (bare: no card, photos, video), a new salon, no front photo', async () => {
   const r = await visit(PAGE, { backend: [200, salon({ rating: { average: 0, count: 0 }, frontPhotoUrl: null, insidePhotoUrls: [], previewPhotoUrl: null, category: 'OTHER', mapLink: null })] })
-  assert.ok(r.html.includes('class="letter"'))
-  assert.ok(r.html.includes('class="chip new">New<'))
+  assert.ok(r.html.includes('class="hero plain"') && r.html.includes('class="front"'), 'the drawn shop front')
+  assert.ok(r.text.includes('New on Clozest · Salon in Yapral'))
   assert.ok(r.html.includes('og:image" content="https://clozest.in/web/share.png"'))
   const fresh = await visit(PAGE, { backend: [200, salon({ rating: { average: 5, count: 2, fewerThan5: true } })] })
-  assert.ok(fresh.text.includes('New') && !fresh.text.includes('★'))
+  assert.ok(fresh.text.includes('New on Clozest') && !fresh.text.includes('★'))
 })
 
 test('with a card and a video link; an AI picture is marked and never the preview', async () => {
@@ -323,11 +323,18 @@ test('paused, or no hours given: rows are not tappable and no times are asked fo
 test('a long list is grouped; photos, address, hours, praise and holidays are on the page', async () => {
   const inside = [1, 2, 3, 4, 5, 6].map((n) => PHOTO(`in${n}`))
   const r = await visit(PAGE, { backend: contract({ insidePhotoUrls: inside, brand: { name: 'Sample Salons', branchName: 'Yapral', branches: 3 } }, { closed: [2] }) })
-  for (const s of ['Hair', 'Beard and shave', 'Face, skin and body', 'Hands and feet', 'Make-up and mehendi', '7 photos', 'Inside the salon', 'Shop 4, Sample Road', 'Page by Clozest', 'Yapral, Secunderabad 500087', 'Opening hours', 'Monday', '10 AM – 9 PM', 'Closed · ', 'What customers praise', 'Clean (9)', 'Sample Salons · Yapral · 3 branches'])
+  for (const s of ['Hair', 'Beard and shave', 'Face, skin and body', 'Hands and feet', 'Make-up and mehendi', 'Inside the salon', 'Shop 4, Sample Road', 'Page by Clozest', 'Yapral, Secunderabad 500087', 'Opening hours', 'Monday', '10 AM – 9 PM', 'Closed · ', 'What customers praise', 'Clean (9)', 'Sample Salons · Yapral · 3 branches'])
     assert.ok(r.text.includes(s), s)
   assert.ok(!r.text.includes('Neighbourhood'), 'no level: it says little to a stranger')
   assert.equal(r.text.split("Men's Salon").length - 1, 1, 'the kind is said once')
   assert.equal(r.html.match(/class="view" id="v\d"/g).length, 7)
+  // One picture at the top (the front), and the six others under "Inside the salon"
+  assert.equal(r.html.match(/class="topphoto"/g).length, 1)
+  assert.ok(!r.html.includes('class="gal"'))
+  assert.equal(/<section class="inside"[\s\S]*?<\/section>/.exec(r.html)[0].match(/<li /g).length, 6)
+  const none = await visit(PAGE, { backend: contract({ frontPhotoUrl: null, insidePhotoUrls: inside }) })
+  assert.ok(/class="topphoto" href="#v1"><img src="[^"]*in1/.test(none.html), 'no front photo: the first inside one')
+  assert.equal(/<section class="inside"[\s\S]*?<\/section>/.exec(none.html)[0].match(/<li /g).length, 5)
 })
 
 test('only on clozest.in: another address redirects there; a preview without the secret shows the general page', async () => {
@@ -461,7 +468,7 @@ test('the card comes after the services on a phone, on a link with a day too', a
   const card = { design: 1, photoUrl: PHOTO('card'), services: [] }
   for (const path of [PAGE, `${PAGE}?day=${later(1)}`, OPEN]) {
     const r = await visit(path, { backend: contract({ card }) })
-    assert.ok(r.html.includes('class="mycard"') && r.html.includes('.what{order:1}.mycard{order:2}'), path)
+    assert.ok(r.html.includes('class="mycard"') && r.html.includes('.what{order:1}') && r.html.includes('.mycard{order:6}'), path)
   }
 })
 
@@ -592,7 +599,7 @@ test('with only a few times: no parts of the day, and the page says there may be
       const r = await visit(`/salons/${ID}?service=${s.id}&day=${later(1)}`, { backend: held(starts) })
       assert.match(r.text, /Some of the free times\. There may be more\./, s.name)
       assert.ok(!r.html.includes('<h4>'), s.name)
-      assert.equal(/<ul class="times">([\s\S]*?)<\/ul>/.exec(r.html)[1].split('<li>').length - 1, 3, s.name)
+      assert.equal(/<ul class="times">([\s\S]*?)<\/ul>/.exec(r.html)[1].split('<li ').length - 1, 3, s.name)
     }
   }
   const all = await visit(`/salons/${ID}?service=${serviceId(1)}&day=${later(1)}`, { backend: contract() })
@@ -614,39 +621,64 @@ test('closed with the closed days unknown: no later day is named', async () => {
 
 test('the bar says walk in only as far as the salon is known to be open', async () => {
   const states = [
-    [{ openNow: true, openUntil: '20:00', opensAt: null, closedToday: false }, 'Just walk in.'],
-    [{ openNow: false, openUntil: null, opensAt: null, closedToday: false }, 'Walk in when the salon is open.'],
-    [{ openNow: false, openUntil: null, opensAt: null, closedToday: true }, 'Walk in when the salon is open.'],
-    [{ openNow: null, openUntil: null, opensAt: null, closedToday: false }, 'Visit the salon.'],
+    [{ openNow: true, openUntil: '20:00', opensAt: null, closedToday: false }, /^Open now\. Just walk in\./],
+    [{ openNow: false, openUntil: null, opensAt: '10:00', closedToday: false }, /^Closed now\. Opens today at 10/],
+    [{ openNow: null, openUntil: null, opensAt: null, closedToday: false }, /^Walk in when the salon is open\./],
   ]
   for (const [hours, says] of states) {
     for (const ua of [ANDROID, IPHONE]) {
       const r = await visit(PAGE, { backend: [200, salon({ hours })], ua, env: { SALON_WEB_PAGE_PLAY_LISTED: '' } })
       const bar = /<div class="bar[^"]*">([\s\S]*?)<\/div>/.exec(r.html)[1]
-      assert.ok(bar.includes(says), `${says} ${ua === IPHONE ? 'iPhone' : 'Android'}`)
-      assert.equal(bar.includes('Just walk in'), says === 'Just walk in.')
+      const note = /<p class="small">([^<]*)<\/p>/.exec(bar)[1].replaceAll('\u00a0', ' ')
+      assert.match(note, says, ua === IPHONE ? 'iPhone' : 'Android')
+      assert.ok(!bar.includes('book online'))
     }
   }
 })
 
-test('until the app is on Google Play the page leads to it, in the home page words; not on an iPhone, not once listed', async () => {
+test('until the app is on Google Play a card near the end leads to it; on an iPhone no link; none once listed', async () => {
   const home = await readFile(new URL('../customer/index.html', import.meta.url), 'utf8')
   assert.ok(home.includes('id="get"'), 'the link has somewhere to go')
   const all = JSON.parse(/^const T=(\{.*\});$/m.exec(home)[1])
   const soon = { env: { SALON_WEB_PAGE_PLAY_LISTED: '' }, backend: contract() }
   for (const lang of ['en', 'hi', 'te', 'ta', 'kn', 'mr']) {
     const r = await visit(`${PAGE}?lang=${lang}`, soon)
-    const lines = [...r.html.matchAll(/<p class="getapp"><a href="\/#get">([^<]*)<\/a> <span>([^<]*)<\/span><\/p>/g)]
-    assert.equal(lines.length, 1, `${lang}: once`)
-    const want = lang === 'en' ? ['Download the app', 'Coming soon on Google Play'] : [all[lang].heroDl, all[lang].soon1]
-    assert.deepEqual(lines[0].slice(1).map((x) => x.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))), want, lang)
+    const cards = [...r.html.matchAll(/<a class="appcard" href="\/#get">[\s\S]*?<small>([^<]*)<\/small>/g)]
+    assert.equal(cards.length, 1, `${lang}: once`)
+    assert.equal(cards[0][1].replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)), lang === 'en' ? 'Coming soon on Google Play' : all[lang].soon1, lang)
+    assert.ok(r.html.indexOf('class="appcard"') > r.html.indexOf('<section class="services"'), 'after the services')
   }
-  const bar = /<div class="bar[^"]*">([\s\S]*?)<\/div>/.exec((await visit(`${PAGE}?lang=en`, soon)).html)[1]
-  assert.ok(!bar.includes('getapp'), 'the pinned bar stays as short as it was')
-  assert.match(bar, /class="btn act"/)
-  assert.ok(bar.includes('Just walk in.'))
-  for (const [ua, listed] of [[IPHONE, ''], [ANDROID, 'true'], [IPHONE, 'true']]) {
-    const r = await visit(`${PAGE}?lang=en`, { ...soon, ua, env: { SALON_WEB_PAGE_PLAY_LISTED: listed } })
-    assert.ok(!r.html.includes('class="getapp"'), `${ua === IPHONE ? 'iPhone' : 'Android'} listed=${listed}`)
+  const iphone = await visit(PAGE, { ...soon, ua: IPHONE })
+  assert.ok(iphone.html.includes('<p class="appcard">') && !iphone.html.includes('href="/#get"') && !iphone.text.includes('Google Play'))
+  for (const ua of [ANDROID, IPHONE]) {
+    const r = await visit(PAGE, { ...soon, ua, env: { SALON_WEB_PAGE_PLAY_LISTED: 'true' } })
+    assert.equal(r.html.includes('class="appcard"'), ua === IPHONE)
   }
+})
+
+test('share: a plain link to WhatsApp with the name and this page; a shared link says two prices and the area', async () => {
+  const r = await visit(`${PAGE}?day=${later(1)}`, { backend: withDay() })
+  const wa = link(r, (h) => h.startsWith('https://wa.me/?text='))
+  assert.equal(decodeURIComponent(wa.split('text=')[1]), `Sri Lakshmi Hair Studio. https://clozest.in${PAGE}?day=${later(1)}`)
+  assert.ok(r.html.includes('og:description" content="Haircut ₹200 · Beard trim from ₹80 · Yapral"'))
+})
+
+test('nothing to stand beside the list: two columns from six services, and no group is split', async () => {
+  const bare = { address: null, praise: null, card: null, link: null }
+  const two = await visit(PAGE, { backend: contract({ ...bare, services: [haircut, ...NINE] }) })
+  assert.ok(two.html.includes('class="salon solo"') && /<div class="cols( one)?">/.test(two.html))
+  assert.equal(two.html.match(/<li id="s-/g).length, NINE.length + 1)
+  const headings = [...two.html.matchAll(/<h3>[^<]*<\/h3>/g)].map((m) => m[0])
+  assert.equal(new Set(headings).size, headings.length)
+  const few = await visit(PAGE, { backend: contract({ ...bare, services: NINE.slice(0, 5) }) })
+  assert.ok(!few.html.includes('class="cols'))
+})
+
+test('the top photo is not shown a second time under "From the salon" unless a video goes with it', async () => {
+  const card = { design: 1, photoUrl: PHOTO('front'), services: [] }
+  const about = { frontPhotoUrl: PHOTO('front'), card, link: null }
+  assert.ok(!(await visit(PAGE, { backend: [200, salon(about)] })).html.includes('class="mycard"'))
+  const video = { site: 'YOUTUBE', page: 'VIDEO', url: 'https://youtu.be/x' }
+  assert.ok((await visit(PAGE, { backend: [200, salon({ ...about, link: video })] })).html.includes('class="mycard"'))
+  assert.ok((await visit(PAGE, { backend: [200, salon({ ...about, card: { ...card, photoUrl: PHOTO('other') } })] })).html.includes('class="mycard"'))
 })
