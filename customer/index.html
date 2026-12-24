@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A walk-in's WhatsApp message links clozest.in/?from=<the salon's link code>, as in /s/<code>: go there before anything is
+     drawn or fetched. Only ever to our own /s/. Digits only (older messages: the shop's number) stay on this page. -->
+<script data-cfasync="false" id="walkin-link">{const p=new URLSearchParams(location.search),c=(p.get('from')||'').toLowerCase();
+if(/^[2-9a-km-np-z]{7}$/.test(c)&&/[a-z]/.test(c)){p.delete('from');try{const l=localStorage.getItem('clozest.lang');if(!p.get('lang')&&/^(en|hi|te|ta|kn|mr)$/.test(l))p.set('lang',l)}catch{}
+document.documentElement.style.cssText='background:#0a1f44;visibility:hidden';location.replace('/s/'+c+(String(p)?'?'+p:''))}}</script>
 <title>Clozest: see free times at salons near you and book one</title>
 <meta name="description" content="See the salons within 2 km of you, how busy they are today, their prices and offers. Book a time and show your code at the salon. Free for customers.">
 <meta property="og:title" content="Clozest: see free times at salons near you and book one">
