@@ -115,7 +115,7 @@ span.ic:empty{background:var(--rs)}
 .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.9em,1fr));gap:0 2px;text-align:center;font-size:16px;font-weight:600}
 .times li{line-height:36px}.times i{font-style:normal;font-size:12px;font-weight:400;color:var(--mu)}
 .times small{display:block;margin-top:-6px;padding-bottom:4px;line-height:1.3;color:var(--mu);font-weight:400;font-size:13px}
-.times.old{opacity:.55}.fresh{display:flex;align-items:center;min-height:44px;color:var(--mu)}.fresh button{min-height:44px;width:100%;padding:0;border:0;background:none;color:var(--wn);font:inherit;font-size:13px;line-height:1.3;font-weight:600;text-align:left;cursor:pointer}
+.times.old{opacity:.55}.fresh{display:flex;align-items:center;min-height:44px;color:var(--mu)}.fresh button{min-height:44px;width:100%;padding:0;border:0;background:none;color:var(--wn);font:inherit;font-size:13px;line-height:1.3;font-weight:600;text-align:left;cursor:pointer;margin:-4px 0}
 .times li.taken{color:var(--mu);font-weight:400;text-decoration:line-through}
 .next{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);font-weight:600;text-decoration:none;padding:6px 12px;text-align:center}
 .inside ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
