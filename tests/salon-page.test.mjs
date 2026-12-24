@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { ID, IPHONE, NINE, PHOTO, SERVICE, contract, freeDay, haircut, isGeneral, later, memoryCache, offer, salon, serviceId, visit } from './fake.mjs'
+import { ANDROID, ID, IPHONE, NINE, PHOTO, SERVICE, contract, freeDay, haircut, isGeneral, later, memoryCache, offer, salon, serviceId, visit } from './fake.mjs'
 
 const PAGE = `/salons/${ID}`
 const general = await readFile(new URL('../customer/404.html', import.meta.url), 'utf8')
@@ -610,4 +610,21 @@ test('closed with the closed days unknown: no later day is named', async () => {
   const soon = await visit(`/salons/${ID}`, { backend: held(null, { hours: { ...shut.hours, opensAt: '10:00' } }) })
   assert.match(soon.text, /10/)
   assert.match(soon.html, /class="later">[^<]*10/)
+})
+
+test('the bar says walk in only as far as the salon is known to be open', async () => {
+  const states = [
+    [{ openNow: true, openUntil: '20:00', opensAt: null, closedToday: false }, 'Just walk in.'],
+    [{ openNow: false, openUntil: null, opensAt: null, closedToday: false }, 'Walk in when the salon is open.'],
+    [{ openNow: false, openUntil: null, opensAt: null, closedToday: true }, 'Walk in when the salon is open.'],
+    [{ openNow: null, openUntil: null, opensAt: null, closedToday: false }, 'Visit the salon.'],
+  ]
+  for (const [hours, says] of states) {
+    for (const ua of [ANDROID, IPHONE]) {
+      const r = await visit(PAGE, { backend: [200, salon({ hours })], ua, env: { SALON_WEB_PAGE_PLAY_LISTED: '' } })
+      const bar = /<div class="bar[^"]*">([\s\S]*?)<\/div>/.exec(r.html)[1]
+      assert.ok(bar.includes(says), `${says} ${ua === IPHONE ? 'iPhone' : 'Android'}`)
+      assert.equal(bar.includes('Just walk in'), says === 'Just walk in.')
+    }
+  }
 })

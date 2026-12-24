@@ -429,7 +429,9 @@ export async function renderSalon(view) {
   const booking = kind === 'android' && !paused
   const directions = map ? `<a class="btn second" href="${esc(map)}" rel="noreferrer">${PIN} ${esc(t('bookings.getDirections'))}</a>` : ''
   // A pause is said once, above the services: no line about booking beside it
-  const barNote = booking || paused ? '' : t(kind === 'iphone' ? 'barIphone' : 'barSoon')
+  // "Walk in" only as far as we know the salon is open
+  const walk = !open ? 'Any' : d.hours.openNow ? '' : 'Shut'
+  const barNote = booking || paused ? '' : t(`${kind === 'iphone' ? 'barIphone' : 'barSoon'}${walk}`)
   // Orange where it is the only thing to do
   const topSide = `${booking ? directions : directions.replace('btn second', 'btn act')}${barNote ? `<p class="small">${esc(barNote)}</p>` : ''}`
   const own = cardHtml || watch ? `<section class="mycard" aria-label="${esc(t('fromSalon'))}">${cardHtml}${watch}</section>` : ''
