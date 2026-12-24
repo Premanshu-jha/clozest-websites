@@ -512,13 +512,13 @@ test('every link and control on the page does something', async () => {
   const backend = contract({ card, link, insidePhotoUrls: inside }, { closed: [1], full: [3] })
   for (const path of [PAGE, OPEN.replace(SERVICE, serviceId(1)), `${PAGE}?day=${later(3)}&service=${serviceId(2)}`, `${PAGE}?day=${later(1)}`]) {
     const r = await visit(path, { backend })
-    const body = r.html.replace(/<template[\s\S]*?<\/template>/, '')
+    const body = r.html.replace(/<template[\s\S]*?<\/template>/g, '')
     assert.ok(!/<button|<input|<select|<form/.test(body), 'no control that needs a script')
     const ids = new Set([...body.matchAll(/ id="([^"]*)"/g)].map((m) => m[1]))
     const hrefs = [...body.matchAll(/<a [^>]*?href="([^"]*)"/g)].map((m) => m[1].replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)))
     assert.equal(hrefs.length, body.match(/<a /g).length, 'every link has an address')
     for (const href of new Set(hrefs)) {
-      if (/^(https:|mailto:|intent:)/.test(href) || href === '/') continue
+      if (/^(https:|mailto:|intent:)/.test(href) || href === '/' || href === '/#get') continue
       if (href.startsWith('#')) assert.ok(ids.has(href.slice(1)), `${path}: ${href}`)
       else {
         const next = await visit(local(href), { backend })
@@ -626,5 +626,27 @@ test('the bar says walk in only as far as the salon is known to be open', async 
       assert.ok(bar.includes(says), `${says} ${ua === IPHONE ? 'iPhone' : 'Android'}`)
       assert.equal(bar.includes('Just walk in'), says === 'Just walk in.')
     }
+  }
+})
+
+test('until the app is on Google Play the page leads to it, in the home page words; not on an iPhone, not once listed', async () => {
+  const home = await readFile(new URL('../customer/index.html', import.meta.url), 'utf8')
+  assert.ok(home.includes('id="get"'), 'the link has somewhere to go')
+  const all = JSON.parse(/^const T=(\{.*\});$/m.exec(home)[1])
+  const soon = { env: { SALON_WEB_PAGE_PLAY_LISTED: '' }, backend: contract() }
+  for (const lang of ['en', 'hi', 'te', 'ta', 'kn', 'mr']) {
+    const r = await visit(`${PAGE}?lang=${lang}`, soon)
+    const lines = [...r.html.matchAll(/<p class="getapp"><a href="\/#get">([^<]*)<\/a> <span>([^<]*)<\/span><\/p>/g)]
+    assert.equal(lines.length, 1, `${lang}: once`)
+    const want = lang === 'en' ? ['Download the app', 'Coming soon on Google Play'] : [all[lang].heroDl, all[lang].soon1]
+    assert.deepEqual(lines[0].slice(1).map((x) => x.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))), want, lang)
+  }
+  const bar = /<div class="bar[^"]*">([\s\S]*?)<\/div>/.exec((await visit(`${PAGE}?lang=en`, soon)).html)[1]
+  assert.ok(!bar.includes('getapp'), 'the pinned bar stays as short as it was')
+  assert.match(bar, /class="btn act"/)
+  assert.ok(bar.includes('Just walk in.'))
+  for (const [ua, listed] of [[IPHONE, ''], [ANDROID, 'true'], [IPHONE, 'true']]) {
+    const r = await visit(`${PAGE}?lang=en`, { ...soon, ua, env: { SALON_WEB_PAGE_PLAY_LISTED: listed } })
+    assert.ok(!r.html.includes('class="getapp"'), `${ua === IPHONE ? 'iPhone' : 'Android'} listed=${listed}`)
   }
 })

@@ -112,7 +112,7 @@ async function hash(text) {
 
 async function doc(view, { title, head = '', body, scripts = '' }) {
   const css = CSS(view.lang)
-  const csp = `default-src 'none'; script-src 'self'; style-src 'sha256-${await hash(css)}'; img-src 'self' https://photos.clozest.in data:; font-src 'self'; connect-src https://photos.clozest.in; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
+  const csp = `default-src 'none'; script-src 'self'; style-src 'sha256-${await hash(css)}'; img-src 'self' https://photos.clozest.in data:; font-src 'self'; connect-src 'self' https://photos.clozest.in; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
   const t = words(view.lang)
   const html = `<!DOCTYPE html>
 <html lang="${view.lang}">
@@ -213,7 +213,7 @@ function grouped(services) {
 function servicesPart(view, t, today, now) {
   const d = view.data
   const { lang } = view
-  const part = (body) => `<section class="services" id="services"><h2>${esc(t('salon.services'))}</h2>${body}</section>`
+  const part = (body, more = '') => `<section class="services" id="services"${more}><h2>${esc(t('salon.services'))}</h2>${body}</section>`
   if (!d.services.length) return part(`<p class="hint">${esc(t('salon.noServices'))}</p>`)
   const tap = canTap(d, now)
   const row = (s) => {
@@ -235,7 +235,10 @@ function servicesPart(view, t, today, now) {
   const lists = grouped(d.services)
     .map(([key, of]) => `${key ? `<h3>${esc(t(key))}</h3>` : ''}<ul class="list">${of.map(row).join('')}</ul>`)
     .join('')
-  return part(line + lists)
+  if (!tap) return part(line + lists)
+  // For page.js, which opens a row in place: its words, what it says when the times don't come, and where it announces them
+  const script = `<template id="oops"><div class="when"><p class="warn">${esc(t('timesFailed'))}</p><a class="next" href="">${esc(t('common.retry'))}</a></div></template><p class="vh" id="said" role="status"></p>`
+  return part(line + lists + script, ` data-see="${esc(t('seeTimes'))}" data-hide="${esc(t('hideTimes'))}"`)
 }
 
 /** What the link's day means, said under the name. */
@@ -432,10 +435,13 @@ export async function renderSalon(view) {
   // "Walk in" only as far as we know the salon is open
   const walk = !open ? 'Any' : d.hours.openNow ? '' : 'Shut'
   const barNote = booking || paused ? '' : t(`${kind === 'iphone' ? 'barIphone' : 'barSoon'}${walk}`)
+  // Until the app is on Google Play: the way to it, as the home page says it, under the salon's sentence (not in the
+  // pinned bar, which would grow too tall). Not on an iPhone: those words are Google's
+  const getApp = kind === 'soon' ? `<p class="getapp"><a href="/#get">${esc(t('home.download'))}</a> <span>${esc(t('home.soon'))}</span></p>` : ''
   // Orange where it is the only thing to do
   const topSide = `${booking ? directions : directions.replace('btn second', 'btn act')}${barNote ? `<p class="small">${esc(barNote)}</p>` : ''}`
   const own = cardHtml || watch ? `<section class="mycard" aria-label="${esc(t('fromSalon'))}">${cardHtml}${watch}</section>` : ''
-  const intro = `<div class="intro">${dayLine(view, t, today, now)}${chips}${lead(view, t, open, category, today, now)}${topSide ? `<div class="widedir">${topSide}</div>` : ''}</div>`
+  const intro = `<div class="intro">${dayLine(view, t, today, now)}${chips}${lead(view, t, open, category, today, now)}${topSide ? `<div class="widedir">${topSide}</div>` : ''}${getApp}</div>`
 
   /* the rest of the salon's own page */
   const part = (cls, title, body, id = '') => `<section class="${cls}"${id ? ` id="${id}"` : ''}><h2>${esc(title)}</h2>${body}</section>`
