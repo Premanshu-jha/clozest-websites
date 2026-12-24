@@ -1,0 +1,11 @@
+{
+  "name": "salon-page-tests",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  },
+  "scripts": {
+    "test": "node --test '*.test.mjs'"
+  }
+}
