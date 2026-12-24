@@ -39,8 +39,9 @@ change a policy in the app first, then here, word for word.
 ## The salon page (a shared salon link)
 
 `clozest.in/salons/<id>` and `clozest.in/s/<code>` are made by a Pages Function (`customer/functions`): the salon's
-name, photos or card, services and, for a day's link, up to three free times. For anything that goes wrong it serves
-the general page (`404.html`).
+name, all approved photos and card, services with every free time of a day for the one tapped, address, hours and
+what customers praise. It works without JavaScript. For anything that goes wrong it serves the general page
+(`404.html`).
 
 - **A limit per visitor, set on the `clozest.in` zone at go-live** (Security rules, rate limiting; the free plan has one
   rule and none is set yet): when the URI path starts with `/s/` or `/salons/`, more than 50 requests in 10 seconds from
