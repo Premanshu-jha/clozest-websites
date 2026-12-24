@@ -19,7 +19,8 @@ const fontUrl = {
   name: 'font-url',
   setup(b) {
     b.onResolve({ filter: /\?url$/ }, (a) => ({ path: join(a.resolveDir, a.path.replace(/\?url$/, '')) }))
-    b.onResolve({ filter: /^react\/jsx-runtime$/ }, () => ({ path: join(root, 'web-src/svg-jsx.js') }))
+    b.onResolve({ filter: /^react(\/jsx-runtime)?$/ }, () => ({ path: join(root, 'web-src/svg-jsx.js') }))
+    b.onResolve({ filter: /^\.\.\/lib\/serviceIcons$/ }, () => ({ path: join(root, 'web-src/serviceIcons.ts') }))
   },
 }
 await build({

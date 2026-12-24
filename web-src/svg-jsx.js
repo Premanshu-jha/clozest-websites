@@ -21,4 +21,5 @@ export function jsx(type, props) {
   return new Svg(`${out}>${child(props.children)}</${type}>`)
 }
 export const jsxs = jsx
+export const createElement = (type, props, ...children) => jsx(type, { ...props, children })
 export const toText = child
