@@ -70,10 +70,6 @@ export const WORDS = {
   "ratings.tagFriendly": "Friendly",
   "ratings.tagSkilled": "Skilled",
   "ratings.tagGoodValue": "Good value",
-  "level.local": "Neighbourhood",
-  "level.premium": "Premium",
-  "level.city": "City Brand",
-  "level.big": "Big Brand",
   "service.haircut": "Haircut",
   "service.beardTrim": "Beard trim",
   "service.haircutAndBeard": "Haircut and beard",
@@ -161,7 +157,8 @@ export const WORDS = {
   "gSkin": "Face, skin and body",
   "gHands": "Hands and feet",
   "gMakeup": "Make-up and mehendi",
-  "gMore": "More services"
+  "gMore": "More services",
+  "pageBy": "Page by {brand}"
  },
  "hi": {
   "misc.midnight": "आधी रात",
@@ -233,10 +230,6 @@ export const WORDS = {
   "ratings.tagFriendly": "अच्छा बर्ताव",
   "ratings.tagSkilled": "हुनरमंद",
   "ratings.tagGoodValue": "पैसा वसूल",
-  "level.local": "पड़ोस का सैलून",
-  "level.premium": "प्रीमियम",
-  "level.city": "सिटी ब्रांड",
-  "level.big": "बड़ा ब्रांड",
   "service.haircut": "हेयरकट",
   "service.beardTrim": "बियर्ड ट्रिम",
   "service.haircutAndBeard": "हेयरकट और बियर्ड",
@@ -324,7 +317,8 @@ export const WORDS = {
   "gSkin": "चेहरा, त्वचा और शरीर",
   "gHands": "हाथ और पैर",
   "gMakeup": "मेकअप और मेहंदी",
-  "gMore": "और सर्विस"
+  "gMore": "और सर्विस",
+  "pageBy": "{brand} का बनाया पेज"
  },
  "te": {
   "misc.midnight": "అర్ధరాత్రి",
@@ -396,10 +390,6 @@ export const WORDS = {
   "ratings.tagFriendly": "మర్యాదగా మాట్లాడారు",
   "ratings.tagSkilled": "పని బాగా వచ్చు",
   "ratings.tagGoodValue": "డబ్బుకు తగ్గ సర్వీస్",
-  "level.local": "ఏరియా సెలూన్",
-  "level.premium": "ప్రీమియం",
-  "level.city": "సిటీ బ్రాండ్",
-  "level.big": "పెద్ద బ్రాండ్",
   "service.haircut": "హెయిర్‌కట్",
   "service.beardTrim": "బియర్డ్ ట్రిమ్",
   "service.haircutAndBeard": "హెయిర్‌కట్ మరియు బియర్డ్",
@@ -487,7 +477,8 @@ export const WORDS = {
   "gSkin": "ముఖం, చర్మం, శరీరం",
   "gHands": "చేతులు, పాదాలు",
   "gMakeup": "మేకప్, మెహందీ",
-  "gMore": "మరిన్ని సర్వీస్‌లు"
+  "gMore": "మరిన్ని సర్వీస్‌లు",
+  "pageBy": "{brand} రూపొందించిన పేజీ"
  },
  "ta": {
   "misc.midnight": "நள்ளிரவு",
@@ -559,10 +550,6 @@ export const WORDS = {
   "ratings.tagFriendly": "அன்பாகப் பழகினார்",
   "ratings.tagSkilled": "திறமையான வேலை",
   "ratings.tagGoodValue": "விலைக்கு ஏற்றது",
-  "level.local": "ஏரியா சலூன்",
-  "level.premium": "பிரீமியம்",
-  "level.city": "சிட்டி பிராண்ட்",
-  "level.big": "பெரிய பிராண்ட்",
   "service.haircut": "ஹேர்கட்",
   "service.beardTrim": "பியர்ட் ட்ரிம்",
   "service.haircutAndBeard": "ஹேர்கட் மற்றும் பியர்ட்",
@@ -650,7 +637,8 @@ export const WORDS = {
   "gSkin": "முகம், சருமம், உடல்",
   "gHands": "கைகள், கால்கள்",
   "gMakeup": "மேக்கப், மெஹந்தி",
-  "gMore": "மேலும் சர்வீஸ்கள்"
+  "gMore": "மேலும் சர்வீஸ்கள்",
+  "pageBy": "{brand} உருவாக்கிய பக்கம்"
  },
  "kn": {
   "misc.midnight": "ಮಧ್ಯರಾತ್ರಿ",
@@ -722,10 +710,6 @@ export const WORDS = {
   "ratings.tagFriendly": "ಸ್ನೇಹದಿಂದ ಮಾತಾಡುತ್ತಾರೆ",
   "ratings.tagSkilled": "ಕೆಲಸ ಚೆನ್ನಾಗಿದೆ",
   "ratings.tagGoodValue": "ಕೊಟ್ಟ ಹಣಕ್ಕೆ ತಕ್ಕದ್ದು",
-  "level.local": "ಏರಿಯಾ ಸಲೂನ್",
-  "level.premium": "ಪ್ರೀಮಿಯಂ",
-  "level.city": "ಸಿಟಿ ಬ್ರ್ಯಾಂಡ್",
-  "level.big": "ದೊಡ್ಡ ಬ್ರ್ಯಾಂಡ್",
   "service.haircut": "ಹೇರ್‌ಕಟ್",
   "service.beardTrim": "ಬಿಯರ್ಡ್ ಟ್ರಿಮ್",
   "service.haircutAndBeard": "ಹೇರ್‌ಕಟ್ ಮತ್ತು ಬಿಯರ್ಡ್",
@@ -813,7 +797,8 @@ export const WORDS = {
   "gSkin": "ಮುಖ, ಚರ್ಮ ಮತ್ತು ದೇಹ",
   "gHands": "ಕೈ ಮತ್ತು ಕಾಲು",
   "gMakeup": "ಮೇಕಪ್ ಮತ್ತು ಮೆಹಂದಿ",
-  "gMore": "ಇನ್ನಷ್ಟು ಸೇವೆಗಳು"
+  "gMore": "ಇನ್ನಷ್ಟು ಸೇವೆಗಳು",
+  "pageBy": "{brand} ರಚಿಸಿದ ಪುಟ"
  },
  "mr": {
   "misc.midnight": "रात्री 12",
@@ -885,10 +870,6 @@ export const WORDS = {
   "ratings.tagFriendly": "चांगली वागणूक",
   "ratings.tagSkilled": "कामात हुशार",
   "ratings.tagGoodValue": "पैसे वसूल",
-  "level.local": "एरियातले सलून",
-  "level.premium": "प्रीमियम",
-  "level.city": "सिटी ब्रँड",
-  "level.big": "मोठा ब्रँड",
   "service.haircut": "हेअरकट",
   "service.beardTrim": "बिअर्ड ट्रिम",
   "service.haircutAndBeard": "हेअरकट आणि बिअर्ड",
@@ -976,6 +957,7 @@ export const WORDS = {
   "gSkin": "चेहरा, त्वचा आणि शरीर",
   "gHands": "हात आणि पाय",
   "gMakeup": "मेकअप आणि मेहंदी",
-  "gMore": "आणखी सर्व्हिसेस"
+  "gMore": "आणखी सर्व्हिसेस",
+  "pageBy": "{brand} ने बनवलेले पान"
  }
 }

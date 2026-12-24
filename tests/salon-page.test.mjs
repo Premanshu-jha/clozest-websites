@@ -260,7 +260,7 @@ test('registration: not shown until the owner has answered; then any answer', as
     const r = await visit(PAGE, { backend: [200, salon({ registration: { paper } })] })
     assert.ok(!/registration|trade licence/i.test(r.text), String(paper))
   }
-  assert.ok((await visit(PAGE, { backend: [200, salon({ registration: { paper: 'NONE_GIVEN' } })] })).html.match(/class="reg"/g).length === 3)
+  assert.ok((await visit(PAGE, { backend: [200, salon({ registration: { paper: 'NONE_GIVEN' } })] })).html.match(/class="reg"/g).length === 2)
 })
 
 test('registration: the kind only, never the number', async () => {
@@ -324,8 +324,10 @@ test('paused, or no hours given: rows are not tappable and no times are asked fo
 test('a long list is grouped; photos, address, hours, praise and holidays are on the page', async () => {
   const inside = [1, 2, 3, 4, 5, 6].map((n) => PHOTO(`in${n}`))
   const r = await visit(PAGE, { backend: contract({ insidePhotoUrls: inside, brand: { name: 'Sample Salons', branchName: 'Yapral', branches: 3 } }, { closed: [2] }) })
-  for (const s of ['Hair', 'Beard and shave', 'Face, skin and body', 'Hands and feet', 'Make-up and mehendi', '7 photos', 'Inside the salon', 'Shop 4, Sample Road', 'Yapral, Secunderabad 500087', 'Opening hours', 'Monday', '10 AM – 9 PM', 'Closed on', 'What customers praise', 'Clean (9)', 'Sample Salons · Yapral · 3 branches', 'Neighbourhood'])
+  for (const s of ['Hair', 'Beard and shave', 'Face, skin and body', 'Hands and feet', 'Make-up and mehendi', '7 photos', 'Inside the salon', 'Shop 4, Sample Road', 'Page by Clozest', 'Yapral, Secunderabad 500087', 'Opening hours', 'Monday', '10 AM – 9 PM', 'Closed on', 'What customers praise', 'Clean (9)', 'Sample Salons · Yapral · 3 branches'])
     assert.ok(r.text.includes(s), s)
+  assert.ok(!r.text.includes('Neighbourhood'), 'no level: it says little to a stranger')
+  assert.equal(r.text.split("Men's Salon").length - 1, 1, 'the kind is said once')
   assert.equal(r.html.match(/class="view" id="v\d"/g).length, 7)
 })
 
@@ -433,4 +435,19 @@ test('six languages: by ?lang=, else the phone; the switch keeps the day', async
     assert.ok(!/\{\w+\}|undefined/.test(gone.text))
   }
   assert.ok((await visit(PAGE, { headers: { 'Accept-Language': 'fr-FR, te-IN;q=0.9' } })).html.includes('<html lang="te">'))
+})
+
+test('never a time that has passed, also from an answer a few minutes old', async () => {
+  const r = await visit(OPEN, { backend: contract({ services: [haircut, ...NINE] }), at: '14:30' })
+  assert.ok(!r.text.includes('10:00 AM') && !/ 2:30\s?PM/.test(r.text) && r.text.includes('2:45 PM'))
+  const late = await visit(OPEN, { backend: contract({ services: [haircut, ...NINE] }), at: '23:00' })
+  assert.ok(late.text.includes('No more times today.') && late.text.includes('Next free:') && !late.html.includes('class="times"'))
+})
+
+test('a service with no minutes told shows none; directions beside the Book button, and at the top', async () => {
+  const r = await visit(PAGE, { backend: [200, salon({ services: [{ ...haircut, durationMinutes: null }] })] })
+  assert.ok(!/\d min/.test(r.text))
+  assert.ok(r.html.includes('class="widedir"') && r.html.includes('class="narrowdir"'))
+  const soon = await visit(PAGE, { env: { SALON_WEB_PAGE_PLAY_LISTED: '' } })
+  assert.ok(!soon.html.includes('class="narrowdir"') && soon.html.includes('class="bar nobook"'))
 })

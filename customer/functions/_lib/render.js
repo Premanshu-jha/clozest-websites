@@ -219,12 +219,12 @@ function servicesPart(view, t, today, now) {
     const dated = offer
       ? `<span class="dated">${esc(t('salon.priceOn', { when: offerWhen(t, offer), price: '\u0000' })).replace('\u0000', wasNow(t, offer))}<small>${esc(lowestLine(t, offer))}</small></span>`
       : ''
-    const inner = `${serviceIcon(s)}<span class="name">${esc(serviceName(lang, s.name))}<small>${esc(minutes(t, count(s.durationMinutes)))}</small></span><span class="price">${esc(rupees(t, count(s.pricePaise), s.priceIsFrom))}</span>`
+    const inner = `${serviceIcon(s)}<span class="name">${esc(serviceName(lang, s.name))}${count(s.durationMinutes) > 0 ? `<small>${esc(minutes(t, s.durationMinutes))}</small>` : ''}</span><span class="price">${esc(rupees(t, count(s.pricePaise), s.priceIsFrom))}</span>`
     const id = /^[0-9a-f-]{36}$/.test(s.id ?? '') ? s.id : null
     if (!tap || !id) return `<li><div class="row">${inner}${dated}</div></li>`
     const open = view.service === id
     const href = `${address(view, { service: open ? null : id })}#s-${id}`
-    return `<li id="s-${id}"${open ? ' class="open"' : ''}><a class="row" data-r href="${esc(href)}" aria-expanded="${open}">${inner}${CHEVRON}${dated}<span class="vh">. ${esc(t(open ? 'hideTimes' : 'seeTimes'))}</span></a>${open ? timesPart(view, t, id, today) : ''}</li>`
+    return `<li id="s-${id}"${open ? ' class="open"' : ''}><a class="row" data-r href="${esc(href)}" aria-expanded="${open}">${inner}${CHEVRON}${dated}<span class="vh">. ${esc(t(open ? 'hideTimes' : 'seeTimes'))}</span></a>${open ? timesPart(view, t, id, today, now) : ''}</li>`
   }
 
   // What the link's day, or a pause, means for the list
@@ -253,7 +253,7 @@ function servicesPart(view, t, today, now) {
 }
 
 /** The open row: the days, and every free time of the chosen one. */
-function timesPart(view, t, serviceId, today) {
+function timesPart(view, t, serviceId, today, now) {
   const d = view.data
   const { lang } = view
   const say = (cls, text) => `<p class="${cls}" role="status">${esc(text)}</p>`
@@ -298,8 +298,16 @@ function timesPart(view, t, serviceId, today) {
     const next = after ? `<a class="next" data-r href="${to(after)}">${esc(t('nextFree', { day: longDay(lang, after) }))}</a>` : say('hint', t('noNext'))
     return box(say('warn', t('fullDay')) + next)
   }
-  const times = list(free?.starts?.length ? free.starts : free?.times).filter((x) => /^\d{2}:\d{2}$/.test(x?.time ?? '')).slice(0, 100)
-  if (!free || !times.length) return box(line + say('hint', t('noNext')))
+  // Never a time that has passed: an answer may be a few minutes old
+  const nowDay = istDay(now)
+  const nowTime = new Date(now + IST).toISOString().slice(11, 16)
+  const sent = list(free?.starts?.length ? free.starts : free?.times).filter((x) => /^\d{2}:\d{2}$/.test(x?.time ?? '')).slice(0, 100)
+  const times = sent.filter((x) => chosen > nowDay || (chosen === nowDay && x.time > nowTime))
+  if (!free || !sent.length) return box(line + say('hint', t('noNext')))
+  if (!times.length) {
+    const after = days.find((x) => x.state === 'FREE' && x.date > chosen)?.date
+    return box(say('warn', t('noMore')) + (after ? `<a class="next" data-r href="${to(after)}">${esc(t('nextFree', { day: longDay(lang, after) }))}</a>` : say('hint', t('noNext'))))
+  }
   const s = free.service
   const offer = offerOf(s)
   let offerHtml = ''
@@ -312,7 +320,7 @@ function timesPart(view, t, serviceId, today) {
   const parts = [['salon.morning', '00:00', '12:00'], ['salon.afternoon', '12:00', '17:00'], ['salon.evening', '17:00', '24:00']]
     .map(([key, a, b]) => {
       const of = times.filter((x) => x.time >= a && x.time < b)
-      return of.length ? `<h4>${esc(t(key))}</h4><ul class="times">${of.map((x) => `<li>${esc(clock(t, x.time))}${differ && Number.isFinite(x.pricePaise) ? `<small>${esc(rupees(t, x.pricePaise, s.priceIsFrom))}</small>` : ''}</li>`).join('')}</ul>` : ''
+      return of.length ? `<h4>${esc(t(key))}</h4><ul class="times">${of.map((x) => `<li>${esc(clock(t, x.time)).replace(/[^\d:\u00a0]+/, '<i>$&</i>')}${differ && Number.isFinite(x.pricePaise) ? `<small>${esc(rupees(t, x.pricePaise, s.priceIsFrom))}</small>` : ''}</li>`).join('')}</ul>` : ''
     }).join('')
   const title = chosen === today ? `${t('misc.dayToday')}, ${longDay(lang, chosen)}` : longDay(lang, chosen)
   const note = how(view) === 'android' ? 'freeBook' : 'freeAsk'
@@ -363,10 +371,9 @@ export async function renderSalon(view) {
   const rated = !r.fewerThan5 && count(r.count) > 0 && Number.isFinite(r.average)
   const rating = rated ? `<span class="chip star">★ ${r.average.toFixed(1)} (${count(r.count)})</span>` : `<span class="chip new">${esc(t('misc.ratingNew'))}</span>`
   const category = KINDS[d.category] ? t(KINDS[d.category]) : null
-  const level = { NEIGHBOURHOOD: 'level.local', PREMIUM: 'level.premium', CITY_BRAND: 'level.city', BIG_BRAND: 'level.big' }[d.level]
   const brand = d.brand?.name ? [d.brand.name, d.brand.branchName, count(d.brand.branches) > 1 ? t('look.branchOf', { count: d.brand.branches }) : null].filter(Boolean).join(' · ') : ''
   const open = !(stale || paused || (d.hours ?? {}).openNow == null)
-  const chips = `<p class="chips">${rating}${category ? `<span class="chip">${esc(category)}</span>` : ''}${level ? `<span class="chip">${esc(t(level))}</span>` : ''}</p>${brand ? `<p class="brandline">${esc(brand)}</p>` : ''}`
+  const chips = `<p class="chips">${rating}</p>${brand ? `<p class="brandline">${esc(brand)}</p>` : ''}`
 
   /* the salon's card (when the server sends one) and its video or page link */
   const card = d.card && Number.isInteger(d.card.design) ? d.card : null
@@ -393,11 +400,15 @@ export async function renderSalon(view) {
 
   /* the top: the salon's photos with its name on them; with none, a shop front with the first letter */
   const many = photos.length > 1 ? `<span class="count">${esc(t('nPhotos', { count: photos.length }))}</span>` : ''
-  const hero = `<div class="hero${photos.length ? '' : ' plain'}" id="photos"><div class="awning" aria-hidden="true"></div>${photos.length ? `${strip(t, photos, name)}${many}` : letter}<div class="nameplate"><h1>${esc(name)}</h1>${area ? `<p>${PIN} ${esc(area)}</p>` : ''}</div></div>`
+  const hero = `<div class="hero${photos.length ? '' : ' plain'}" id="photos"><div class="awning" aria-hidden="true"></div>${photos.length ? `${strip(t, photos, name)}${many}` : letter}<div class="nameplate${[...name].length > 24 ? ' long' : ''}"><h1>${esc(name)}</h1>${area ? `<p>${PIN} ${esc(area)}</p>` : ''}</div></div>`
+  /* One "Get directions" on any screen. On a wide one it is at the top; on a phone it is the bar's button, or with the
+     address where the bar books instead */
   const booking = kind === 'android'
   const directions = map ? `<a class="btn second" href="${esc(map)}" rel="noreferrer">${PIN} ${esc(t('bookings.getDirections'))}</a>` : ''
+  const barNote = booking ? '' : t(kind === 'iphone' ? 'barIphone' : 'barSoon')
+  const topSide = `${directions}${barNote ? `<p class="small">${esc(barNote)}</p>` : ''}`
   const own = cardHtml || watch ? `<section class="mycard" aria-label="${esc(t('fromSalon'))}">${cardHtml}${watch}</section>` : ''
-  const intro = `<div class="intro">${chips}${lead(view, t, open, category)}${booking ? directions : ''}</div>`
+  const intro = `<div class="intro">${chips}${lead(view, t, open, category)}${topSide ? `<div class="widedir">${topSide}</div>` : ''}</div>`
 
   /* the rest of the salon's own page */
   const part = (cls, title, body, id = '') => `<section class="${cls}"${id ? ` id="${id}"` : ''}><h2>${esc(title)}</h2>${body}</section>`
@@ -407,7 +418,10 @@ export async function renderSalon(view) {
     : ''
   const a = d.address ?? {}
   const lines = [a.line, [a.area ?? d.area, [a.city ?? d.city, a.pincode].filter(Boolean).join(' ')].filter(Boolean).join(', ')].filter(Boolean)
-  const find = lines.length || map ? part('find', t('findUs'), `<address>${lines.map(esc).join('<br>')}</address>${directions}`) : ''
+  // The area alone is already under the name: the part is there for a fuller address, or for directions beside a Book button
+  const button = booking && directions ? `<div class="narrowdir">${directions}</div>` : ''
+  const find = a.line || a.pincode ? part('find', t('findUs'), `<address>${lines.map(esc).join('<br>')}</address>${button}`)
+    : button ? part('find narrow', t('findUs'), button) : ''
   const week = list(d.week).filter((w) => w?.day >= 1 && w.day <= 7)
   const holidays = list(d.holidays).filter((x) => day(x) && x >= today && x <= addDays(today, 13)).slice(0, 14)
   const hours = week.length
@@ -438,12 +452,9 @@ export async function renderSalon(view) {
     const under = shop ? t(buttonDay ? 'openDay' : 'openSalon') : t('install')
     bar = `<a class="btn act" href="${esc(appLink(view, `/salons/${d.id}`, q, referrer))}">${esc(t('book'))}</a><p class="small">${esc(under)}</p>`
   } else {
-    const note = `<p class="small">${esc(t(kind === 'iphone' ? 'barIphone' : 'barSoon'))}</p>`
+    const note = `<p class="small">${esc(barNote)}</p>`
     bar = note + (map ? `<a class="btn act" href="${esc(map)}" rel="noreferrer">${PIN} ${esc(t('bookings.getDirections'))}</a>` : '')
   }
-
-  // A salon with little to show: on a wide screen its address and hours go beside the photo, not under it
-  const short = d.services.length <= 4 && !inside && !praise && !own
 
   const canonical = `${HOST}/salons/${d.id}`
   const shared = new URLSearchParams()
@@ -463,7 +474,7 @@ export async function renderSalon(view) {
   return doc(view, {
     title: `${name}, ${d.area} | Clozest`,
     head,
-    body: `<main class="salon${short ? ' short' : ''}"><div class="who">${hero}${intro}${own}</div><div class="what">${servicesPart(view, t, today, now)}</div><div class="about">${inside}${find}${hours}${praise}</div><footer>${contact}${registration}<p class="reg"><a href="/">clozest.in</a></p></footer></main>\n<div class="bar">${bar}</div>${viewers(t, photos)}`,
+    body: `<main class="salon"><div class="who">${hero}${intro}</div><div class="what">${servicesPart(view, t, today, now)}</div>${inside}<div class="side">${own}${find}${hours}${praise}</div><footer>${contact}${registration}<p class="reg by"><a href="/">${esc(t('pageBy', { brand: 'Clozest' }))}</a></p></footer></main>\n<div class="bar${booking ? '' : ' nobook'}">${bar}</div>${viewers(t, photos)}`,
     scripts,
   })
 }

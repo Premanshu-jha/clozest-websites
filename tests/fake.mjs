@@ -42,7 +42,7 @@ export const memoryCache = () => {
 export const assets = { fetch: async () => new Response(await readFile(new URL('../customer/404.html', import.meta.url), 'utf8'), { status: 200, headers: { 'Content-Type': 'text/html' } }) }
 
 /** One visit. `backend` is what the backend answers: [status, body], or a function, or nothing (it can't be reached). */
-export async function visit(path, { backend = [200, salon()], env = {}, ua = ANDROID, headers = {}, cache = memoryCache(), method = 'GET', host = 'clozest.in' } = {}) {
+export async function visit(path, { backend = [200, salon()], env = {}, ua = ANDROID, headers = {}, cache = memoryCache(), method = 'GET', host = 'clozest.in', at = '06:00' } = {}) {
   const asked = []
   const waits = []
   globalThis.caches = { default: cache }
@@ -53,12 +53,17 @@ export async function visit(path, { backend = [200, salon()], env = {}, ua = AND
     const [status, body] = answer
     return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status })
   }
+  // The page is read at this time of today in India
+  const real = Date.now
+  const now = Date.parse(`${today()}T${at}:00+05:30`)
+  Date.now = () => now
   const res = await handle({
     request: new Request(`https://${host}${path}`, { method, headers: { 'User-Agent': ua, ...headers } }),
     env: { SALON_WEB_PAGE_SECRET: 'test-value', SALON_WEB_PAGE_PLAY_LISTED: 'true', ASSETS: assets, ...env },
     waitUntil: (p) => waits.push(p),
   })
   await Promise.all(waits)
+  Date.now = real
   const html = await res.text()
   return { status: res.status, headers: res.headers, html, text: html.replace(/<style>[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<template[\s\S]*?<\/template>|<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/\s+/g, ' '), asked, cache }
 }
