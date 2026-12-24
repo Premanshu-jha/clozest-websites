@@ -8,7 +8,7 @@
  * Pages settings (names only), Production only: SALON_WEB_PAGE_SECRET (without it this page is off), EDGE_SECRET,
  * SALON_WEB_PAGE_PLAY_LISTED ("true" once the app is on Google Play). Never log a secret or an answer.
  */
-import { renderGone, renderSalon, respond } from './render.js'
+import { canTap, indiaToday, renderGone, renderSalon, respond } from './render.js'
 
 const API = 'https://api.clozest.in'
 const HOST = 'https://clozest.in'
@@ -71,8 +71,7 @@ async function page(context) {
 
   const day = realDay(url.searchParams.get('day'))
   const asked = url.searchParams.get('service')?.toLowerCase()
-  // A service counts only with a day
-  const wanted = day && asked && UUID.test(asked) ? asked : null
+  const wanted = asked && UUID.test(asked) ? asked : null
   const from = url.searchParams.get('from')
   const view = {
     lang: language(url, request),
@@ -85,13 +84,20 @@ async function page(context) {
     playListed: env.SALON_WEB_PAGE_PLAY_LISTED === 'true',
   }
 
-  // Without the service first: one the salon doesn't have never becomes a cache key or a call of its own
-  let found = await look(context, ref, day, null)
-  if (wanted && found.data && !found.stale && found.data.services.some((s) => s?.id === wanted)) {
-    view.service = wanted
-    if (found.data.day?.free?.service?.id !== wanted) {
-      const its = await look(context, ref, day, wanted)
-      if (its.gone || (its.data && !its.stale)) found = its
+  // The salon without a day or a service: everything on the page but free times
+  let found = await look(context, ref, null, null)
+  if (found.data) {
+    // A service the salon doesn't have never becomes a cache key or a call of its own. A salon with one service
+    // shows its times without a tap
+    const list = found.data.services
+    const open = list.some((s) => s?.id === wanted) ? wanted : list.length === 1 && UUID.test(list[0]?.id ?? '') ? list[0].id : null
+    if (open && canTap(found.data)) {
+      view.service = open
+      // A service without a day is today's, by India's date (never the visitor's clock)
+      const its = found.stale ? found : await look(context, ref, day ?? realDay(found.data.today) ?? indiaToday(), open)
+      if (its.gone || !its.data) found = its
+      else if (its.stale) view.failed = true
+      else found = its
     }
   }
   if (found.gone) return respond(await renderGone(view), 404)
@@ -128,7 +134,7 @@ async function look(context, ref, day, service) {
     if (seconds > 0) keep(key, { data }, seconds)
     // The copy has no times, offers, card or link: an offer may have ended since, and our team may have taken one off
     const services = data.services.map((s) => ({ ...s, offer: null }))
-    keep(lastKey(data.id), { data: { ...data, services, day: null, card: null, link: null } }, LAST_GOOD_S)
+    keep(lastKey(data.id), { data: { ...data, services, day: null, card: null, link: null, today: null } }, LAST_GOOD_S)
     if (data.id !== ref) keep(codeKey, { id: data.id }, LAST_GOOD_S)
     return { data }
   }

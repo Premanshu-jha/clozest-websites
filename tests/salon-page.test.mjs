@@ -2,17 +2,21 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { ID, IPHONE, PHOTO, SERVICE, freeDay, haircut, later, memoryCache, offer, salon, visit } from './fake.mjs'
+import { ID, IPHONE, NINE, PHOTO, SERVICE, contract, freeDay, haircut, later, memoryCache, offer, salon, serviceId, visit } from './fake.mjs'
 
 const PAGE = `/salons/${ID}`
 const general = await readFile(new URL('../customer/404.html', import.meta.url), 'utf8')
 const href = (r) => /<a class="btn act" href="([^"]*)"/.exec(r.html)?.[1].replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))
-const withDay = (state = 'FREE', more) => [200, salon({ day: freeDay(state, more) })]
+// The plain answer has no day; a call with a service has one
+const withDay = (state = 'FREE', more, about = {}) => (url) => [200, salon(url.includes('service=') ? { ...about, day: freeDay(state, more) } : about)]
+const OPEN = `${PAGE}?service=${SERVICE}`
+const link = (r, find) => [...r.html.matchAll(/<a [^>]*href="([^"]*)"[^>]*>/g)].map((m) => m[1].replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))).find(find)
+const local = (href) => href.split('#')[0]
 
-test('the salon page: name, area, rating, open line, services, registration, one button', async () => {
+test('the salon page: name, area, rating, one sentence, services, registration, one button', async () => {
   const r = await visit(PAGE)
   assert.equal(r.status, 200)
-  for (const s of ['Sri Lakshmi Hair Studio', 'Yapral, Secunderabad', '★ 4.6 (12)', "Men's", 'Open till 8 PM', 'Haircut', '₹200', 'from ₹80', 'Business registration: Udyam', 'Something wrong on this page? Write to support@clozest.in', 'Get directions', 'Book in the Clozest app'])
+  for (const s of ['Sri Lakshmi Hair Studio', 'Yapral, Secunderabad', '★ 4.6 (12)', "Men's Salon in Yapral. Haircut ₹200, Beard trim from ₹80. Open today till 8 PM.", '30 min', 'Tap a service to see its free times.', 'Business registration: Udyam', 'Something wrong on this page? Write to support@clozest.in', 'Get directions', 'Book in the Clozest app'])
     assert.ok(r.text.includes(s), s)
   assert.equal(r.html.match(/class="btn act" href="(?!")/g).length, 1)
 })
@@ -37,18 +41,59 @@ test('install, then the same salon and day: from= and day= go to Play, from= nev
   assert.equal(new URL(href(fromAnswer)).searchParams.get('referrer'), 'from=2040')
 })
 
-test('free times, with the day in words and the button carrying it', async () => {
+test('a link with a day: said above the services, no row open, one call, the button carries the day', async () => {
   const r = await visit(`${PAGE}?day=${later(1)}`, { backend: withDay() })
-  for (const s of ['Haircut, 30 min · ₹200', '10:00 AM', '2:30 PM', '6:00 PM', 'Free right now. The app shows them all.']) assert.ok(r.text.includes(s), s)
-  assert.match(r.text, /Free (on|today)/)
-  assert.ok(href(r).includes(`?day=${later(1)}#Intent`))
-  assert.ok(r.asked[0].url.endsWith(`/api/v1/web/salons/${ID}?day=${later(1)}`))
+  assert.match(r.text, /Tap a service to see free times on \w+/)
+  assert.ok(!r.html.includes('class="times"') && href(r).includes(`?day=${later(1)}#Intent`))
+  assert.equal(r.asked.length, 1)
+  assert.ok(r.asked[0].url.endsWith(`/api/v1/web/salons/${ID}`))
+})
+
+test('a row open: every free time of the day, by part of the day; today without a day in the link', async () => {
+  const r = await visit(OPEN, { backend: contract({ services: [haircut, ...NINE] }) })
+  assert.deepEqual(r.asked.map((a) => new URL(a.url).search), ['', `?day=${later(0)}&service=${SERVICE}`])
+  for (const s of ['Morning', 'Afternoon', 'Evening', '10:00 AM', '12:45 PM', '2:30 PM', '8:15 PM', 'Today, ', 'Book in the app to keep one.']) assert.ok(r.text.includes(s), s)
+  assert.equal([...r.html.matchAll(/<ul class="times">([\s\S]*?)<\/ul>/g)].map((m) => m[1]).join('').split('<li>').length - 1, 36)
+  assert.equal(r.html.match(/aria-expanded="true"/g).length, 1)
+  assert.ok(href(r).includes(`?day=${later(0)}#Intent`))
+  // The same row closes it
+  assert.equal(link(r, (h) => h.endsWith(`#s-${SERVICE}`) && !h.includes('service=')), `${PAGE}?lang=en#s-${SERVICE}`)
+})
+
+test("today's server: three times and no days: shown, with a calendar made here", async () => {
+  const r = await visit(OPEN, { backend: withDay() })
+  for (const s of ['10:00 AM', '2:30 PM', '6:00 PM']) assert.ok(r.text.includes(s), s)
+  assert.equal(r.html.match(/class="day[ "]/g).length, 14)
+})
+
+test('tap every service, then several days: each shows its own times, and closed and full days are marked', async () => {
+  const backend = contract({}, { closed: [1], full: [3] })
+  const plain = await visit(PAGE, { backend })
+  for (const s of NINE) {
+    const open = link(plain, (h) => h.includes(`service=${s.id}`))
+    assert.ok(open, s.name)
+    const r = await visit(local(open), { backend })
+    assert.ok(r.html.includes(`id="s-${s.id}" class="open"`) && r.html.includes('class="times"'), s.name)
+    assert.ok(r.text.includes('Crossed out: closed') && r.text.includes('Dot: full'))
+    assert.equal(r.html.match(/class="day shutday"/g).length, 1)
+    for (const n of [2, 5, 13]) {
+      const its = link(r, (h) => h.includes(`day=${later(n)}`) && h.includes(`service=${s.id}`))
+      const day = await visit(local(its), { backend })
+      assert.ok(day.html.includes('class="times"') && href(day).includes(`day=${later(n)}`), `${s.name} +${n}`)
+      assert.ok(new RegExp(`class="day cur"[^>]*day=${later(n)}`).test(day.html))
+    }
+    assert.ok(!link(r, (h) => h.includes(`day=${later(1)}&`)), 'a closed day is no link')
+    const full = await visit(local(link(r, (h) => h.includes(`day=${later(3)}`))), { backend })
+    assert.ok(full.text.includes('Full on this day.') && !full.html.includes('class="times"'))
+    assert.ok(link(full, (h) => h.includes(`day=${later(4)}`)), 'next free is after the full day')
+  }
 })
 
 test('an offer that morning: both prices, the lowest line, no percent', async () => {
   const day = freeDay('FREE')
   day.free.service = { ...haircut, offer: offer() }
-  const r = await visit(`${PAGE}?day=${later(1)}`, { backend: [200, salon({ services: [{ ...haircut, offer: offer() }], day })] })
+  const about = { services: [{ ...haircut, offer: offer() }, { ...haircut, id: ID, name: 'Beard trim' }] }
+  const r = await visit(`${OPEN}&day=${later(1)}`, { backend: (url) => [200, salon(url.includes('service=') ? { ...about, day } : about)] })
   assert.ok(r.html.includes('<s>₹200</s>') && r.html.includes('₹160'))
   assert.ok(r.text.includes('Was ₹200, now ₹160'))
   assert.match(r.text, /10 AM/)
@@ -58,25 +103,40 @@ test('an offer that morning: both prices, the lowest line, no percent', async ()
   assert.ok(!off.html.includes('<s>'))
 })
 
-for (const [state, words] of [['FULL', 'is full now.'], ['OVER', 'is over.'], ['CLOSED', 'The salon is closed on']]) {
-  test(`the asked day is ${state}: said, and the first free day shown`, async () => {
-    const r = await visit(`${PAGE}?day=${later(1)}`, { backend: withDay(state) })
+for (const [state, words] of [['OVER', 'No more times today.'], ['CLOSED', 'Closed on'], ['NOT_YET', 'No times yet for']]) {
+  test(`the asked day is ${state}: said, and the first free day's times shown`, async () => {
+    const day = state === 'OVER' ? later(0) : later(1)
+    const r = await visit(`${OPEN}&day=${day}`, { backend: withDay(state, { asked: day }) })
     assert.ok(r.text.includes(words), r.text)
-    assert.ok(href(r).includes(`day=${later(2)}`))
+    assert.ok(r.html.includes('class="times"') && href(r).includes(`day=${later(2)}`))
   })
 }
-test('no free day, or not bookable yet: no times, the app shows every day', async () => {
-  for (const state of ['FULL', 'NOT_YET']) {
-    const r = await visit(`${PAGE}?day=${later(1)}`, { backend: withDay(state, { free: null }) })
-    assert.ok(r.text.includes('The app shows every day.'))
+test('a full day that was asked for stays chosen, with the next free one to tap', async () => {
+  const r = await visit(`${OPEN}&day=${later(1)}`, { backend: withDay('FULL') })
+  assert.ok(r.text.includes('Full on this day.') && r.text.includes('Next free:'))
+  assert.ok(!r.html.includes('class="times"') && href(r).includes(`day=${later(1)}#Intent`))
+})
+test('over for today, no day in the link: the next free day', async () => {
+  const r = await visit(OPEN, { backend: withDay('OVER', { asked: later(0) }) })
+  assert.ok(r.text.includes('No more times today.') && r.html.includes('class="times"') && !r.text.includes(' is over.'))
+})
+test('nothing free in the next days', async () => {
+  for (const state of ['FULL', 'NOT_YET', 'CLOSED']) {
+    const r = await visit(`${OPEN}&day=${later(1)}`, { backend: withDay(state, { free: null }) })
+    assert.ok(r.text.includes('No free times in the next days. Ask the salon.'), state)
     assert.ok(!r.html.includes('class="times"'))
   }
+})
+test("the link's day, salon-wide: past, closed, too far", async () => {
+  const about = contract({}, { closed: [2] })
+  for (const [day, said] of [[later(-1), 'is over. Tap a service'], [later(2), 'Tap a service to see other days.'], [later(60), 'No times yet for']])
+    assert.ok((await visit(`${PAGE}?day=${day}`, { backend: about })).text.includes(said), said)
 })
 
 test('iPhone: says Android only, no Play link, directions as the main button; never a phone number', async () => {
   const r = await visit(PAGE, { ua: IPHONE, backend: [200, salon({ phone: '9000000000' })] })
   assert.ok(!r.html.includes('play.google.com') && !r.html.includes('intent://'))
-  assert.match(r.text, /Android/)
+  assert.ok(r.text.includes('only on Android for now'))
   assert.ok(href(r).startsWith('https://www.google.com/maps/'))
   assert.ok(!r.html.includes('tel:') && !r.html.includes('9000000000'))
 })
@@ -89,7 +149,7 @@ test('app not on Google Play yet: no Play link', async () => {
 test('a Start salon (bare: no card, photos, video), a new salon, no front photo', async () => {
   const r = await visit(PAGE, { backend: [200, salon({ rating: { average: 0, count: 0 }, frontPhotoUrl: null, insidePhotoUrls: [], previewPhotoUrl: null, category: 'OTHER', mapLink: null })] })
   assert.ok(r.html.includes('class="letter"'))
-  assert.ok(r.text.includes('No ratings yet'))
+  assert.ok(r.html.includes('class="chip new">New<'))
   assert.ok(r.html.includes('og:image" content="https://clozest.in/web/share.png"'))
   const fresh = await visit(PAGE, { backend: [200, salon({ rating: { average: 5, count: 2, fewerThan5: true } })] })
   assert.ok(fresh.text.includes('New') && !fresh.text.includes('★'))
@@ -147,8 +207,10 @@ for (const [name, backend] of [['unreachable', null], ['busy', [503, { code: 'SE
     cache.store.delete(`https://clozest.in/_salon/${ID}?day=&service=`)
     const r = await visit(`${PAGE}?day=${later(1)}`, { cache, backend })
     assert.equal(r.status, 200)
-    assert.ok(r.text.includes('Sri Lakshmi Hair Studio') && r.text.includes('are in the app'))
-    assert.ok(!r.text.includes('Open till') && !r.html.includes('class="times"'))
+    assert.ok(r.text.includes('Sri Lakshmi Hair Studio'))
+    assert.ok(!r.text.includes('Open today') && !r.html.includes('class="times"'))
+    const row = await visit(`${PAGE}?service=${SERVICE}`, { cache, backend })
+    assert.ok(row.text.includes("The times didn't load.") && row.text.includes('Try again'))
   })
 }
 
@@ -166,8 +228,8 @@ test('switched off, refused, or no secret set: the general page', async () => {
 })
 
 test('a day or service the backend refuses: the salon without them', async () => {
-  const r = await visit(`${PAGE}?day=${later(1)}`, { backend: (url) => (url.includes('?') ? [400, { code: 'BAD_DAY' }] : [200, salon()]) })
-  assert.equal(r.asked.length, 2)
+  const r = await visit(OPEN, { backend: (url) => (url.includes('?') ? [400, { code: 'BAD_DAY' }] : [200, salon()]) })
+  assert.equal(r.asked.length, 3)
   assert.ok(r.text.includes('Sri Lakshmi Hair Studio'))
 })
 
@@ -191,6 +253,14 @@ test('only the secret and the edge header go to the backend, nothing of the visi
   assert.ok(!r.html.includes('test-value') && !r.html.includes('edge-value'))
   const other = await visit(PAGE, { env: { SALON_WEB_PAGE_API: 'https://example.com' } })
   assert.ok(other.asked[0].url.startsWith('https://api.clozest.in/'))
+})
+
+test('registration: not shown until the owner has answered; then any answer', async () => {
+  for (const paper of ['NOT_TOLD', undefined, 'SOMETHING']) {
+    const r = await visit(PAGE, { backend: [200, salon({ registration: { paper } })] })
+    assert.ok(!/registration|trade licence/i.test(r.text), String(paper))
+  }
+  assert.ok((await visit(PAGE, { backend: [200, salon({ registration: { paper: 'NONE_GIVEN' } })] })).html.match(/class="reg"/g).length === 3)
 })
 
 test('registration: the kind only, never the number', async () => {
@@ -225,19 +295,38 @@ for (const [gone, other] of [[PAGE, '/s/abc2345'], ['/s/abc2345', PAGE]]) {
   })
 }
 
-test('a service counts only with a day, and only one the salon has', async () => {
+test('only a service the salon has is ever asked for or kept', async () => {
   const other = '77777777-2222-4333-8444-555555555555'
   const cache = memoryCache()
-  assert.ok((await visit(`${PAGE}?service=${SERVICE}`, { cache })).asked.every((a) => !a.url.includes('service=')))
   const first = await visit(`${PAGE}?day=${later(1)}&service=${other}`, { cache, backend: withDay() })
   assert.equal(first.asked.length, 1)
   assert.ok(!first.asked[0].url.includes('service=') && !first.html.includes(other))
-  const again = await visit(`${PAGE}?day=${later(1)}&service=88888888-2222-4333-8444-555555555555`, { cache, backend: withDay() })
+  const again = await visit(`${PAGE}?service=88888888-2222-4333-8444-555555555555`, { cache, backend: withDay() })
   assert.equal(again.asked.length, 0)
   assert.ok([...cache.store.keys()].every((k) => !k.includes('77777777') && !k.includes('88888888')))
-  // The salon's second service: asked for after the salon's own list has it
-  const second = await visit(`${PAGE}?day=${later(1)}&service=${ID}`, { backend: withDay() })
-  assert.deepEqual(second.asked.map((a) => new URL(a.url).searchParams.get('service')), [null, ID])
+  const second = await visit(`${PAGE}?service=${serviceId(2)}`, { backend: contract() })
+  assert.deepEqual(second.asked.map((a) => new URL(a.url).searchParams.get('service')), [null, serviceId(2)])
+})
+
+test('a salon with one service shows its times without a tap', async () => {
+  const r = await visit(PAGE, { backend: contract({ services: [NINE[0]] }) })
+  assert.ok(r.html.includes('class="times"'))
+})
+
+test('paused, or no hours given: rows are not tappable and no times are asked for', async () => {
+  for (const more of [{ takingBookings: false }, { week: [] }]) {
+    const r = await visit(`${PAGE}?service=${serviceId(1)}`, { backend: contract(more) })
+    assert.equal(r.asked.length, 1)
+    assert.ok(!r.html.includes('data-r href="/salons/') && !r.text.includes('Tap a service'))
+  }
+})
+
+test('a long list is grouped; photos, address, hours, praise and holidays are on the page', async () => {
+  const inside = [1, 2, 3, 4, 5, 6].map((n) => PHOTO(`in${n}`))
+  const r = await visit(PAGE, { backend: contract({ insidePhotoUrls: inside, brand: { name: 'Sample Salons', branchName: 'Yapral', branches: 3 } }, { closed: [2] }) })
+  for (const s of ['Hair', 'Beard and shave', 'Face, skin and body', 'Hands and feet', 'Make-up and mehendi', '7 photos', 'Inside the salon', 'Shop 4, Sample Road', 'Yapral, Secunderabad 500087', 'Opening hours', 'Monday', '10 AM – 9 PM', 'Closed on', 'What customers praise', 'Clean (9)', 'Sample Salons · Yapral · 3 branches', 'Neighbourhood'])
+    assert.ok(r.text.includes(s), s)
+  assert.equal(r.html.match(/class="view" id="v\d"/g).length, 7)
 })
 
 test('only on clozest.in: another address redirects there; a preview without the secret shows the general page', async () => {
@@ -306,15 +395,15 @@ test('an offer that is not lower is not one; a pause that has passed is over; th
 })
 
 test('iPhone with free times: says we cannot keep one here', async () => {
-  const r = await visit(`${PAGE}?day=${later(1)}`, { ua: IPHONE, backend: withDay() })
-  assert.ok(r.text.includes("Free right now. We can't keep a time for you here."))
+  const r = await visit(OPEN, { ua: IPHONE, backend: withDay() })
+  assert.ok(r.text.includes('Free right now, but not kept for you.'))
 })
 
 test('everything is escaped; only our photo store and https links', async () => {
   const bad = '"><img src=x onerror=alert(1)></script><script>alert(2)</script>'
   const day = freeDay()
   day.free.service = { ...haircut, name: bad }
-  const r = await visit(`${PAGE}?day=${later(1)}&from=%3Cx%3E`, {
+  const r = await visit(`${OPEN}&from=%3Cx%3E`, {
     backend: [200, salon({ name: bad, area: bad, city: bad, services: [{ ...haircut, name: bad, icon: bad }], registration: { paper: 'GST', number: bad }, day,
       mapLink: 'http://x.test', frontPhotoUrl: 'https://evil.test/a.jpg', previewPhotoUrl: 'https://evil.test/b.jpg', insidePhotoUrls: ['javascript:x'],
       card: { design: 1, words: bad, services: [bad], photoUrl: 'https://evil.test/c.jpg' }, link: { site: 'YOUTUBE', url: `https://x.test/${bad}` } })],
@@ -337,9 +426,9 @@ test('strict headers, and the style allowed is the one in the page', async () =>
 test('six languages: by ?lang=, else the phone; the switch keeps the day', async () => {
   const words = { en: 'Book in the Clozest app', hi: 'Clozest', te: 'Clozest', ta: 'Clozest', kn: 'Clozest', mr: 'Clozest' }
   for (const lang of Object.keys(words)) {
-    const r = await visit(`${PAGE}?lang=${lang}&day=${later(1)}`, { backend: withDay() })
+    const r = await visit(`${PAGE}?lang=${lang}&day=${later(1)}&service=${SERVICE}`, { backend: contract({ services: [haircut, ...NINE] }, { closed: [2], full: [3] }) })
     assert.ok(r.html.includes(`<html lang="${lang}">`) && !/\{\w+\}|undefined|NaN/.test(r.text), `${lang}: ${r.text}`)
-    assert.ok(r.html.includes(`?day=${later(1)}&#38;lang=hi`))
+    assert.ok(r.html.includes(`?day=${later(1)}&#38;service=${SERVICE}&#38;lang=hi`))
     const gone = await visit(`${PAGE}?lang=${lang}`, { backend: [404, { code: 'SALON_NOT_FOUND' }] })
     assert.ok(!/\{\w+\}|undefined/.test(gone.text))
   }

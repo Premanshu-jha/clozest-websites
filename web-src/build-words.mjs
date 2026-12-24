@@ -13,6 +13,10 @@ export const APP_KEYS = [
   'salon.regGst', 'salon.regUdyam', 'salon.regCompany', 'salon.regTrade', 'salon.regShop', 'salon.regNone', 'salon.regNotTold',
   'bookings.getDirections', 'saved.goneTitle', 'places.findSalonsNearYou', 'common.retry',
   'kind.mens', 'kind.beauty', 'kind.unisex', 'kind.spa',
+  'salon.noServices', 'salon.openingHours', 'salon.closed', 'salon.morning', 'salon.afternoon', 'salon.evening', 'misc.dayToday', 'look.branchOf',
+  ...['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `misc.weekday${d}`),
+  'ratings.tagOnTime', 'ratings.tagClean', 'ratings.tagFriendly', 'ratings.tagSkilled', 'ratings.tagGoodValue',
+  'level.local', 'level.premium', 'level.city', 'level.big',
   ...['haircut', 'beardTrim', 'haircutAndBeard', 'cleanShave', 'kidsHaircut', 'womensHaircut', 'hairWash', 'headMassage', 'hairColour', 'beardColour', 'hairSpa', 'hairStraightening', 'facial', 'faceCleanup', 'threading', 'waxing', 'manicure', 'pedicure', 'makeUp', 'bridalMakeUp', 'mehendi', 'sareeDraping'].map((k) => `service.${k}`),
 ]
 // The card's own two lines, as the app has them
