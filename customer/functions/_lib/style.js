@@ -96,6 +96,7 @@ span.ic:empty{background:var(--rs)}
 .when p.key{font-size:12px;color:var(--mu)}
 .when p.date{font-weight:700;font-size:16px}
 .when h4{margin:6px 4px 0;padding-top:10px;border-top:1px solid var(--ln);font-size:13px;font-weight:600;color:var(--ac)}
+.when p.some{font-size:13px;color:var(--mu)}
 .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.9em,1fr));gap:14px 2px;margin-bottom:4px;text-align:center;font-weight:400;font-size:15px}.times i{font-style:normal;font-size:11px;color:var(--mu)}
 .times small{display:block;color:var(--mu);font-weight:400;font-size:12px}
 .next{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);font-weight:600;text-decoration:none;padding:6px 12px;text-align:center}

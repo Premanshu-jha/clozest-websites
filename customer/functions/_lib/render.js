@@ -255,7 +255,9 @@ function dayLine(view, t, today, now) {
 /** When a closed salon next opens, from its week's hours and holidays. */
 function nextOpening(d, today, now) {
   const time = new Date(now + IST).toISOString().slice(11, 16)
-  for (let i = 0; i < 14; i++) {
+  // Closed days are held back until the owner agrees, so a later day could be one: then only today, which the server vouches for
+  const reach = Array.isArray(d.holidays) ? 14 : d.hours?.closedToday ? 0 : 1
+  for (let i = 0; i < reach; i++) {
     const date = addDays(today, i)
     const w = list(d.week).find((x) => x?.day === weekday(date))
     if (w?.open && !list(d.holidays).includes(date) && (i > 0 || w.open > time)) return { date, open: w.open }
@@ -330,11 +332,14 @@ function timesPart(view, t, serviceId, today, now) {
     offerHtml = `<p class="offer">${range ? `${esc(range)}: ` : ''}${wasNow(t, offer)}<small>${esc(lowestLine(t, offer))}</small></p>`
   }
   const differ = new Set(times.map((x) => x.pricePaise)).size > 1
-  const parts = [['salon.morning', '00:00', '12:00'], ['salon.afternoon', '12:00', '17:00'], ['salon.evening', '17:00', '24:00']]
-    .map(([key, a, b]) => {
-      const of = times.filter((x) => x.time >= a && x.time < b)
-      return of.length ? `<h4>${esc(t(key))}</h4><ul class="times">${of.map((x) => `<li>${esc(clock(t, x.time)).replace(/[^\d:\u00a0]+/, '<i>$&</i>')}${differ && Number.isFinite(x.pricePaise) ? `<small>${esc(rupees(t, x.pricePaise, s.priceIsFrom))}</small>` : ''}</li>`).join('')}</ul>` : ''
-    }).join('')
+  const ul = (of) => `<ul class="times">${of.map((x) => `<li>${esc(clock(t, x.time)).replace(/[^\d:\u00a0]+/, '<i>$&</i>')}${differ && Number.isFinite(x.pricePaise) ? `<small>${esc(rupees(t, x.pricePaise, s.priceIsFrom))}</small>` : ''}</li>`).join('')}</ul>`
+  // Until the owner agrees, the server sends no `starts`, only a few times spread over the day
+  const parts = !free.starts?.length ? `<p class="some">${esc(t('someTimes'))}</p>${ul(times)}`
+    : [['salon.morning', '00:00', '12:00'], ['salon.afternoon', '12:00', '17:00'], ['salon.evening', '17:00', '24:00']]
+      .map(([key, a, b]) => {
+        const of = times.filter((x) => x.time >= a && x.time < b)
+        return of.length ? `<h4>${esc(t(key))}</h4>${ul(of)}` : ''
+      }).join('')
   const title = chosen === today ? `${t('misc.dayToday')}, ${longDay(lang, chosen)}` : longDay(lang, chosen)
   const note = how(view) === 'android' ? 'freeBook' : 'freeAsk'
   return box(`${line}<p class="date">${esc(title)}</p>${offerHtml}${parts}<p class="hint">${esc(t(note))}</p>`)

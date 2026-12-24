@@ -472,12 +472,15 @@ test('a day link whose day is full says so, and for which service', async () => 
 
 test('closed with no opening time sent: the next one is worked out from the week', async () => {
   const week = [1, 2, 3, 4, 5, 6, 7].map((day) => ({ day, open: '10:00', close: '21:00' }))
-  const shut = { hours: { openNow: false, closedToday: false }, week }
+  const shut = { hours: { openNow: false, closedToday: false }, week, holidays: [] }
   assert.ok((await visit(PAGE, { backend: [200, salon(shut)], at: '22:00' })).text.includes('Closed now. Opens '))
   assert.ok((await visit(PAGE, { backend: [200, salon(shut)], at: '08:00' })).text.includes('Opens today at 10 AM.'))
   const holiday = await visit(PAGE, { backend: [200, salon({ ...shut, holidays: [later(1)] })], at: '22:00' })
   const weekday = new Intl.DateTimeFormat('en-IN', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${later(2)}T00:00:00Z`))
   assert.ok(holiday.text.includes(`Opens ${weekday} at 10 AM.`))
+  const unknown = await visit(PAGE, { backend: [200, salon({ ...shut, holidays: null })], at: '22:00' })
+  assert.ok(unknown.text.includes('Closed now.') && !unknown.text.includes('Opens '))
+  assert.ok((await visit(PAGE, { backend: [200, salon({ ...shut, holidays: null })], at: '08:00' })).text.includes('Opens today at 10 AM.'))
 })
 
 test('an offer whose hours have passed is not shown with the times left', async () => {
@@ -574,4 +577,37 @@ test('a kept entry that cannot be read is treated as none', async () => {
   assert.match(r.text, /Sri Lakshmi/)
   await cache.put(`https://clozest.in/_salon/${ID}?day=&service=`, new Response('<html>'))
   assert.ok(isGeneral(await visit(`/salons/${ID}`, { backend: [500, {}], cache: (await cache.delete(`https://clozest.in/_salon_last/${ID}`), cache) })))
+})
+
+// Until the owner agrees: no closed days, and no full list of starts
+const held = (starts, more = {}) => (url) => {
+  const [status, body] = contract({ holidays: null, address: null, level: null, brand: null, praise: null, ...more })(url)
+  const free = body.day?.free
+  return [status, free ? { ...body, day: { ...body.day, free: { ...free, starts } } } : body]
+}
+
+test('with only a few times: no parts of the day, and the page says there may be more, for every service', async () => {
+  for (const starts of [null, undefined]) {
+    for (const s of NINE) {
+      const r = await visit(`/salons/${ID}?service=${s.id}&day=${later(1)}`, { backend: held(starts) })
+      assert.match(r.text, /Some of the free times\. There may be more\./, s.name)
+      assert.ok(!r.html.includes('<h4>'), s.name)
+      assert.equal(/<ul class="times">([\s\S]*?)<\/ul>/.exec(r.html)[1].split('<li>').length - 1, 3, s.name)
+    }
+  }
+  const all = await visit(`/salons/${ID}?service=${serviceId(1)}&day=${later(1)}`, { backend: contract() })
+  assert.match(all.html, /<h4>Afternoon<\/h4>|<h4>Morning<\/h4>/)
+  assert.ok(!all.text.includes('Some of the free times'))
+})
+
+test('closed with the closed days unknown: no later day is named', async () => {
+  const shut = { hours: { openNow: false, openUntil: null, opensAt: null, closedToday: false } }
+  const r = await visit(`/salons/${ID}`, { backend: held(null, shut), at: '23:00' })
+  assert.match(r.text, /Closed now\./)
+  assert.ok(!/Opens (at|Mon|Tue|Wed|Thu|Fri|Sat|Sun|today|tomorrow)/.test(r.text))
+  assert.match(r.text, /All hours/)
+  // An opening later today that the server itself names stays
+  const soon = await visit(`/salons/${ID}`, { backend: held(null, { hours: { ...shut.hours, opensAt: '10:00' } }) })
+  assert.match(soon.text, /10/)
+  assert.match(soon.html, /class="later">[^<]*10/)
 })
