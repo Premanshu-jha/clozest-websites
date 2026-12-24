@@ -41,11 +41,23 @@ async function open(path = PAGE, backend = contract()) {
       },
     })
   })
+  // A clock the test moves, the random wait it chooses, and whether the page is hidden
+  const real = window.performance.now.bind(window.performance)
+  let offset = 0
+  let hidden = false
+  Object.defineProperty(window.performance, 'now', { value: () => real() + offset, configurable: true })
+  window.Math.random = () => 0.5
   window.eval(SCRIPT)
   const d = window.document
+  Object.defineProperty(d, 'hidden', { get: () => hidden, configurable: true })
+  const ahead = (ms) => (offset += ms)
+  const hide = (v) => {
+    hidden = v
+    d.dispatchEvent(new window.Event('visibilitychange'))
+  }
   const q = (s) => d.querySelector(s)
   const row = (n) => q(`#s-${serviceId(n)} > a.row`)
-  return { window, d, q, row, calls, errors, opened: () => [...d.querySelectorAll('li.open')].map((l) => l.id.slice(2)), params: () => new URL(window.location.href).searchParams }
+  return { window, d, q, row, calls, errors, ahead, hide, opened: () => [...d.querySelectorAll('li.open')].map((l) => l.id.slice(2)), params: () => new URL(window.location.href).searchParams }
 }
 
 test('a tap opens the row at once, with quiet shapes until the times come, on the same page', async () => {
@@ -170,4 +182,114 @@ test('the policy lets the page ask its own address, and without the script every
   assert.match(r.headers.get('Content-Security-Policy'), /connect-src 'self' https:\/\/photos\.clozest\.in;/)
   assert.match(r.headers.get('Content-Security-Policy'), /script-src 'self';/)
   assert.equal(r.html.match(/<a class="row" data-r href="\/salons\/[^"]*service=/g).length, 9)
+})
+
+test('ten minutes without a touch: it stops asking and says the times may be old; any touch asks at once', async () => {
+  const p = await open()
+  p.row(1).click()
+  await p.calls[0].answer()
+  assert.equal(p.q('li.open .fresh').textContent, 'These times update by themselves.')
+  p.ahead(601_000)
+  await new Promise((r) => setTimeout(r, 1100))
+  assert.equal(p.q('li.open .fresh button').textContent, 'These times may be old. Tap to check again.')
+  await new Promise((r) => setTimeout(r, 1100))
+  assert.equal(p.calls.length, 1, 'nothing is asked while it rests')
+  p.window.dispatchEvent(new p.window.Event('pointerdown'))
+  await tick()
+  assert.equal(p.calls.length, 2)
+  assert.ok(p.q('li.open .times.old'), 'faint until the answer')
+  assert.equal(p.q('li.open .fresh button'), null)
+  await p.calls[1].answer()
+  assert.equal(p.q('li.open .times.old'), null)
+  assert.equal(p.q('li.open .fresh').textContent, 'These times update by themselves.')
+  assert.deepEqual(p.errors, [])
+})
+
+// The page looks once a second whether it is time
+const look = () => new Promise((r) => setTimeout(r, 1100))
+const times = (p) => [...p.d.querySelectorAll('li.open .times li')]
+async function opened(backend) {
+  const p = await open(PAGE, backend)
+  p.row(1).click()
+  await p.calls[0].answer()
+  return p
+}
+
+test('an open service is asked for again after a minute and the random wait, not before, and then not at once', async () => {
+  const p = await opened()
+  p.ahead(59_000)
+  await look()
+  assert.equal(p.calls.length, 1, 'not inside a minute')
+  p.ahead(8_000)
+  await look()
+  assert.equal(p.calls.length, 1, 'the wait is 60 s plus its random part, here 10 s')
+  p.ahead(4_000)
+  await look()
+  assert.equal(p.calls.length, 2, 'the refresh is on')
+  assert.ok(new URL(p.calls[1].url, 'https://clozest.in').searchParams.get('day'), 'the day on screen is asked for')
+  await p.calls[1].answer()
+  await look()
+  assert.equal(p.calls.length, 2)
+  assert.deepEqual(p.errors, [])
+})
+
+test('nothing is asked while the page is hidden; coming back after more than 30 s asks once', async () => {
+  const p = await opened()
+  p.hide(true)
+  p.ahead(200_000)
+  await look()
+  assert.equal(p.calls.length, 1)
+  p.hide(false)
+  await look()
+  assert.equal(p.calls.length, 2)
+})
+
+test('after a failed refresh it waits again; after two it says so, and the times stay', async () => {
+  const p = await opened()
+  const shown = times(p).length
+  p.ahead(71_000)
+  await look()
+  await p.calls[1].fail()
+  await look()
+  assert.equal(p.calls.length, 2, 'no pause after a failure')
+  assert.equal(p.q('li.open .check'), null)
+  p.ahead(71_000)
+  await look()
+  await p.calls[2].status(429)
+  await look()
+  assert.equal(p.calls.length, 3)
+  assert.match(p.q('li.open p.check').textContent, /Couldn.t check the times again/)
+  assert.equal(times(p).length, shown)
+})
+
+test('a time taken since the last look is crossed out where it stands', async () => {
+  const plain = contract()
+  const p = await opened(plain)
+  const before = times(p).map((n) => n.dataset.t)
+  const taken = before[2]
+  p.ahead(71_000)
+  await look()
+  await p.calls[1].answer((url) => {
+    const [status, body] = plain(url)
+    const free = body.day?.free
+    if (!free) return [status, body]
+    const rest = (l) => l?.filter((x) => x.time !== taken)
+    return [status, { ...body, day: { ...body.day, free: { ...free, times: rest(free.times), starts: rest(free.starts) } } }]
+  })
+  assert.deepEqual(times(p).map((n) => n.dataset.t), before)
+  assert.deepEqual(times(p).filter((n) => n.classList.contains('taken')).map((n) => n.dataset.t), [taken])
+  assert.equal(p.q('#said').textContent, '1 time is no longer free.')
+})
+
+test('a photo opened on the page is closed by Back, without a new entry', async () => {
+  const p = await open(PAGE, contract({ frontPhotoUrl: 'https://photos.clozest.in/front.jpg' }))
+  const length = p.window.history.length
+  p.q('.topphoto').click()
+  await look()
+  assert.equal(p.window.location.hash, '#v1')
+  assert.equal(p.window.history.length, length + 1)
+  p.q('#v1 .shutview').click()
+  await look()
+  assert.equal(p.window.location.hash, '', 'Close goes back, it does not add or replace')
+  assert.deepEqual(p.errors, [])
 })

@@ -18,12 +18,8 @@ const failed = (img) => {
   const hero = box.closest('.hero')
   const part = box.closest('.inside')
   box.remove()
-  // The top picture didn't load: the drawn shop front, with the name on it as before
-  if (hero) {
-    hero.classList.add('plain')
-    const front = document.getElementById('front')
-    if (front) hero.insertBefore(front.content.cloneNode(true), hero.querySelector('.nameplate'))
-  }
+  // The top picture didn't load: plain blue, with the name on it as before
+  hero?.classList.add('plain')
   if (part && !part.querySelector('li')) {
     part.remove()
     document.querySelector('.toinside')?.remove()
@@ -58,20 +54,29 @@ function inPlace() {
   let soon
   let here = location.pathname + location.search
 
-  // An answer is used again for 60 seconds; one without free times is asked for again
+  // Time that only goes forward, whatever the phone's clock is set to
+  const clock = () => performance.now()
+
+  // Of an answer only the open service's box and the bar are kept: not the whole page, and only the last few. It is used
+  // again for 60 seconds; one without free times is asked for again
   const page = (url, fresh) => {
     // The same address with its parts in another order is the same answer
     const u = new URL(url, location.href)
     u.searchParams.sort()
     const key = u.pathname + u.search
+    for (const [k, v] of kept) if (clock() - v.at >= 60_000) kept.delete(k)
     const hit = kept.get(key)
-    if (!fresh && hit && Date.now() - hit.at < 60_000) return hit.got
+    if (!fresh && hit) return hit.got
     const got = fetch(url, { signal: AbortSignal.timeout?.(10_000) }).then(async (r) => {
       if (!r.ok && r.status !== 404) throw new Error(String(r.status))
-      return new DOMParser().parseFromString(await r.text(), 'text/html')
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html')
+      const box = doc.getElementById(`s-${u.searchParams.get('service')}`)?.querySelector('.when')
+      return { box: box ? document.importNode(box, true) : null, bar: doc.querySelector('.bar')?.innerHTML }
     })
-    kept.set(key, { at: Date.now(), got })
-    got.then((d) => d.querySelector('.when .days') || kept.delete(key), () => kept.delete(key))
+    kept.delete(key)
+    kept.set(key, { at: clock(), got })
+    if (kept.size > 6) kept.delete(kept.keys().next().value)
+    got.then((a) => a.box?.querySelector('.days') || kept.delete(key), () => kept.delete(key))
     return got
   }
 
@@ -107,7 +112,7 @@ function inPlace() {
   // Scrolling is the person's: once they do it after a tap, the page no longer moves itself
   let moved = false
   let touched = 0
-  const busy = () => (touched = Date.now())
+  const busy = () => (touched = performance.now())
   for (const type of ['touchstart', 'touchmove', 'wheel']) addEventListener(type, () => ((moved = true), busy()), { passive: true })
   for (const type of ['scroll', 'pointerdown']) addEventListener(type, busy, { passive: true })
   addEventListener('keydown', (e) => {
@@ -116,16 +121,22 @@ function inPlace() {
   })
   // The tapped row stays under the finger while a box above it closes, or goes smoothly to `to` from the top
   let following = 0
+  let holding // the row being held, and where it is meant to be on screen right now
   const place = (row, to) => {
     const my = ++following
-    const from = row.getBoundingClientRect().top
+    // Taken over from a hold of the same row: its place, not wherever the row is between two frames
+    const from = holding?.row === row ? holding.at : row.getBoundingClientRect().top
+    holding = { row, at: from }
     const start = performance.now()
     const step = () => {
-      if (my !== following || moved) return
+      if (my !== following) return
+      if (moved) return (holding = null)
       const k = still.matches ? 1 : Math.min(1, (performance.now() - start) / 280)
-      const off = row.getBoundingClientRect().top - (from + ((to ?? from) - from) * (1 - (1 - k) ** 3))
+      holding.at = from + ((to ?? from) - from) * (1 - (1 - k) ** 3)
+      const off = row.getBoundingClientRect().top - holding.at
       if (Math.abs(off) >= 1) scrollBy(0, off)
       if (performance.now() - start < 320) requestAnimationFrame(step)
+      else holding = null
     }
     requestAnimationFrame(step)
   }
@@ -178,10 +189,10 @@ function inPlace() {
   // Said only where this script runs: without it the times don't change by themselves
   const promise = (box) => {
     const note = box?.querySelector('p.hint')
-    if (note && box.querySelector('.times') && !note.dataset.minute) {
-      note.dataset.minute = '1'
-      note.append(` ${words.minutely}`)
-    }
+    if (!note || !box.querySelector('.times') || box.querySelector('.fresh')) return
+    const line = make('p', 'fresh')
+    line.textContent = words.minutely
+    note.after(line)
   }
   // The same cells stay, so the chosen day fades over and focus stays
   const sameDays = (days, next) => {
@@ -198,29 +209,66 @@ function inPlace() {
     })
     return true
   }
-  const newBar = (doc) => {
-    const next = doc.querySelector('.bar')
-    if (bar && next && bar.innerHTML !== next.innerHTML) bar.innerHTML = next.innerHTML
+  const newBar = (answer) => {
+    if (bar && answer.bar !== undefined && bar.innerHTML !== answer.bar) bar.innerHTML = answer.bar
   }
-  const boxIn = (doc, li) => {
-    const box = doc.getElementById(li.id)?.querySelector('.when')
-    if (!box) return null
-    const got = document.importNode(box, true)
+  const boxIn = (answer) => {
+    if (!answer.box) return null
+    const got = answer.box.cloneNode(true)
     for (const n of got.querySelectorAll('[role=status]')) n.removeAttribute('role')
     return got
   }
 
-  /* ---- the open times, asked for again every minute while somebody can see them ---- */
-  let answered = Date.now()
-  let due = answered + 60_000
+  /* ---- the open times, asked for again while somebody can see them ---- */
+  // A minute and a bit, never the same bit: people who arrived together don't keep asking together
+  const soonest = () => clock() + 60_000 + Math.random() * 20_000
+  let answered = clock()
+  let answeredAt = Date.now()
+  let due = soonest()
   let asking = false
   let fails = 0
-  let saidAt = 0
-  const fresh = () => {
-    answered = Date.now()
-    due = answered + 60_000
-    fails = 0
+  let saidAt = -Infinity
+  let acted = clock() // when somebody last did anything here
+  let idle = false
+  // Current again: the plain line comes back where "may be old" stood
+  const plainLine = () => {
+    for (const n of services.querySelectorAll('.fresh')) n.textContent = words.minutely
   }
+  const current = () => {
+    plainLine()
+    for (const n of services.querySelectorAll('.times.old')) n.classList.remove('old')
+  }
+  const fresh = () => {
+    answered = clock()
+    answeredAt = Date.now()
+    due = soonest()
+    fails = 0
+    idle = false
+    current()
+  }
+  // Ten minutes with no touch, scroll, key or mouse: nobody may be looking, so stop asking, and say so
+  const rest10 = () => {
+    const box = services.querySelector('li.open .fold:not(.closing):not([aria-busy]) > .when')
+    const line = box?.querySelector('.fresh')
+    if (!line) return
+    idle = true
+    const again = make('button', 'old')
+    again.type = 'button'
+    again.textContent = words.old
+    line.replaceChildren(again)
+  }
+  // Anybody back: ask at once. Until the answer the times stay, faint
+  const act = () => {
+    acted = clock()
+    if (!idle) return
+    idle = false
+    for (const n of services.querySelectorAll('li.open .times')) n.classList.add('old')
+    plainLine()
+    fails = 1
+    due = 0
+    refresh(true)
+  }
+  for (const type of ['touchstart', 'touchmove', 'wheel', 'scroll', 'pointerdown', 'pointermove', 'keydown']) addEventListener(type, act, { passive: true })
   const partOf = (t) => (t < '12:00' ? 0 : t < '17:00' ? 1 : 2)
   // All the day's times are shown: a taken one stays where it was, crossed out; a new one fades in at its place
   const merge = (box, got) => {
@@ -250,18 +298,18 @@ function inPlace() {
       if (after) after.before(n)
       else near.at(-1).after(n)
     }
-    if (gone && Date.now() - saidAt >= 60_000) {
-      saidAt = Date.now()
+    if (gone && clock() - saidAt >= 60_000) {
+      saidAt = clock()
       said.textContent = gone === 1 ? words.gone1 : words.gone.replace('{n}', gone)
     }
     return true
   }
-  const update = (li, doc) => {
-    const got = boxIn(doc, li)
+  const update = (li, answer) => {
+    const got = boxIn(answer)
     if (!got) return location.reload()
     const box = li.querySelector('.fold:not(.closing) > .when')
     for (const n of box.querySelectorAll('.check')) n.remove()
-    newBar(doc)
+    newBar(answer)
     if (!sameDays(box.querySelector('.days'), got.querySelector('.days'))) return
     const text = (of, q) => [...of.querySelectorAll(q)].map((n) => n.textContent).join('|')
     const all = (of) => of.querySelector('.times') && !of.querySelector('.some')
@@ -292,38 +340,45 @@ function inPlace() {
     box.append(note, again)
     said.textContent = words.check
   }
-  const refresh = () => {
+  const refresh = (now) => {
+    if (idle) return
+    if (!now && !document.hidden && clock() - acted >= 600_000) return rest10()
     const li = services.querySelector('li.open')
     const box = li?.querySelector('.fold:not(.closing):not([aria-busy]) > .when')
     const chosen = box?.querySelector('.days a.cur')
-    if (!chosen || asking || document.hidden || Date.now() < due || Date.now() - touched < 1000) return
+    if (!chosen || asking || document.hidden || clock() < due || (!now && clock() - touched < 1000)) return
     // The day on screen is asked for, so that one which fills up says so
     const u = new URL(here, location.href)
     u.searchParams.set('day', new URL(chosen.href).searchParams.get('day'))
     const my = turn
     asking = true
     const failed = () => {
-      due = Date.now() + 60_000
+      due = soonest()
+      current()
       if (my === turn && ++fails >= 2) unchecked(li)
     }
     page(u.pathname + u.search, true)
-      .then((doc) => {
+      .then((answer) => {
         if (my !== turn) return
         // An answer that says the times didn't load is no answer: what is on screen stays
-        if (doc.getElementById(li.id)?.querySelector('.when') && !doc.getElementById(li.id).querySelector('.days')) return failed()
+        if (answer.box && !answer.box.querySelector('.days')) return failed()
         fresh()
-        update(li, doc)
+        update(li, answer)
       }, failed)
       .finally(() => (asking = false))
   }
-  setInterval(refresh, 1000)
+  setInterval(() => refresh(), 1000)
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && Date.now() - answered > 30_000) due = Date.now()
+    if (document.hidden) return
+    // In doubt, ask: a sleeping phone may stop one clock, and the other can be set back
+    const since = Date.now() - answeredAt
+    if (clock() - answered > 30_000 || since > 30_000 || since < 0) due = 0
+    act()
   })
 
   /* ---- a tap ---- */
-  const fill = (li, doc) => {
-    const got = boxIn(doc, li)
+  const fill = (li, answer) => {
+    const got = boxIn(answer)
     // Gone, paused, or the general page: show that page itself
     if (!got) return location.reload()
     const fold = li.querySelector('.fold:not(.closing)')
@@ -344,7 +399,7 @@ function inPlace() {
     fresh()
     glide(fold, from, fold.scrollHeight)
     tell(box)
-    newBar(doc)
+    newBar(answer)
     reveal(li)
   }
   // "The times didn't load. Try again", where the times were
@@ -376,7 +431,7 @@ function inPlace() {
       clearTimeout(pending)
       then()
     }
-    page(url).then((doc) => done(() => fill(li, doc)), () => done(() => fail(li, url)))
+    page(url).then((answer) => done(() => fill(li, answer)), () => done(() => fail(li, url)))
   }
   const openBox = (li, box) => {
     const fold = make('div', 'fold')
@@ -385,13 +440,17 @@ function inPlace() {
     return fold
   }
 
+  let release
   const tapRow = (row) => {
     const li = row.parentElement
     const was = li.classList.contains('open')
     clearTimeout(soon)
     moved = false
-    const top = row.getBoundingClientRect().top
     place(row)
+    // While one box closes and another opens the list keeps its height, or a short page pulls the row away
+    clearTimeout(release)
+    services.style.minHeight = was ? '' : `${height(services)}px`
+    release = setTimeout(() => (services.style.minHeight = ''), 700)
     for (const other of services.querySelectorAll('li.open')) close(other)
     if (was) {
       turn++
@@ -466,8 +525,7 @@ function inPlace() {
       for (const n of a.parentElement.querySelectorAll('.check')) n.remove()
       fails = 1
       due = 0
-      touched = 0
-      refresh()
+      refresh(true)
     }
     else if (a.matches('.day, .next')) tapDay(a)
     else return

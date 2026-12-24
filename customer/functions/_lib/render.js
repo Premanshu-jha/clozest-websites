@@ -73,11 +73,6 @@ const PLAY_ICON = svg('<path d="M8 5v14l11-7Z"/>', 16)
 const NET = svg('<path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/>', 40)
 const SHUT = `<svg class="shut" viewBox="0 0 220 170" aria-hidden="true"><rect x="22" y="42" width="176" height="116" rx="6" fill="#15305f" stroke="#5a7bb5" stroke-width="3"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M34 ${74 + i * 12}H186" stroke="#5a7bb5" stroke-width="3"/>`).join('')}<path d="M12 42 30 12H190L208 42Z" fill="#1c63c4"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M${12 + i * 28} 42a14 14 0 0 0 28 0z" fill="${i % 2 ? '#eef3ff' : '#3d9bff'}"/>`).join('')}<rect x="96" y="138" width="28" height="8" rx="4" fill="#ffbe7b"/></svg>`
 const SHARE = svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/>', 18)
-// Our own drawing, in our blues: where there is no picture, or none loaded. No people, nothing that looks like a photo
-const rect = (x, y, w, h, fill, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${r ? ` rx="${r}"` : ''}/>`
-// A window with a mirror, and a salon chair in front of it
-const bay = (x) => `${rect(x - 4, 40, 100, 116, '#0f2752', 8)}${rect(x, 44, 92, 108, '#7fb2ee', 5)}<path d="M${x + 18} 44 ${x} 88V44ZM${x + 66} 44 ${x + 22} 152H${x + 8}L${x + 52} 44Z" fill="#fff" opacity=".3"/>${rect(x + 30, 78, 32, 38, '#15305f', 12)}${rect(x + 24, 112, 44, 14, '#15305f', 6)}${rect(x + 18, 104, 8, 20, '#15305f', 3)}${rect(x + 66, 104, 8, 20, '#15305f', 3)}${rect(x + 43, 126, 6, 18, '#15305f')}${rect(x + 28, 143, 36, 6, '#15305f', 3)}`
-export const FRONT = `<svg class="front" viewBox="0 0 360 240" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${rect(0, 0, 360, 240, '#2b5ca6')}${bay(20)}${bay(248)}${rect(132, 36, 96, 134, '#0f2752', 6)}${rect(140, 44, 80, 126, '#1f4683', 3)}${rect(150, 54, 60, 72, '#7fb2ee', 30)}<circle cx="208" cy="140" r="4" fill="#ffbe7b"/>${rect(0, 170, 360, 70, '#15305f')}${rect(0, 170, 360, 4, '#3d77c4')}</svg>`
 const iconName = (s) => {
   const asked = iconOf({ name: String(s.name), icon: s.icon })
   return ICON_DRAWINGS[asked] ? asked : 'OTHER'
@@ -264,7 +259,7 @@ function servicesPart(view, t, today, now, solo) {
   if (!tap) return part(line + lists)
   // For page.js, which opens a row in place: its words, what it says when the times don't come, and where it announces them
   const script = `<template id="oops"><div class="when"><p class="warn">${esc(t('timesFailed'))}</p><a class="next" href="">${esc(t('common.retry'))}</a></div></template><p class="vh" id="said" role="status"></p>`
-  const said = { see: 'seeTimes', hide: 'hideTimes', minutely: 'minutely', check: 'checkFail', retry: 'common.retry', gone1: 'gone1', gone: 'goneN', changed: 'someChanged' }
+  const said = { see: 'seeTimes', hide: 'hideTimes', minutely: 'minutely', check: 'checkFail', retry: 'common.retry', gone1: 'gone1', gone: 'goneN', changed: 'someChanged', old: 'timesOld' }
   return part(line + lists + script, Object.entries(said).map(([name, key]) => ` data-${name}="${esc(t(key))}"`).join(''))
 }
 
@@ -442,13 +437,13 @@ export async function renderSalon(view) {
     const ai = card.madeWithAi && cardPhoto ? `<span id="ai" class="ai">${esc(t('card.ai'))}</span>` : ''
     // His own picture is shown as it is: his words, or the ready line he picked, go under it
     const said = card.design === 0 && cardPhoto ? data.text?.trim() || (typeof data.line === 'string' && /^[A-Z]+$/.test(data.line) ? lineText(data.line, lang, data.services) : '') : ''
-    cardHtml = `<div class="cardbox${card.design === 0 ? ' own' : ''}"><div id="card" data-pic="card">${fallback ? `<img src="${esc(fallback)}" alt="${esc(name)}">` : FRONT}</div>${ai}</div>${said ? `<p class="said">${esc(said)}</p>` : ''}`
+    cardHtml = `<div class="cardbox${card.design === 0 ? ' own' : ''}"><div id="card" data-pic="card">${fallback ? `<img src="${esc(fallback)}" alt="${esc(name)}">` : `<b>${esc(name)}</b>`}</div>${ai}</div>${said ? `<p class="said">${esc(said)}</p>` : ''}`
     scripts = `\n<script type="application/json" id="card-data">${json(data)}</script><script type="module" src="/web/card.js?v=${V.card}"></script>`
   }
 
   /* the top: one picture of the salon (its front, else the first from inside) with its name on it; with none, or one
-     that doesn't load, a drawn shop front. The others are all under "Inside the salon" */
-  const main = photos.length ? `<div data-pic="small"><a class="topphoto" href="#v1"><img src="${esc(photos[0])}" alt="${esc(`${name}. ${t('look.photoOf', { at: 1, total: photos.length })}`)}" fetchpriority="high"></a></div><template id="front">${FRONT}</template>` : FRONT
+     that doesn't load, plain blue. The others are all under "Inside the salon" */
+  const main = photos.length ? `<div data-pic="small"><a class="topphoto" href="#v1"><img src="${esc(photos[0])}" alt="${esc(`${name}. ${t('look.photoOf', { at: 1, total: photos.length })}`)}" fetchpriority="high"></a></div>` : ''
   const toInside = photos.length > 1 ? `<a class="toinside" href="#inside">${esc(t('inside'))} <span aria-hidden="true">↓</span></a>` : ''
   const hero = `<div class="hero${photos.length ? '' : ' plain'}" id="photos"><div class="awning" aria-hidden="true"></div>${main}${toInside}<div class="nameplate${[...name].length > 24 ? ' long' : ''}"><h1>${esc(name)}</h1>${area ? `<p>${PIN} ${esc(area)}</p>` : ''}</div></div>`
   const booking = kind === 'android' && !paused

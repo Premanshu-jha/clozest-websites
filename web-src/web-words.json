@@ -65,14 +65,15 @@
   "newOnClozest": "New on Clozest",
   "walkNow": "Open now. Just walk in.",
   "soonBook": "Soon: book this salon in the Clozest app",
-  "minutely": "These times update every minute.",
+  "minutely": "These times update by themselves.",
   "checkFail": "Couldn't check the times again.",
   "gone1": "1 time is no longer free.",
   "goneN": "{n} times are no longer free.",
   "someChanged": "Some times changed.",
   "dayShutShort": "Closed",
   "dayFullShort": "Full",
-  "walkAny": "Walk in when the salon is open."
+  "walkAny": "Walk in when the salon is open.",
+  "timesOld": "These times may be old. Tap to check again."
  },
  "hi": {
   "wrong": "इस पेज पर कुछ ग़लत है? {email} पर लिखें",
@@ -140,14 +141,15 @@
   "newOnClozest": "Clozest पर नया",
   "walkNow": "अभी खुला है। सीधे आ जाएँ।",
   "soonBook": "जल्द ही यह सैलून Clozest ऐप में बुक कर सकेंगे",
-  "minutely": "ये समय हर मिनट अपडेट होते हैं।",
+  "minutely": "ये समय अपडेट होते हैं।",
   "checkFail": "समय दोबारा जाँच नहीं पाए।",
   "gone1": "1 समय अब ख़ाली नहीं है।",
   "goneN": "{n} समय अब ख़ाली नहीं हैं।",
   "someChanged": "कुछ समय बदल गए हैं।",
   "dayShutShort": "बंद",
   "dayFullShort": "भरा",
-  "walkAny": "सैलून खुला हो तब आ जाएँ।"
+  "walkAny": "सैलून खुला हो तब आ जाएँ।",
+  "timesOld": "ये समय पुराने हो सकते हैं। दोबारा देखने के लिए टैप करें।"
  },
  "te": {
   "wrong": "ఈ పేజీలో ఏదైనా తప్పు ఉందా? {email} కు రాయండి",
@@ -215,14 +217,15 @@
   "newOnClozest": "Clozest లో కొత్తది",
   "walkNow": "ఇప్పుడు తెరిచి ఉంది. నేరుగా రండి.",
   "soonBook": "త్వరలో ఈ సెలూన్‌ను Clozest యాప్‌లో బుక్ చేయవచ్చు",
-  "minutely": "ఈ టైమ్‌లు ప్రతి నిమిషం అప్‌డేట్ అవుతాయి.",
+  "minutely": "ఈ టైమ్‌లు అప్‌డేట్ అవుతాయి.",
   "checkFail": "టైమ్‌లను మళ్లీ చెక్ చేయలేకపోయాం.",
   "gone1": "1 టైమ్ ఇక ఖాళీగా లేదు.",
   "goneN": "{n} టైమ్‌లు ఇక ఖాళీగా లేవు.",
   "someChanged": "కొన్ని టైమ్‌లు మారాయి.",
   "dayShutShort": "బంద్",
   "dayFullShort": "నిండింది",
-  "walkAny": "సెలూన్ తెరిచి ఉన్నప్పుడు రండి."
+  "walkAny": "సెలూన్ తెరిచి ఉన్నప్పుడు రండి.",
+  "timesOld": "ఈ టైమ్‌లు పాతవి కావచ్చు. మళ్లీ చూడటానికి నొక్కండి."
  },
  "ta": {
   "wrong": "இந்தப் பக்கத்தில் ஏதாவது தவறா? {email} க்கு எழுதுங்கள்",
@@ -290,14 +293,15 @@
   "newOnClozest": "Clozest-இல் புதியது",
   "walkNow": "இப்போது திறந்துள்ளது. நேராக வாருங்கள்.",
   "soonBook": "விரைவில் இந்த சலூனை Clozest ஆப்பில் புக் செய்யலாம்",
-  "minutely": "இந்த நேரங்கள் ஒவ்வொரு நிமிடமும் அப்டேட் ஆகும்.",
+  "minutely": "இந்த நேரங்கள் அப்டேட் ஆகும்.",
   "checkFail": "நேரங்களை மீண்டும் சரிபார்க்க முடியவில்லை.",
   "gone1": "1 நேரம் இனி ஃப்ரீ இல்லை.",
   "goneN": "{n} நேரங்கள் இனி ஃப்ரீ இல்லை.",
   "someChanged": "சில நேரங்கள் மாறியுள்ளன.",
   "dayShutShort": "மூடல்",
   "dayFullShort": "ஃபுல்",
-  "walkAny": "சலூன் திறந்திருக்கும்போது வாருங்கள்."
+  "walkAny": "சலூன் திறந்திருக்கும்போது வாருங்கள்.",
+  "timesOld": "இந்த நேரங்கள் பழையவையாக இருக்கலாம். மீண்டும் பார்க்கத் தட்டுங்கள்."
  },
  "kn": {
   "wrong": "ಈ ಪುಟದಲ್ಲಿ ಏನಾದರೂ ತಪ್ಪಿದೆಯೇ? {email} ಗೆ ಬರೆಯಿರಿ",
@@ -365,14 +369,15 @@
   "newOnClozest": "Clozest ನಲ್ಲಿ ಹೊಸದು",
   "walkNow": "ಈಗ ತೆರೆದಿದೆ. ನೇರವಾಗಿ ಬನ್ನಿ.",
   "soonBook": "ಶೀಘ್ರದಲ್ಲೇ ಈ ಸಲೂನ್ ಅನ್ನು Clozest ಆ್ಯಪ್‌ನಲ್ಲಿ ಬುಕ್ ಮಾಡಬಹುದು",
-  "minutely": "ಈ ಸಮಯಗಳು ಪ್ರತಿ ನಿಮಿಷ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತವೆ.",
+  "minutely": "ಈ ಸಮಯಗಳು ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತವೆ.",
   "checkFail": "ಸಮಯಗಳನ್ನು ಮತ್ತೆ ಪರಿಶೀಲಿಸಲು ಆಗಲಿಲ್ಲ.",
   "gone1": "1 ಸಮಯ ಈಗ ಖಾಲಿ ಇಲ್ಲ.",
   "goneN": "{n} ಸಮಯಗಳು ಈಗ ಖಾಲಿ ಇಲ್ಲ.",
   "someChanged": "ಕೆಲವು ಸಮಯಗಳು ಬದಲಾಗಿವೆ.",
   "dayShutShort": "ರಜೆ",
   "dayFullShort": "ಭರ್ತಿ",
-  "walkAny": "ಸಲೂನ್ ತೆರೆದಿರುವಾಗ ಬನ್ನಿ."
+  "walkAny": "ಸಲೂನ್ ತೆರೆದಿರುವಾಗ ಬನ್ನಿ.",
+  "timesOld": "ಈ ಸಮಯಗಳು ಹಳೆಯದಾಗಿರಬಹುದು. ಮತ್ತೆ ನೋಡಲು ಒತ್ತಿ."
  },
  "mr": {
   "wrong": "या पानावर काही चुकीचे आहे का? {email} वर लिहा",
@@ -440,13 +445,14 @@
   "newOnClozest": "Clozest वर नवीन",
   "walkNow": "आत्ता उघडे आहे. थेट या.",
   "soonBook": "लवकरच हे सलून Clozest ॲपमध्ये बुक करता येईल",
-  "minutely": "या वेळा दर मिनिटाला अपडेट होतात.",
+  "minutely": "या वेळा अपडेट होतात.",
   "checkFail": "वेळा पुन्हा तपासता आल्या नाहीत.",
   "gone1": "1 वेळ आता मोकळी नाही.",
   "goneN": "{n} वेळा आता मोकळ्या नाहीत.",
   "someChanged": "काही वेळा बदलल्या आहेत.",
   "dayShutShort": "बंद",
   "dayFullShort": "भरले",
-  "walkAny": "सलून उघडे असताना या."
+  "walkAny": "सलून उघडे असताना या.",
+  "timesOld": "या वेळा जुन्या असू शकतात. पुन्हा पाहण्यासाठी टॅप करा."
  }
 }

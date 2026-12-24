@@ -16,7 +16,7 @@ export function CSS(lang) {
   ].join('')
   const family = script ? `Poppins,'${NAMES[script]}',system-ui,sans-serif` : 'Poppins,system-ui,sans-serif'
   // and, on a phone, a little less picture: their lines are taller, and the first service should still be in sight
-  const indic = script ? 'h1,h2,h3,h4{font-weight:600!important;line-height:1.4!important}@media (max-width:899px){.hero>[data-pic]{height:clamp(216px,31vh,300px)}.what{margin-top:-12px}.who1{font-size:15px}.who2 p{font-size:16px}}@media (min-width:900px){.hero,.hero.plain{min-height:430px}.what .services{gap:4px}}' : ''
+  const indic = script ? 'h1,h2,h3,h4{font-weight:600!important;line-height:1.4!important}@media (max-width:899px){.hero>[data-pic]{height:clamp(216px,31vh,300px)}.who1{font-size:15px}.who2 p{font-size:16px}}@media (min-width:900px){.hero{min-height:430px}.hero.plain{min-height:0}.what .services{gap:4px}}' : ''
   return `${fonts}:root{--bg:#0a1f44;--sf:#17386e;--rs:#1d447f;--in:#0f2752;--ln:#31578f;--ink:#eef3ff;--mu:#a9b9da;--lk:#6fb2ff;--act:#f58a07;--acti:#0a1f44;--ac:#ffbe7b;--gd:#3ddc97;--wn:#fbbf24;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-bottom:120px}html,body,body *{overflow-anchor:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ${family};display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;overflow-wrap:anywhere}
@@ -41,7 +41,7 @@ main{flex:1;padding-bottom:20px}
 h2{font-size:24px;line-height:1.3}
 section{scroll-margin-top:12px}
 .hero{position:relative;min-height:240px;border-radius:0 0 22px 22px;overflow:hidden;background:var(--sf)}
-.awning{position:absolute;left:0;right:0;top:0;z-index:2;height:18px;background:radial-gradient(circle at 14px 4px,#fff1e0 13.5px,transparent 14px) 0 0/56px 18px,radial-gradient(circle at 14px 4px,#ffbe7b 13.5px,transparent 14px) 28px 0/56px 18px;pointer-events:none}
+.awning{position:absolute;left:0;right:0;top:0;z-index:2;height:18px;background:radial-gradient(circle at 25% 4px,#fff1e0 13.5px,transparent 14px),radial-gradient(circle at 75% 4px,#ffbe7b 13.5px,transparent 14px);background-size:56px 18px;background-repeat:round no-repeat;pointer-events:none}
 .hero>[data-pic]{height:clamp(250px,38vh,330px)}
 .topphoto,.topphoto img{display:block;width:100%;height:100%}.topphoto img{object-fit:cover;object-position:50% 40%}
 .toinside{position:absolute;right:10px;top:22px;z-index:3;isolation:isolate;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;color:#fff;font-size:14px;font-weight:600;text-decoration:none}
@@ -50,8 +50,7 @@ section{scroll-margin-top:12px}
 .nameplate h1{font-size:30px;line-height:1.18;font-weight:700}
 .nameplate.long h1{font-size:24px}
 .nameplate p{display:flex;align-items:center;gap:6px;margin-top:2px;color:#ffd9ae;font-size:15px}.nameplate svg{flex:none;width:16px;height:16px}
-.front{display:block;width:100%;height:100%}.plain .nameplate{background:linear-gradient(rgba(15,39,82,0),#0f2752 36px)}.hero>.front{position:absolute;inset:0}
-.hero.plain{min-height:270px}.plain .nameplate{padding-top:28px}.plain .nameplate h1{font-size:34px}.plain .nameplate.long h1{font-size:28px}
+.hero.plain{display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;background:linear-gradient(160deg,#1f4a8c,#15305f 60%,#0f2752)}.plain .nameplate{position:static;padding-top:44px;background:none}.plain .nameplate h1{font-size:34px}.plain .nameplate.long h1{font-size:28px}
 .intro{display:flex;flex-direction:column;gap:2px;margin-top:-24px;padding:0 16px}
 .who1{font-size:16px}.who1 a{color:inherit;text-decoration:none;display:inline-block}
 .brandline{font-size:14px;color:var(--mu)}
@@ -116,6 +115,7 @@ span.ic:empty{background:var(--rs)}
 .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.9em,1fr));gap:0 2px;text-align:center;font-size:16px;font-weight:600}
 .times li{line-height:36px}.times i{font-style:normal;font-size:12px;font-weight:400;color:var(--mu)}
 .times small{display:block;margin-top:-6px;padding-bottom:4px;line-height:1.3;color:var(--mu);font-weight:400;font-size:13px}
+.times.old{opacity:.55}.fresh{display:flex;align-items:center;min-height:44px;color:var(--mu)}.fresh button{min-height:44px;width:100%;padding:0;border:0;background:none;color:var(--wn);font:inherit;font-size:13px;line-height:1.3;font-weight:600;text-align:left;cursor:pointer}
 .times li.taken{color:var(--mu);font-weight:400;text-decoration:line-through}
 .next{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);font-weight:600;text-decoration:none;padding:6px 12px;text-align:center}
 .inside ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -153,14 +153,14 @@ body:has(.view:target)::before{content:'';position:fixed;inset:0;z-index:9;backg
 .failed{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;font-size:14px;width:100%;height:100%}
 .failed .dot{color:var(--lk)}.failed .btn{font-size:15px;min-height:44px}
 .cardbox .failed{font-size:13px}
-@media (max-width:899px){.side{display:contents}.widedir{display:none}.hero,.intro{order:0}.what{order:1}.inside{order:2}.praise{order:3}.hours{order:4}.find{order:5}.mycard{order:6}.appcard{order:7}.salon footer{order:8}}
+@media (max-width:899px){.what{margin-top:-20px}.side{display:contents}.widedir{display:none}.hero,.intro{order:0}.what{order:1}.inside{order:2}.praise{order:3}.hours{order:4}.find{order:5}.mycard{order:6}.appcard{order:7}.salon footer{order:8}}
 @media (min-width:900px){
 .top,.salon,.bar>*{max-width:1144px}
 .top{min-height:64px}.brand img{height:40px}
-.salon{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-areas:'who who' 'what side' 'inside inside' 'foot foot';row-gap:48px;align-items:start}
+.salon{display:grid;grid-template-columns:calc((100% - 2px)*2/3 - 31px) minmax(0,1fr);grid-template-areas:'who who' 'what side' 'inside inside' 'foot foot';gap:48px 32px;align-items:start;padding-left:16px;padding-right:16px}.salon>section,.what>section,.side>section,.salon .appcard,.salon footer{margin-left:0;margin-right:0;padding-left:0;padding-right:0}.side>.appcard{padding:14px 16px}.side .mycard{align-items:flex-start}
 .salon.solo{grid-template-areas:'who who' 'what what' 'side side' 'inside inside' 'foot foot'}
-.who{grid-area:who;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin:0 16px;background:var(--sf);border:1px solid var(--ln);border-radius:24px;overflow:hidden}
-.hero,.hero.plain{border-radius:0;min-height:460px}
+.who{grid-area:who;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);background:var(--sf);border:1px solid var(--ln);border-radius:24px;overflow:hidden}
+.hero{border-radius:0;min-height:460px}.hero.plain{min-height:0}
 .hero>[data-pic]{position:absolute;inset:0;height:auto}
 .panel{display:flex;flex-direction:column;gap:8px;padding:16px 24px 10px}
 .intro{gap:4px;margin:0;padding:0}
@@ -169,13 +169,13 @@ body:has(.view:target)::before{content:'';position:fixed;inset:0;z-index:9;backg
 .share{order:3;align-self:center;min-height:36px;margin:0}
 .panel .hours{margin-top:auto;padding:0;gap:4px}.panel .hours h2{font-size:17px}.panel .hours dl{padding:0;border:0;background:none}.panel .hours dl div{padding:2px 0}
 h2{font-size:28px}
-.what{grid-area:what;margin-top:-16px}.what .services{gap:8px}.side{grid-area:side;display:flex;flex-direction:column;gap:48px}.side.stick{position:sticky;top:24px}.inside{grid-area:inside}
+.what{grid-area:what;margin-top:-16px}.what .services{gap:8px}.side{grid-area:side;display:flex;flex-direction:column;gap:48px;margin-top:-16px}.side.stick{position:sticky;top:24px}.inside{grid-area:inside}
 .salon footer{grid-area:foot;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}
-.solo .side{gap:0}
+.solo .side{gap:0;margin-top:0}
 .services h3{font-size:16px}.name{font-size:17px}.price{font-size:18px}.list>li{scroll-margin-top:24px}
 .cols,.cols.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}
 .cols.one>div:first-child .list{border-radius:18px;border-bottom:1px solid var(--ln)}.cols.one>div+div .list{border-radius:18px}
-.nameplate h1,.plain .nameplate h1{font-size:44px}.nameplate.long h1,.plain .nameplate.long h1{font-size:30px}.nameplate{padding:56px 28px 28px}.plain .nameplate{padding:36px 28px 28px}
+.nameplate h1{font-size:44px}.nameplate.long h1{font-size:30px}.plain .nameplate h1{font-size:56px}.plain .nameplate.long h1{font-size:36px}.nameplate{padding:56px 28px 28px}
 .inside ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .inside li,.inside li:last-child:nth-child(odd){grid-column:auto;aspect-ratio:3/2}.inside li:only-child{grid-column:1/3}
 .inside ul:has(li:first-child:nth-last-child(2)),.inside ul:has(li:first-child:nth-last-child(4)){grid-template-columns:1fr 1fr}
