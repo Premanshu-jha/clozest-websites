@@ -41,7 +41,7 @@ section{scroll-margin-top:12px}
 .awning{position:absolute;left:0;right:0;top:0;z-index:2;height:18px;background:radial-gradient(circle at 14px 4px,#f58a07 13.5px,transparent 14px) 0 0/56px 18px,radial-gradient(circle at 14px 4px,#ffe2c2 13.5px,transparent 14px) 28px 0/56px 18px;pointer-events:none}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;background:var(--rs)}
 .gal::-webkit-scrollbar{display:none}
-.gal li{flex:0 0 100%;scroll-snap-align:start;height:272px}
+.gal li{flex:0 0 100%;scroll-snap-align:start;height:clamp(200px,31vh,272px)}
 .gal li+li{margin-left:4px}
 .gal a,.gal img{display:block;width:100%;height:100%}.gal img{object-fit:cover;object-position:50% 40%}
 .count{position:absolute;right:10px;top:26px;z-index:2;padding:3px 10px;border-radius:999px;background:rgba(5,15,35,.75);font-size:13px;font-weight:600;pointer-events:none}
@@ -70,6 +70,10 @@ section{scroll-margin-top:12px}
 .services,.inside,.find,.hours,.praise{padding:0 16px;display:flex;flex-direction:column;gap:12px}
 .services h3{margin:6px 0 -4px;font-size:15px;color:var(--ac)}
 .hint{font-size:14px;color:var(--mu)}
+.dayline{font-weight:600;font-size:16px}.dayline.warn{font-size:15px}
+.going{opacity:.45}
+.turn{display:none;position:absolute;top:45%;z-index:3;align-items:center;justify-content:center;width:44px;height:56px;border:0;border-radius:12px;background:rgba(5,15,35,.75);color:#fff;font-size:30px;cursor:pointer}
+.turn.back{left:10px}.turn.on{right:10px}
 .list{background:var(--sf);border:1px solid var(--ln);border-radius:18px;overflow:hidden}
 .list>li{scroll-margin-top:16px}.list>li+li{border-top:1px solid var(--ln)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:64px;padding:10px 12px;color:var(--ink);text-decoration:none}
@@ -123,7 +127,7 @@ address{font-style:normal;font-size:16px}
 .failed{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;font-size:14px;width:100%;height:100%}
 .failed .dot{color:var(--lk)}.failed .btn{font-size:15px;min-height:44px}
 .cardbox .failed{font-size:13px}
-@media (max-width:899px){.side{display:contents}.widedir{display:none}.who{order:0}.mycard{order:1}.what{order:2}.inside{order:3}.find,.hours,.praise{order:4}.salon footer{order:5}}
+@media (max-width:899px){.side{display:contents}.widedir{display:none}.who{order:0}.what{order:1}.mycard{order:2}.inside{order:3}.find,.hours,.praise{order:4}.salon footer{order:5}}
 @media (min-width:900px){
 .top,.salon,.bar>*{max-width:1112px}
 .salon{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:'who who' 'what side' 'inside inside' 'foot foot';gap:32px;align-items:start;padding-top:8px}
@@ -136,6 +140,7 @@ address{font-style:normal;font-size:16px}
 .gal li{height:420px}.nameplate h1{font-size:36px}.nameplate.long h1{font-size:30px}.hero.plain{min-height:360px}
 .inside ul{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.inside li:nth-child(odd):last-child,.inside li:first-child:nth-last-child(odd){grid-column:auto;aspect-ratio:1}
 .narrowdir,.find.narrow,.bar.nobook{display:none}
+.turn{display:flex}.list>li{scroll-margin-top:min(60vh,460px)}
 .bar{align-items:center}.bar .btn{max-width:420px;margin:0 auto}
 }`
 }

@@ -8,7 +8,7 @@
  * Pages settings (names only), Production only: SALON_WEB_PAGE_SECRET (without it this page is off), EDGE_SECRET,
  * SALON_WEB_PAGE_PLAY_LISTED ("true" once the app is on Google Play). Never log a secret or an answer.
  */
-import { canTap, indiaToday, renderGone, renderSalon, respond } from './render.js'
+import { canTap, indiaToday, renderGone, renderSalon, respond, shutOn } from './render.js'
 
 const API = 'https://api.clozest.in'
 const HOST = 'https://clozest.in'
@@ -94,15 +94,29 @@ async function page(context) {
     if (open && canTap(found.data)) {
       view.service = open
       // A service without a day is today's, by India's date (never the visitor's clock)
-      const its = found.stale ? found : await look(context, ref, day ?? realDay(found.data.today) ?? indiaToday(), open)
+      const today = realDay(found.data.today) ?? indiaToday()
+      const its = found.stale ? found : await look(context, ref, keptDay(found.data, day ?? today), open)
       if (its.gone || !its.data) found = its
       else if (its.stale) view.failed = true
       else found = its
     }
   }
+  // A link with a day and no service: don't invite a tap for free times on a day the first service finds full
+  const first = found.data?.services[0]?.id
+  if (day && !view.service && !found.stale && UUID.test(first ?? '') && canTap(found.data) && keptDay(found.data, day) === day && !shutOn(found.data, day)) {
+    const its = await look(context, ref, day, first)
+    if (its.data?.day?.state === 'FULL') view.fullFor = first
+  }
   if (found.gone) return respond(await renderGone(view), 404)
   if (found.data) return respond(await renderSalon({ ...view, data: found.data, stale: found.stale }), 200)
   return general(context)
+}
+
+/** Made-up days share two entries: every past one, and every one further ahead than the salon takes bookings. */
+function keptDay(d, day) {
+  if (day < (realDay(d.today) ?? indiaToday())) return '2000-01-01'
+  const last = realDay(d.bookableUntil)
+  return last && day > last ? '9999-01-01' : day
 }
 
 /** { data, stale } | { gone } | {} (the general page) */
@@ -112,7 +126,8 @@ async function look(context, ref, day, service) {
   // One last good copy, under the salon's id; a short code only points to it, so a 404 on either address removes both
   const lastKey = (id) => `${HOST}/_salon_last/${id}`
   const codeKey = `${HOST}/_salon_code/${ref}`
-  const salonId = async () => (UUID.test(ref) ? ref : (await (await cache.match(codeKey))?.json())?.id)
+  const read = async (k) => (await cache.match(k))?.json().catch(() => null)
+  const salonId = async () => (UUID.test(ref) ? ref : (await read(codeKey))?.id)
   const drop = async () => {
     const id = await salonId()
     if (id) await cache.delete(lastKey(id))
@@ -121,8 +136,8 @@ async function look(context, ref, day, service) {
   const keep = (k, value, seconds) =>
     later(cache.put(k, new Response(JSON.stringify(value), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${seconds}` } })))
 
-  const hit = await cache.match(key)
-  if (hit) return await hit.json()
+  const hit = await read(key)
+  if (hit) return hit
 
   let answer = await ask(context.env, ref, day, service)
   // A day or service the backend won't take: the salon's page without them
@@ -154,8 +169,8 @@ async function look(context, ref, day, service) {
   }
   if (answer.status === 400) return {}
   const id = await salonId()
-  const last = id && (await cache.match(lastKey(id)))
-  return last ? { data: (await last.json()).data, stale: true } : {}
+  const last = id && (await read(lastKey(id)))
+  return last ? { data: last.data, stale: true } : {}
 }
 
 /** One try, 3 seconds. Nothing of the visitor's goes along. status 0: no answer, or not JSON. */

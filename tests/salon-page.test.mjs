@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { ID, IPHONE, NINE, PHOTO, SERVICE, contract, freeDay, haircut, later, memoryCache, offer, salon, serviceId, visit } from './fake.mjs'
+import { ID, IPHONE, NINE, PHOTO, SERVICE, contract, freeDay, haircut, isGeneral, later, memoryCache, offer, salon, serviceId, visit } from './fake.mjs'
 
 const PAGE = `/salons/${ID}`
 const general = await readFile(new URL('../customer/404.html', import.meta.url), 'utf8')
@@ -41,11 +41,12 @@ test('install, then the same salon and day: from= and day= go to Play, from= nev
   assert.equal(new URL(href(fromAnswer)).searchParams.get('referrer'), 'from=2040')
 })
 
-test('a link with a day: said above the services, no row open, one call, the button carries the day', async () => {
+test('a link with a day: said under the name, no row open, the button carries the day', async () => {
   const r = await visit(`${PAGE}?day=${later(1)}`, { backend: withDay() })
   assert.match(r.text, /Tap a service to see free times on \w+/)
   assert.ok(!r.html.includes('class="times"') && href(r).includes(`?day=${later(1)}#Intent`))
-  assert.equal(r.asked.length, 1)
+  assert.ok(r.html.indexOf('class="dayline') < r.html.indexOf('<section class="services"'))
+  assert.equal(r.asked.length, 2)
   assert.ok(r.asked[0].url.endsWith(`/api/v1/web/salons/${ID}`))
 })
 
@@ -123,7 +124,7 @@ test('over for today, no day in the link: the next free day', async () => {
 test('nothing free in the next days', async () => {
   for (const state of ['FULL', 'NOT_YET', 'CLOSED']) {
     const r = await visit(`${OPEN}&day=${later(1)}`, { backend: withDay(state, { free: null }) })
-    assert.ok(r.text.includes('No free times in the next days. Ask the salon.'), state)
+    assert.ok(r.text.includes('No free times in the next days.'), state)
     assert.ok(!r.html.includes('class="times"'))
   }
 })
@@ -169,13 +170,10 @@ test('with a card and a video link; an AI picture is marked and never the previe
   assert.ok(!plain.html.includes('id="ai"') && !plain.html.includes('javascript:'))
 })
 
-test('paused: the reason line, today or with its date', async () => {
-  const until = `${later(3)}T12:30:00Z`
-  const r = await visit(PAGE, { backend: [200, salon({ takingBookings: false, pausedUntil: until })] })
-  assert.ok(r.text.includes("This salon isn't taking bookings until") && r.text.includes('6:00 PM'))
-  assert.ok(!r.text.includes('Open till'))
-  const no = await visit(PAGE, { backend: [200, salon({ takingBookings: false })] })
-  assert.ok(no.text.includes("This salon isn't taking bookings now."))
+test('paused: one line about online booking; open or closed and the hours stay; no Book button', async () => {
+  const r = await visit(PAGE, { backend: contract({ takingBookings: false, pausedUntil: `${later(3)}T12:30:00Z` }) })
+  assert.ok(r.text.includes('Not taking online bookings now.') && r.text.includes('Open today till 8 PM.') && r.text.includes('All hours'))
+  assert.ok(!r.text.includes('Book in the Clozest app') && !r.text.includes("You can't book online yet"))
 })
 
 test('gone: 404, said plainly, the last good copy dropped, remembered for a minute', async () => {
@@ -299,8 +297,9 @@ test('only a service the salon has is ever asked for or kept', async () => {
   const other = '77777777-2222-4333-8444-555555555555'
   const cache = memoryCache()
   const first = await visit(`${PAGE}?day=${later(1)}&service=${other}`, { cache, backend: withDay() })
-  assert.equal(first.asked.length, 1)
-  assert.ok(!first.asked[0].url.includes('service=') && !first.html.includes(other))
+  // The plain answer, and the salon's own first service for the day: never the unknown one
+  assert.equal(first.asked.length, 2)
+  assert.ok(first.asked.every((a) => !a.url.includes(other)) && !first.html.includes(other))
   const again = await visit(`${PAGE}?service=88888888-2222-4333-8444-555555555555`, { cache, backend: withDay() })
   assert.equal(again.asked.length, 0)
   assert.ok([...cache.store.keys()].every((k) => !k.includes('77777777') && !k.includes('88888888')))
@@ -324,7 +323,7 @@ test('paused, or no hours given: rows are not tappable and no times are asked fo
 test('a long list is grouped; photos, address, hours, praise and holidays are on the page', async () => {
   const inside = [1, 2, 3, 4, 5, 6].map((n) => PHOTO(`in${n}`))
   const r = await visit(PAGE, { backend: contract({ insidePhotoUrls: inside, brand: { name: 'Sample Salons', branchName: 'Yapral', branches: 3 } }, { closed: [2] }) })
-  for (const s of ['Hair', 'Beard and shave', 'Face, skin and body', 'Hands and feet', 'Make-up and mehendi', '7 photos', 'Inside the salon', 'Shop 4, Sample Road', 'Page by Clozest', 'Yapral, Secunderabad 500087', 'Opening hours', 'Monday', '10 AM – 9 PM', 'Closed on', 'What customers praise', 'Clean (9)', 'Sample Salons · Yapral · 3 branches'])
+  for (const s of ['Hair', 'Beard and shave', 'Face, skin and body', 'Hands and feet', 'Make-up and mehendi', '7 photos', 'Inside the salon', 'Shop 4, Sample Road', 'Page by Clozest', 'Yapral, Secunderabad 500087', 'Opening hours', 'Monday', '10 AM – 9 PM', 'Closed · ', 'What customers praise', 'Clean (9)', 'Sample Salons · Yapral · 3 branches'])
     assert.ok(r.text.includes(s), s)
   assert.ok(!r.text.includes('Neighbourhood'), 'no level: it says little to a stranger')
   assert.equal(r.text.split("Men's Salon").length - 1, 1, 'the kind is said once')
@@ -398,7 +397,7 @@ test('an offer that is not lower is not one; a pause that has passed is over; th
 
 test('iPhone with free times: says we cannot keep one here', async () => {
   const r = await visit(OPEN, { ua: IPHONE, backend: withDay() })
-  assert.ok(r.text.includes('Free right now, but not kept for you.'))
+  assert.ok(r.text.includes('Free right now, but someone may take one before you come.'))
 })
 
 test('everything is escaped; only our photo store and https links', async () => {
@@ -450,4 +449,129 @@ test('a service with no minutes told shows none; directions beside the Book butt
   assert.ok(r.html.includes('class="widedir"') && r.html.includes('class="narrowdir"'))
   const soon = await visit(PAGE, { env: { SALON_WEB_PAGE_PLAY_LISTED: '' } })
   assert.ok(!soon.html.includes('class="narrowdir"') && soon.html.includes('class="bar nobook"'))
+})
+
+test('no line sends anyone to ask the salon: there is no way to yet', async () => {
+  const backend = contract({}, { full: [1] })
+  for (const r of [await visit(OPEN, { backend }), await visit(PAGE, { backend, env: { SALON_WEB_PAGE_PLAY_LISTED: '' } }), await visit(PAGE, { backend, ua: IPHONE }), await visit(OPEN, { backend: withDay('FULL', { free: null }) })])
+    assert.ok(!/ask (the salon|them)/i.test(r.text), r.text)
+})
+
+test('the card comes after the services on a phone, on a link with a day too', async () => {
+  const card = { design: 1, photoUrl: PHOTO('card'), services: [] }
+  for (const path of [PAGE, `${PAGE}?day=${later(1)}`, OPEN]) {
+    const r = await visit(path, { backend: contract({ card }) })
+    assert.ok(r.html.includes('class="mycard"') && r.html.includes('.what{order:1}.mycard{order:2}'), path)
+  }
+})
+
+test('a day link whose day is full says so, and for which service', async () => {
+  const r = await visit(`${PAGE}?day=${later(2)}`, { backend: contract({}, { full: [2] }) })
+  assert.ok(r.text.includes('is full for Haircut.') && !r.text.includes('to see free times on'))
+})
+
+test('closed with no opening time sent: the next one is worked out from the week', async () => {
+  const week = [1, 2, 3, 4, 5, 6, 7].map((day) => ({ day, open: '10:00', close: '21:00' }))
+  const shut = { hours: { openNow: false, closedToday: false }, week }
+  assert.ok((await visit(PAGE, { backend: [200, salon(shut)], at: '22:00' })).text.includes('Closed now. Opens '))
+  assert.ok((await visit(PAGE, { backend: [200, salon(shut)], at: '08:00' })).text.includes('Opens today at 10 AM.'))
+  const holiday = await visit(PAGE, { backend: [200, salon({ ...shut, holidays: [later(1)] })], at: '22:00' })
+  const weekday = new Intl.DateTimeFormat('en-IN', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${later(2)}T00:00:00Z`))
+  assert.ok(holiday.text.includes(`Opens ${weekday} at 10 AM.`))
+})
+
+test('an offer whose hours have passed is not shown with the times left', async () => {
+  const day = freeDay('FREE', { asked: later(0) })
+  day.free.date = later(0)
+  day.free.service = { ...haircut, offer: offer() }
+  const about = { services: [haircut, { ...haircut, id: ID }] }
+  const backend = (url) => [200, salon(url.includes('service=') ? { ...about, day } : about)]
+  assert.ok((await visit(OPEN, { backend, at: '09:00' })).html.includes('class="offer"'))
+  assert.ok(!(await visit(OPEN, { backend, at: '13:00' })).html.includes('class="offer"'))
+})
+
+test('a holiday is marked on its own row of the hours', async () => {
+  const r = await visit(PAGE, { backend: contract({}, { closed: [2] }) })
+  assert.match(r.html, /<dd>Closed · \d+/)
+})
+
+test('changing the language keeps the open service in view; a removed salon is not a dead end', async () => {
+  const r = await visit(OPEN, { backend: contract({ services: [haircut, ...NINE] }) })
+  assert.ok(r.html.includes(`lang=hi#s-${SERVICE}"`))
+  for (const options of [{ ua: IPHONE }, { env: { SALON_WEB_PAGE_PLAY_LISTED: '' } }])
+    assert.ok((await visit(PAGE, { ...options, backend: [404, { code: 'SALON_NOT_FOUND' }] })).html.includes('class="btn act" href="/"'))
+})
+
+test('every link and control on the page does something', async () => {
+  const card = { design: 1, photoUrl: PHOTO('card'), services: [] }
+  const link = { site: 'YOUTUBE', page: 'VIDEO', url: 'https://youtu.be/sample' }
+  const inside = [1, 2, 3].map((n) => PHOTO(`in${n}`))
+  const backend = contract({ card, link, insidePhotoUrls: inside }, { closed: [1], full: [3] })
+  for (const path of [PAGE, OPEN.replace(SERVICE, serviceId(1)), `${PAGE}?day=${later(3)}&service=${serviceId(2)}`, `${PAGE}?day=${later(1)}`]) {
+    const r = await visit(path, { backend })
+    const body = r.html.replace(/<template[\s\S]*?<\/template>/, '')
+    assert.ok(!/<button|<input|<select|<form/.test(body), 'no control that needs a script')
+    const ids = new Set([...body.matchAll(/ id="([^"]*)"/g)].map((m) => m[1]))
+    const hrefs = [...body.matchAll(/<a [^>]*?href="([^"]*)"/g)].map((m) => m[1].replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)))
+    assert.equal(hrefs.length, body.match(/<a /g).length, 'every link has an address')
+    for (const href of new Set(hrefs)) {
+      if (/^(https:|mailto:|intent:)/.test(href) || href === '/') continue
+      if (href.startsWith('#')) assert.ok(ids.has(href.slice(1)), `${path}: ${href}`)
+      else {
+        const next = await visit(local(href), { backend })
+        assert.equal(next.status, 200, href)
+        // The chosen day and the current language are the two links that lead where the reader is
+        const here = new RegExp(`(aria-current="[a-z]+"[^>]*href|href)="${href.replace(/[?.]/g, '\\$&').replace(/&/g, '&#38;')}"[^>]*aria-current`).test(body)
+        if (!here) assert.notEqual(next.html, r.html, `${path}: ${href} changes nothing`)
+      }
+    }
+  }
+})
+
+test('made-up days share two entries and calls, and the page still names the day of the link', async () => {
+  const cache = memoryCache()
+  const backend = contract()
+  const asked = []
+  for (const day of ['2001-05-05', '2002-06-06', '2090-01-01', '2091-02-02']) {
+    const r = await visit(`/salons/${ID}?day=${day}&service=${serviceId(1)}`, { backend, cache })
+    asked.push(...r.asked.map((x) => new URL(x.url).searchParams.get('day')).filter(Boolean))
+    assert.ok(!/2000|9999/.test(r.text), day)
+  }
+  assert.deepEqual(asked, ['2000-01-01', '9999-01-01'])
+  assert.deepEqual([...cache.store.keys()].filter((k) => k.includes('/_salon/') && !k.includes('day=&')).map((k) => new URL(k).searchParams.get('day')).sort(), ['2000-01-01', '9999-01-01'])
+})
+
+test('times over a limit: the row stays open, says they did not load and offers to try again', async () => {
+  const backend = (url) => {
+    const [status, body] = contract()(url)
+    return [status, new URL(url).searchParams.has('service') ? { ...body, day: null, timesBusy: true, keepSeconds: 5 } : body]
+  }
+  const r = await visit(`/salons/${ID}?service=${serviceId(2)}`, { backend })
+  assert.match(r.text, /The times didn.t load/)
+  assert.match(r.html, /<a class="next" href="[^"]*service=/)
+  assert.equal(r.asked.length, 2)
+  assert.match(r.text, /Beard trim/)
+})
+
+test('before the owner agrees the page has no address, level, brand, praise or closed days, and nothing says so', async () => {
+  const backend = contract({ address: null, level: null, brand: null, praise: null, holidays: null })
+  for (const path of [`/salons/${ID}`, `/salons/${ID}?service=${serviceId(1)}`, `/salons/${ID}?day=${later(2)}`]) {
+    const r = await visit(path, { backend })
+    assert.equal(r.status, 200)
+    assert.ok(!/null|undefined|Shop 4|500087|praise|branch/i.test(r.text), path)
+    assert.match(r.text, /Get directions|Book in the app/)
+    assert.match(r.text, /Opening hours/)
+  }
+  const line = await visit(`/salons/${ID}`, { backend: contract({ address: { line: null, area: 'Yapral', city: 'Secunderabad', pincode: '500087' } }) })
+  assert.match(line.text, /Yapral, Secunderabad 500087/)
+})
+
+test('a kept entry that cannot be read is treated as none', async () => {
+  const cache = memoryCache()
+  await cache.put(`https://clozest.in/_salon/${ID}?day=&service=`, new Response('<html>'))
+  await cache.put(`https://clozest.in/_salon_last/${ID}`, new Response('<html>'))
+  const r = await visit(`/salons/${ID}`, { backend: contract(), cache })
+  assert.match(r.text, /Sri Lakshmi/)
+  await cache.put(`https://clozest.in/_salon/${ID}?day=&service=`, new Response('<html>'))
+  assert.ok(isGeneral(await visit(`/salons/${ID}`, { backend: [500, {}], cache: (await cache.delete(`https://clozest.in/_salon_last/${ID}`), cache) })))
 })

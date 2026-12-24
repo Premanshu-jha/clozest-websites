@@ -100,7 +100,8 @@ const how = (view) => (phoneOf(view.ua) === 'iphone' ? 'iphone' : view.playListe
 
 /* ---- the page's parts ---- */
 function languages(view, t) {
-  const link = (l) => address(view, {}, l)
+  // An open service stays in view in the new language
+  const link = (l) => `${address(view, {}, l)}${view.service ? `#s-${view.service}` : ''}`
   return `<header class="top"><a class="brand" href="/"><img src="/brand/logo-on-dark.svg?v=f5be5f57" alt="Clozest" width="116" height="30"></a><details class="lang"><summary aria-label="${esc(`${t('language')}: ${LANG_NAMES[view.lang]}`)}">${GLOBE} <span>${LANG_NAMES[view.lang]}</span> <span aria-hidden="true">▾</span></summary><ul>${Object.keys(LANG_NAMES).map((l) => `<li><a href="${esc(link(l))}" lang="${l}" hreflang="${l}" data-setlang="${l}"${l === view.lang ? ' aria-current="true"' : ''}>${LANG_NAMES[l]}</a></li>`).join('')}</ul></details></header>`
 }
 
@@ -159,7 +160,8 @@ export async function renderGone(view) {
     kind === 'iphone' ? `<p>${esc(t('androidOnly'))}</p>`
     : kind === 'soon' ? `<p>${esc(t('notOnPlay'))}</p>`
     : `<p>${esc(t('others'))}</p><a class="btn act" href="${esc(appLink(view, '/', '', ''))}">${esc(t('places.findSalonsNearYou'))}</a><p class="small">${esc(t('inTheApp'))}</p>`
-  return doc(view, { title: `${title} | Clozest`, body: `<main class="gone">${SHUT}<h1>${esc(title)}</h1>${under}</main>` })
+  const home = kind === 'android' ? '' : `<a class="btn act" href="/">${esc(t('goHome'))}</a>`
+  return doc(view, { title: `${title} | Clozest`, body: `<main class="gone">${SHUT}<h1>${esc(title)}</h1>${under}${home}</main>` })
 }
 
 export const indiaToday = (now = Date.now()) => istDay(now)
@@ -175,7 +177,7 @@ const DAY_KEYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `m
 const weekdayName = (lang, n) =>
   new Intl.DateTimeFormat(lang === 'en' ? 'en-IN' : `${lang}-IN`, { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, n, 6)))
 /** Closed for everybody that day: a holiday, or the weekly off. Never from one service's staff. */
-const shutOn = (d, date) => list(d.holidays).includes(date) || list(d.week).some((w) => w?.day === weekday(date) && !w.open)
+export const shutOn = (d, date) => list(d.holidays).includes(date) || list(d.week).some((w) => w?.day === weekday(date) && !w.open)
 
 /** The same page with another day or service; the language and the walk-in's number stay. */
 function address(view, { day: d = view.day, service = view.service } = {}, lang = view.lang) {
@@ -227,29 +229,38 @@ function servicesPart(view, t, today, now) {
     return `<li id="s-${id}"${open ? ' class="open"' : ''}><a class="row" data-r href="${esc(href)}" aria-expanded="${open}">${inner}${CHEVRON}${dated}<span class="vh">. ${esc(t(open ? 'hideTimes' : 'seeTimes'))}</span></a>${open ? timesPart(view, t, id, today, now) : ''}</li>`
   }
 
-  // What the link's day, or a pause, means for the list
-  let line = ''
-  if (pausedNow(d, now)) {
-    let until = null
-    const at = Date.parse(d.pausedUntil ?? '')
-    if (!Number.isNaN(at)) {
-      const time = clock(t, new Date(at + IST).toISOString().slice(11, 16))
-      until = istDay(at) === istDay(now) ? time : `${longDay(lang, istDay(at))}, ${time}`
-    }
-    line = `<p class="warn" role="status">${esc(until ? t('salon.pausedUntil', { time: until }) : t('notTaking'))}</p>`
-  } else if (tap && !view.service) {
-    const asked = view.day
-    const key = !asked ? 'tapTimes'
-      : asked < today ? 'dayOver'
-      : day(d.bookableUntil) && asked > d.bookableUntil ? 'dayFar'
-      : shutOn(d, asked) ? 'dayClosed'
-      : 'tapDay'
-    line = `<p class="${key === 'tapTimes' || key === 'tapDay' ? 'hint' : 'warn'}">${esc(t(key, asked ? { day: longDay(lang, asked) } : {}))}</p>`
-  }
+  const line = pausedNow(d, now) ? `<p class="warn" role="status">${esc(t('notTaking'))}</p>`
+    : tap && !view.service && !view.day ? `<p class="hint">${esc(t('tapTimes'))}</p>`
+    : ''
   const lists = grouped(d.services)
     .map(([key, of]) => `${key ? `<h3>${esc(t(key))}</h3>` : ''}<ul class="list">${of.map(row).join('')}</ul>`)
     .join('')
   return part(line + lists)
+}
+
+/** What the link's day means, said under the name. */
+function dayLine(view, t, today, now) {
+  const d = view.data
+  const asked = view.day
+  if (!asked || view.service || !canTap(d, now) || !d.services.length) return ''
+  const full = d.services.find((s) => s.id === view.fullFor)
+  const key = asked < today ? 'dayOver'
+    : day(d.bookableUntil) && asked > d.bookableUntil ? 'dayFar'
+    : shutOn(d, asked) ? 'dayClosed'
+    : full ? 'fullFor'
+    : 'tapDay'
+  return `<p class="${key === 'tapDay' ? 'dayline' : 'dayline warn'}">${esc(t(key, { day: longDay(view.lang, asked), service: full ? serviceName(view.lang, full.name) : '' }))}</p>`
+}
+
+/** When a closed salon next opens, from its week's hours and holidays. */
+function nextOpening(d, today, now) {
+  const time = new Date(now + IST).toISOString().slice(11, 16)
+  for (let i = 0; i < 14; i++) {
+    const date = addDays(today, i)
+    const w = list(d.week).find((x) => x?.day === weekday(date))
+    if (w?.open && !list(d.holidays).includes(date) && (i > 0 || w.open > time)) return { date, open: w.open }
+  }
+  return null
 }
 
 /** The open row: the days, and every free time of the chosen one. */
@@ -261,7 +272,8 @@ function timesPart(view, t, serviceId, today, now) {
     return `<div class="when">${say('warn', t('timesFailed'))}<a class="next" href="${esc(address(view))}">${esc(t('common.retry'))}</a></div>`
   }
   const state = d.day.state
-  const asked = day(d.day.asked) ?? view.day ?? today
+  // The link's own day: a made-up one is asked for under a stand-in date
+  const asked = view.day ?? day(d.day.asked) ?? today
   const free = d.day.free && day(d.day.free.date) && d.day.free.service ? d.day.free : null
   // A day that was asked for and is full stays chosen; else the first day with a free time
   const stays = state === 'FULL' && view.day === asked
@@ -309,7 +321,8 @@ function timesPart(view, t, serviceId, today, now) {
     return box(say('warn', t('noMore')) + (after ? `<a class="next" data-r href="${to(after)}">${esc(t('nextFree', { day: longDay(lang, after) }))}</a>` : say('hint', t('noNext'))))
   }
   const s = free.service
-  const offer = offerOf(s)
+  const o = offerOf(s)
+  const offer = o && chosen >= o.startsOn && chosen <= o.endsOn && times.some((x) => !o.from || !o.until || (x.time >= o.from && x.time < o.until)) ? o : null
   let offerHtml = ''
   if (offer) {
     const h = hoursOf(t, offer)
@@ -329,7 +342,7 @@ function timesPart(view, t, serviceId, today, now) {
 
 /* ---- photos: a strip to swipe, and each one large. Links only: no script needed ---- */
 function strip(t, photos, name) {
-  return `<ul class="gal" aria-label="${esc(t('photos'))}">${photos.map((p, i) => `<li data-pic="small"><a href="#v${i + 1}"><img src="${esc(p)}" alt="${esc(`${name}. ${t('look.photoOf', { at: i + 1, total: photos.length })}`)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></a></li>`).join('')}</ul>`
+  return `<ul class="gal" aria-label="${esc(t('photos'))}" data-prev="${esc(t('prevPhoto'))}" data-next="${esc(t('nextPhoto'))}">${photos.map((p, i) => `<li data-pic="small"><a href="#v${i + 1}"><img src="${esc(p)}" alt="${esc(`${name}. ${t('look.photoOf', { at: i + 1, total: photos.length })}`)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></a></li>`).join('')}</ul>`
 }
 function viewers(t, photos) {
   const step = (to, cls, label, sign) => (to >= 0 && to < photos.length ? `<a class="${cls}" data-r href="#v${to + 1}" aria-label="${esc(t(label))}">${sign}</a>` : '')
@@ -337,20 +350,25 @@ function viewers(t, photos) {
 }
 
 /* ---- the one sentence that says what this salon is, from what it has told us ---- */
-function lead(view, t, open, category) {
+function lead(view, t, open, category, today, now) {
   const d = view.data
   const where = d.area || d.city
   const first = where ? t('kindIn', { kind: category ?? t('salonWord'), area: where }) : ''
   const prices = d.services.slice(0, 2).map((s) => `${serviceName(view.lang, s.name)} ${rupees(t, count(s.pricePaise), s.priceIsFrom)}`).join(', ')
   const text = [first, prices ? `${prices}${view.lang === 'hi' ? '।' : '.'}` : ''].filter(Boolean).join(' ')
   const h = d.hours ?? {}
-  const now = !open ? ''
-    : h.openNow && h.openUntil ? t('openToday', { time: clock(t, h.openUntil, true) })
-    : h.opensAt ? t('opensToday', { time: clock(t, h.opensAt, true) })
-    : h.closedToday ? t('shutToday')
-    : t('shutNow')
-  const all = now && list(d.week).length ? ` <a href="#hours">${esc(t('allHours'))}</a>` : ''
-  return `<p class="lead">${esc(text)}${now ? ` <b class="${h.openNow ? 'good' : 'later'}">${esc(now)}</b>` : ''}${all}</p>`
+  let state = ''
+  if (open && h.openNow && h.openUntil) state = t('openToday', { time: clock(t, h.openUntil, true) })
+  else if (open && h.opensAt) state = t('opensToday', { time: clock(t, h.opensAt, true) })
+  else if (open) {
+    const next = nextOpening(d, today, now)
+    const when = !next ? ''
+      : next.date === today ? t('opensToday', { time: clock(t, next.open, true) })
+      : t('opensNext', { day: weekdayName(view.lang, weekday(next.date)), time: clock(t, next.open, true) })
+    state = [t(h.closedToday ? 'shutToday' : 'shutNow'), when].filter(Boolean).join(' ')
+  }
+  const all = state && list(d.week).length ? ` <a href="#hours">${esc(t('allHours'))}</a>` : ''
+  return `<p class="lead">${esc(text)}${state ? ` <b class="${h.openNow ? 'good' : 'later'}">${esc(state)}</b>` : ''}${all}</p>`
 }
 
 export async function renderSalon(view) {
@@ -372,7 +390,7 @@ export async function renderSalon(view) {
   const rating = rated ? `<span class="chip star">★ ${r.average.toFixed(1)} (${count(r.count)})</span>` : `<span class="chip new">${esc(t('misc.ratingNew'))}</span>`
   const category = KINDS[d.category] ? t(KINDS[d.category]) : null
   const brand = d.brand?.name ? [d.brand.name, d.brand.branchName, count(d.brand.branches) > 1 ? t('look.branchOf', { count: d.brand.branches }) : null].filter(Boolean).join(' · ') : ''
-  const open = !(stale || paused || (d.hours ?? {}).openNow == null)
+  const open = !(stale || (d.hours ?? {}).openNow == null)
   const chips = `<p class="chips">${rating}</p>${brand ? `<p class="brandline">${esc(brand)}</p>` : ''}`
 
   /* the salon's card (when the server sends one) and its video or page link */
@@ -403,12 +421,14 @@ export async function renderSalon(view) {
   const hero = `<div class="hero${photos.length ? '' : ' plain'}" id="photos"><div class="awning" aria-hidden="true"></div>${photos.length ? `${strip(t, photos, name)}${many}` : letter}<div class="nameplate${[...name].length > 24 ? ' long' : ''}"><h1>${esc(name)}</h1>${area ? `<p>${PIN} ${esc(area)}</p>` : ''}</div></div>`
   /* One "Get directions" on any screen. On a wide one it is at the top; on a phone it is the bar's button, or with the
      address where the bar books instead */
-  const booking = kind === 'android'
+  const booking = kind === 'android' && !paused
   const directions = map ? `<a class="btn second" href="${esc(map)}" rel="noreferrer">${PIN} ${esc(t('bookings.getDirections'))}</a>` : ''
-  const barNote = booking ? '' : t(kind === 'iphone' ? 'barIphone' : 'barSoon')
-  const topSide = `${directions}${barNote ? `<p class="small">${esc(barNote)}</p>` : ''}`
+  // A pause is said once, above the services: no line about booking beside it
+  const barNote = booking || paused ? '' : t(kind === 'iphone' ? 'barIphone' : 'barSoon')
+  // Orange where it is the only thing to do
+  const topSide = `${booking ? directions : directions.replace('btn second', 'btn act')}${barNote ? `<p class="small">${esc(barNote)}</p>` : ''}`
   const own = cardHtml || watch ? `<section class="mycard" aria-label="${esc(t('fromSalon'))}">${cardHtml}${watch}</section>` : ''
-  const intro = `<div class="intro">${chips}${lead(view, t, open, category)}${topSide ? `<div class="widedir">${topSide}</div>` : ''}</div>`
+  const intro = `<div class="intro">${dayLine(view, t, today, now)}${chips}${lead(view, t, open, category, today, now)}${topSide ? `<div class="widedir">${topSide}</div>` : ''}</div>`
 
   /* the rest of the salon's own page */
   const part = (cls, title, body, id = '') => `<section class="${cls}"${id ? ` id="${id}"` : ''}><h2>${esc(title)}</h2>${body}</section>`
@@ -423,9 +443,13 @@ export async function renderSalon(view) {
   const find = a.line || a.pincode ? part('find', t('findUs'), `<address>${lines.map(esc).join('<br>')}</address>${button}`)
     : button ? part('find narrow', t('findUs'), button) : ''
   const week = list(d.week).filter((w) => w?.day >= 1 && w.day <= 7)
-  const holidays = list(d.holidays).filter((x) => day(x) && x >= today && x <= addDays(today, 13)).slice(0, 14)
+  // Each weekday's row stands for its next date: a holiday is said on the row, later ones under the table
+  const onRow = (w) => addDays(today, (w.day - weekday(today) + 7) % 7)
+  const off = list(d.holidays)
+  const afterWeek = off.filter((x) => day(x) && x > addDays(today, 6) && x <= addDays(today, 13)).slice(0, 7)
+  const hoursOn = (w) => (off.includes(onRow(w)) ? `${t('salon.closed')} · ${shortDate(t, onRow(w))}` : w.open && w.close ? `${clock(t, w.open, true)} – ${clock(t, w.close, true)}` : t('salon.closed'))
   const hours = week.length
-    ? part('hours', t('salon.openingHours'), `<dl>${week.map((w) => `<div${w.day === weekday(today) ? ' class="now"' : ''}><dt>${esc(weekdayName(lang, w.day))}</dt><dd>${esc(w.open && w.close ? `${clock(t, w.open, true)} – ${clock(t, w.close, true)}` : t('salon.closed'))}</dd></div>`).join('')}</dl>${holidays.map((x) => `<p class="warn">${esc(t('closedOn', { day: longDay(lang, x) }))}</p>`).join('')}`, 'hours')
+    ? part('hours', t('salon.openingHours'), `<dl>${week.map((w) => `<div${w.day === weekday(today) ? ' class="now"' : ''}><dt>${esc(weekdayName(lang, w.day))}</dt><dd>${esc(hoursOn(w))}</dd></div>`).join('')}</dl>${afterWeek.map((x) => `<p class="warn">${esc(t('closedOn', { day: longDay(lang, x) }))}</p>`).join('')}`, 'hours')
     : ''
   const TAGS = { ON_TIME: 'ratings.tagOnTime', CLEAN: 'ratings.tagClean', FRIENDLY: 'ratings.tagFriendly', SKILLED: 'ratings.tagSkilled', GOOD_VALUE: 'ratings.tagGoodValue' }
   const tags = list(d.praise).filter((p) => TAGS[p?.tag] && count(p.count) > 0)
@@ -452,7 +476,7 @@ export async function renderSalon(view) {
     const under = shop ? t(buttonDay ? 'openDay' : 'openSalon') : t('install')
     bar = `<a class="btn act" href="${esc(appLink(view, `/salons/${d.id}`, q, referrer))}">${esc(t('book'))}</a><p class="small">${esc(under)}</p>`
   } else {
-    const note = `<p class="small">${esc(barNote)}</p>`
+    const note = barNote ? `<p class="small">${esc(barNote)}</p>` : ''
     bar = note + (map ? `<a class="btn act" href="${esc(map)}" rel="noreferrer">${PIN} ${esc(t('bookings.getDirections'))}</a>` : '')
   }
 
