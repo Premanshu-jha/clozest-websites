@@ -128,8 +128,8 @@ address{font-style:normal;font-size:16px}
 .hours dl div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px}.hours dd{margin:0;text-align:right}.hours .now{font-weight:700;color:var(--ac)}
 .score b{font-size:32px;margin-right:6px}.score{color:var(--mu)}.score b.star{color:var(--ac)}
 .praise ul{display:flex;flex-wrap:wrap;gap:8px}.praise li{padding:6px 14px;border-radius:999px;background:var(--rs);border:1px solid var(--ln);font-weight:600;font-size:14px}.praise li span{color:var(--mu);font-weight:400}
-.appcard{display:flex;align-items:center;gap:12px;margin:0 16px;padding:14px 16px;border:1px solid var(--ln);border-radius:18px;background:var(--sf);color:var(--ink);text-decoration:none;font-size:15px}
-.appcard img{flex:none;border-radius:50%}.appcard span{flex:1}.appcard b{display:block;font-weight:600;line-height:1.35}.appcard small{display:block;font-size:13px;color:var(--mu)}
+.appcard{display:flex;align-items:center;gap:12px;margin:0 16px;padding:14px 16px;border:1px solid var(--ln);border-radius:18px;background:var(--sf);color:var(--ink);font-size:15px}
+.appcard img{flex:none;border-radius:50%}.appcard b{display:block;font-weight:600;line-height:1.35}
 .by a{color:var(--mu)}
 .salon footer{gap:4px;border-top:1px solid var(--ln);margin:0 16px;padding-top:12px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;padding:8px 20px;border-radius:14px;font-weight:600;text-decoration:none;text-align:center}
@@ -138,6 +138,8 @@ address{font-style:normal;font-size:16px}
 .reg{font-size:13px;color:var(--mu)}.reg a{display:inline-block;padding:4px 0}
 .bar{position:sticky;bottom:0;z-index:4;display:flex;flex-direction:column;gap:6px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--ln);text-align:center}
 .bar .btn{min-height:48px}
+.go{display:flex;flex-direction:column;gap:4px;margin-top:6px;text-align:center}.go:empty{display:none}.go .btn{min-height:48px;font-size:16px}
+.btn.getapp{border-radius:12px;font-size:16px;padding-left:8px;padding-right:8px}
 .small{font-size:14px;line-height:1.4}
 .view{display:none;opacity:0;position:fixed;inset:0;z-index:10;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:64px 8px 24px;background:rgba(3,9,22,.97)}
 .view:target{display:flex;opacity:1}.view:not(:target){pointer-events:none}
@@ -152,7 +154,7 @@ body:has(.view:target)::before{content:'';position:fixed;inset:0;z-index:9;backg
 .failed{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;font-size:14px;width:100%;height:100%}
 .failed .dot{color:var(--lk)}.failed .btn{font-size:15px;min-height:44px}
 .cardbox .failed{font-size:13px}
-@media (max-width:899px){.what{margin-top:-20px}.side{display:contents}.widedir{display:none}.hero,.intro{order:0}.what{order:1}.inside{order:2}.praise{order:3}.hours{order:4}.find{order:5}.mycard{order:6}.appcard{order:7}.salon footer{order:8}}
+@media (max-width:899px){.what{margin-top:-20px}.side{display:contents}.hero,.intro{order:0}.what{order:1}.inside{order:2}.praise{order:3}.hours{order:4}.find{order:5}.mycard{order:6}.appcard{order:7}.salon footer{order:8}}
 @media (min-width:900px){
 .top,.salon,.bar>*{max-width:1144px}
 .top{min-height:64px}.brand img{height:40px}
@@ -164,7 +166,7 @@ body:has(.view:target)::before{content:'';position:fixed;inset:0;z-index:9;backg
 .panel{display:flex;flex-direction:column;gap:8px;padding:16px 24px 10px}
 .intro{gap:4px;margin:0;padding:0}
 .who1{font-size:17px}.who2{display:contents}.who2 p{font-size:19px}.all{display:none}
-.widedir{order:2;display:flex;flex-direction:column;gap:4px;margin-top:6px;text-align:center}
+.go{order:2}
 .share{order:3;align-self:center;min-height:36px;margin:0}
 .panel .hours{margin-top:auto;padding:0;gap:4px}.panel .hours h2{font-size:17px}.panel .hours dl{padding:0;border:0;background:none}.panel .hours dl div{padding:2px 0}
 h2{font-size:28px}
@@ -178,7 +180,6 @@ h2{font-size:28px}
 .inside ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .inside li,.inside li:last-child:nth-child(odd){grid-column:auto;aspect-ratio:3/2}.inside li:only-child{grid-column:1/3}
 .inside ul:has(li:first-child:nth-last-child(2)),.inside ul:has(li:first-child:nth-last-child(4)){grid-template-columns:1fr 1fr}
-.find.narrow,.bar.nobook,.narrowdir{display:none}
 .bar{align-items:center}.bar .btn{max-width:420px;margin:0 auto}
 }
 @media (min-width:900px) and (hover:hover){.row:hover{background:var(--rs)}.inside a:hover img{transform:scale(1.02)}}

@@ -358,7 +358,8 @@ function timesPart(view, t, serviceId, today, now) {
   }
   const differ = new Set(times.map((x) => x.pricePaise)).size > 1
   const ul = (of) => `<ul class="times">${of.map((x) => `<li data-t="${x.time}">${esc(clock(t, x.time)).replace(/[^\d:\u00a0]+/, '<i>$&</i>')}${differ && Number.isFinite(x.pricePaise) ? `<small>${esc(rupees(t, x.pricePaise, s.priceIsFrom))}</small>` : ''}</li>`).join('')}</ul>`
-  // Until the owner agrees, the server sends no `starts`, only a few times spread over the day
+  // `starts` is every free time: they no longer wait for the owner's agreement (backend b46b998e). An answer with only
+  // `times`, a few spread over the day, says there may be more
   const parts = !free.starts?.length ? `<p class="some">${esc(t('someTimes'))}</p>${ul(times)}`
     : [['salon.morning', '00:00', '12:00'], ['salon.afternoon', '12:00', '17:00'], ['salon.evening', '17:00', '24:00']]
       .map(([key, a, b]) => {
@@ -453,8 +454,8 @@ export async function renderSalon(view) {
     : !open ? t('walkAny')
     : d.hours.openNow ? t('walkNow')
     : [t('shutNow'), opens(view, t, today, now)].filter(Boolean).join(' ')
-  // Orange where it is the only thing to do
-  const topSide = `${booking ? directions : directions.replace('btn second', 'btn act')}${barNote ? `<p class="small">${esc(barNote)}</p>` : ''}`
+  // By the salon's name on every screen; the bar below is the app's
+  const topSide = `${directions}${barNote ? `<p class="small">${esc(barNote)}</p>` : ''}`
 
   /* the rest of the salon's own page */
   const part = (cls, title, body, id = '') => `<section class="${cls}"${id ? ` id="${id}"` : ''}><h2>${esc(title)}</h2>${body}</section>`
@@ -464,10 +465,8 @@ export async function renderSalon(view) {
   const own = cardHtml || watch ? part('mycard', t('fromSalon'), `${cardHtml}${watch}`) : ''
   const a = d.address ?? {}
   const lines = [a.line, [a.area ?? d.area, [a.city ?? d.city, a.pincode].filter(Boolean).join(' ')].filter(Boolean).join(', ')].filter(Boolean)
-  // The area alone is already under the name: the part is there for a fuller address, or for directions beside a Book button
-  const button = booking && directions ? `<div class="narrowdir">${directions}</div>` : ''
-  const find = a.line || a.pincode ? part('find', t('findUs'), `<address>${lines.map(esc).join('<br>')}</address>${button}`)
-    : button ? part('find narrow', t('findUs'), button) : ''
+  // The area alone is already under the name: the part is there for a fuller address
+  const find = a.line || a.pincode ? part('find', t('findUs'), `<address>${lines.map(esc).join('<br>')}</address>`) : ''
   const week = list(d.week).filter((w) => w?.day >= 1 && w.day <= 7)
   // Each weekday's row stands for its next date: a holiday is said on the row, later ones under the table
   const onRow = (w) => addDays(today, (w.day - weekday(today) + 7) % 7)
@@ -502,8 +501,10 @@ export async function renderSalon(view) {
     const under = shop ? t(buttonDay ? 'openDay' : 'openSalon') : t('install')
     bar = `<a class="btn act" href="${esc(appLink(view, `/salons/${d.id}`, q, referrer))}">${esc(t('book'))}</a><p class="small">${esc(under)}</p>`
   } else {
-    const note = barNote ? `<p class="small">${esc(barNote)}</p>` : ''
-    bar = note + (map ? `<a class="btn act" href="${esc(map)}" rel="noreferrer">${PIN} ${esc(t('bookings.getDirections'))}</a>` : '')
+    // The home page's own download button. To Google Play only once it is listed, and never from an iPhone: until
+    // then, and there, to the home page's part about the app
+    const to = view.playListed && kind !== 'iphone' ? appLink(view, '/', '', '') : '/#get'
+    bar = `<a class="btn act getapp" href="${esc(to)}">${esc(t('home.dl'))}</a>${view.playListed ? '' : `<p class="small">${esc(t('home.soon'))}</p>`}`
   }
 
   const canonical = `${HOST}/salons/${d.id}`
@@ -519,13 +520,11 @@ export async function renderSalon(view) {
   const side = `${find}${own}${praise}`
   // A Book button's own copy of "Get directions" is for phones: on a wide screen it is nothing to stand beside the list
   const beside = Boolean(a.line || a.pincode || own || praise)
-  // Until the app is on Google Play, a small card near the end leads to it. Not to Google from an iPhone
+  // The app is for Android phones: an iPhone is told so near the end
   const sign = '<img src="/icon.svg?v=1331be5d" alt="" width="44" height="44">'
-  const appCard = kind === 'soon' ? `<a class="appcard" href="/#get">${sign}<span><b>${esc(t('soonBook'))}</b><small>${esc(t('home.soon'))}</small></span></a>`
-    : kind === 'iphone' ? `<p class="appcard">${sign}<b>${esc(t('androidOnly'))}</b></p>`
-    : ''
+  const appCard = kind === 'iphone' ? `<p class="appcard">${sign}<b>${esc(t('androidOnly'))}</b></p>` : ''
   // Hours stand once: beside the photos on a wide screen, further down on a phone
-  const panel = `<div class="panel"><div class="intro">${dayLine(view, t, today, now)}${lines2}${topSide ? `<div class="widedir">${topSide}</div>` : ''}</div>${hours}</div>`
+  const panel = `<div class="panel"><div class="intro">${dayLine(view, t, today, now)}${lines2}${topSide ? `<div class="go">${topSide}</div>` : ''}</div>${hours}</div>`
   // Only the server's preview picture: it is the approved front photo, never one marked as made with AI
   const head = `<link rel="canonical" href="${esc(canonical)}">
 <meta name="description" content="${esc(description)}">
@@ -539,7 +538,7 @@ export async function renderSalon(view) {
   return doc(view, {
     title: `${name}, ${d.area} | Clozest`,
     head,
-    body: `<main class="salon${beside ? '' : ' solo'}"><div class="who">${hero}${panel}</div><div class="what">${servicesPart(view, t, today, now, !beside)}</div>${inside}<div class="side">${side}${appCard}</div><footer>${contact}${registration}<p class="reg by"><a href="/">${esc(t('pageBy', { brand: 'Clozest' }))}</a></p></footer></main>\n<div class="bar${booking ? '' : ' nobook'}">${bar}</div>${viewers(t, photos, name)}`,
+    body: `<main class="salon${beside ? '' : ' solo'}"><div class="who">${hero}${panel}</div><div class="what">${servicesPart(view, t, today, now, !beside)}</div>${inside}<div class="side">${side}${appCard}</div><footer>${contact}${registration}<p class="reg by"><a href="/">${esc(t('pageBy', { brand: 'Clozest' }))}</a></p></footer></main>\n<div class="bar">${bar}</div>${viewers(t, photos, name)}`,
     scripts,
   })
 }

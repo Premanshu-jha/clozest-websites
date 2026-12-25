@@ -25,11 +25,11 @@ export function appWords(app, lang, key) {
   const [file, name] = key.split('.')
   return JSON.parse(readFileSync(join(app, 'src/i18n', lang, `${file}.json`), 'utf8'))[name]
 }
-// The home page's own phrase about the app, in its six languages (never retyped here)
+// The home page's own download button and the phrase under it, in its six languages (never retyped here)
 export function homeWords(lang) {
   const html = readFileSync(join(root, 'customer/index.html'), 'utf8')
   const all = lang === 'en' ? null : JSON.parse(/^const T=(\{.*\});$/m.exec(html)[1])[lang]
-  return Object.fromEntries([['home.soon', 'soon1']].map(([key, id]) => {
+  return Object.fromEntries([['home.dl', 'heroDl'], ['home.soon', 'soon1']].map(([key, id]) => {
     const v = lang === 'en' ? new RegExp(`data-i="${id}">([^<]+)<`).exec(html)?.[1] : all[id]
     if (typeof v !== 'string') throw new Error(`${lang} ${id}: not on the home page`)
     return [key, v]
