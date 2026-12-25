@@ -445,7 +445,7 @@ export async function renderSalon(view) {
      that doesn't load, plain blue. The others are all under "Inside the salon" */
   const main = photos.length ? `<div data-pic="small"><a class="topphoto" href="#v1"><img src="${esc(photos[0])}" alt="${esc(`${name}. ${t('look.photoOf', { at: 1, total: photos.length })}`)}" fetchpriority="high"></a></div>` : ''
   const toInside = photos.length > 1 ? `<a class="toinside" href="#inside">${esc(t('inside'))} <span aria-hidden="true">↓</span></a>` : ''
-  const hero = `<div class="hero${photos.length ? '' : ' plain'}" id="photos"><div class="awning" aria-hidden="true"></div>${main}${toInside}<div class="nameplate${[...name].length > 24 ? ' long' : ''}"><h1>${esc(name)}</h1>${area ? `<p>${PIN} ${esc(area)}</p>` : ''}</div></div>`
+  const hero = `<div class="hero${photos.length ? '' : ' plain'}" id="photos">${main}${toInside}<div class="nameplate${[...name].length > 24 ? ' long' : ''}"><h1>${esc(name)}</h1>${area ? `<p>${PIN} ${esc(area)}</p>` : ''}</div></div>`
   const booking = kind === 'android' && !paused
   const directions = map ? `<a class="btn second" href="${esc(map)}" rel="noreferrer">${PIN} ${esc(t('bookings.getDirections'))}</a>` : ''
   // Whether to walk in, said once: nothing while bookings are paused. "Now" only as far as we know it is open

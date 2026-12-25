@@ -150,6 +150,7 @@ test('app not on Google Play yet: no Play link', async () => {
 test('a Start salon (bare: no card, photos, video), a new salon, no front photo', async () => {
   const r = await visit(PAGE, { backend: [200, salon({ rating: { average: 0, count: 0 }, frontPhotoUrl: null, insidePhotoUrls: [], previewPhotoUrl: null, category: 'OTHER', mapLink: null })] })
   assert.ok(r.html.includes('class="hero plain"') && !r.html.includes('<svg class="front"') && !r.html.includes('class="topphoto"'), 'plain blue: no drawing, no picture')
+  assert.ok(!r.html.includes('awning'), 'nothing is drawn over the top')
   assert.ok(r.text.includes('New on Clozest · Salon in Yapral'))
   assert.ok(r.html.includes('og:image" content="https://clozest.in/web/share.png"'))
   const fresh = await visit(PAGE, { backend: [200, salon({ rating: { average: 5, count: 2, fewerThan5: true } })] })
