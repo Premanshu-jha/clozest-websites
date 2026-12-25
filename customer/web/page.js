@@ -602,7 +602,7 @@ addEventListener('resize', tall)
 // On a wide screen the column beside the services stays in view, if all of it fits
 const side = document.querySelector('.side')
 if (side && window.ResizeObserver) {
-  const fit = () => side.classList.toggle('stick', wide.matches && side.offsetHeight < innerHeight - 48)
+  const fit = () => side.classList.toggle('stick', wide.matches && side.offsetHeight < innerHeight - 48 - (document.querySelector('.bar')?.offsetHeight ?? 0))
   new ResizeObserver(fit).observe(side)
   addEventListener('resize', fit)
 }

@@ -134,11 +134,12 @@ test("the link's day, salon-wide: past, closed, too far", async () => {
     assert.ok((await visit(`${PAGE}?day=${day}`, { backend: about })).text.includes(said), said)
 })
 
-test('iPhone: says Android only, no Play link, directions as the main button; never a phone number', async () => {
+test('iPhone: says Android only, no Play link, directions and our own download button; never a phone number', async () => {
   const r = await visit(PAGE, { ua: IPHONE, backend: [200, salon({ phone: '9000000000' })] })
   assert.ok(!r.html.includes('play.google.com') && !r.html.includes('intent://'))
   assert.ok(r.text.includes('Android phones for now'))
-  assert.ok(href(r).startsWith('https://www.google.com/maps/'))
+  assert.ok(r.html.includes('<a class="btn act getapp" href="/#get">'))
+  assert.match(r.html, /<a class="btn second" href="https:\/\/www\.google\.com\/maps\//)
   assert.ok(!r.html.includes('tel:') && !r.html.includes('9000000000'))
 })
 
@@ -451,12 +452,14 @@ test('never a time that has passed, also from an answer a few minutes old', asyn
   assert.ok(late.text.includes('No more times today.') && late.text.includes('Next free:') && !late.html.includes('class="times"'))
 })
 
-test('a service with no minutes told shows none; directions beside the Book button, and at the top', async () => {
-  const r = await visit(PAGE, { backend: [200, salon({ services: [{ ...haircut, durationMinutes: null }] })] })
-  assert.ok(!/\d min/.test(r.text))
-  assert.ok(r.html.includes('class="widedir"') && r.html.includes('class="narrowdir"'))
-  const soon = await visit(PAGE, { env: { SALON_WEB_PAGE_PLAY_LISTED: '' } })
-  assert.ok(!soon.html.includes('class="narrowdir"') && soon.html.includes('class="bar nobook"'))
+test('a service with no minutes told shows none; directions once, by the name, listed or not', async () => {
+  for (const listed of ['true', '']) {
+    const r = await visit(PAGE, { backend: [200, salon({ services: [{ ...haircut, durationMinutes: null }] })], env: { SALON_WEB_PAGE_PLAY_LISTED: listed } })
+    assert.ok(!/\d min/.test(r.text))
+    assert.equal(r.html.split('https://www.google.com/maps/').length, 2, 'once')
+    assert.match(r.html, /<div class="go"><a class="btn second" href="https:\/\/www\.google\.com\/maps\//)
+    assert.ok(r.html.indexOf('class="go"') < r.html.indexOf('<section class="services"'), 'above the services')
+  }
 })
 
 test('no line sends anyone to ask the salon: there is no way to yet', async () => {
@@ -620,7 +623,10 @@ test('closed with the closed days unknown: no later day is named', async () => {
   assert.match(soon.html, /class="later">[^<]*10/)
 })
 
-test('the bar says walk in only as far as the salon is known to be open', async () => {
+const barOf = (r) => /<div class="bar">([\s\S]*?)<\/div>/.exec(r.html)[1]
+const plain = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))
+
+test('the walk-in line stands once, by directions, only as far as the salon is known to be open', async () => {
   const states = [
     [{ openNow: true, openUntil: '20:00', opensAt: null, closedToday: false }, /^Open now\. Just walk in\./],
     [{ openNow: false, openUntil: null, opensAt: '10:00', closedToday: false }, /^Closed now\. Opens today at 10/],
@@ -629,31 +635,51 @@ test('the bar says walk in only as far as the salon is known to be open', async 
   for (const [hours, says] of states) {
     for (const ua of [ANDROID, IPHONE]) {
       const r = await visit(PAGE, { backend: [200, salon({ hours })], ua, env: { SALON_WEB_PAGE_PLAY_LISTED: '' } })
-      const bar = /<div class="bar[^"]*">([\s\S]*?)<\/div>/.exec(r.html)[1]
-      const note = /<p class="small">([^<]*)<\/p>/.exec(bar)[1].replaceAll('\u00a0', ' ')
-      assert.match(note, says, ua === IPHONE ? 'iPhone' : 'Android')
-      assert.ok(!bar.includes('book online'))
+      const notes = [...r.html.matchAll(/<p class="small">([^<]*)<\/p>/g)].map((m) => plain(m[1]).replaceAll('\u00a0', ' '))
+      assert.equal(notes.filter((n) => says.test(n)).length, 1, ua === IPHONE ? 'iPhone' : 'Android')
+      assert.match(/<div class="go">([\s\S]*?)<\/div>/.exec(r.html)[1], /<p class="small">/)
+      assert.ok(!barOf(r).includes('walk') && !r.text.includes('book online'))
     }
   }
 })
 
-test('until the app is on Google Play a card near the end leads to it; on an iPhone no link; none once listed', async () => {
+test("the bar has the home page's download button, in its words; never to Google before it is listed, or from an iPhone", async () => {
   const home = await readFile(new URL('../customer/index.html', import.meta.url), 'utf8')
   assert.ok(home.includes('id="get"'), 'the link has somewhere to go')
   const all = JSON.parse(/^const T=(\{.*\});$/m.exec(home)[1])
   const soon = { env: { SALON_WEB_PAGE_PLAY_LISTED: '' }, backend: contract() }
   for (const lang of ['en', 'hi', 'te', 'ta', 'kn', 'mr']) {
-    const r = await visit(`${PAGE}?lang=${lang}`, soon)
-    const cards = [...r.html.matchAll(/<a class="appcard" href="\/#get">[\s\S]*?<small>([^<]*)<\/small>/g)]
-    assert.equal(cards.length, 1, `${lang}: once`)
-    assert.equal(cards[0][1].replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)), lang === 'en' ? 'Coming soon on Google Play' : all[lang].soon1, lang)
-    assert.ok(r.html.indexOf('class="appcard"') > r.html.indexOf('<section class="services"'), 'after the services')
+    for (const ua of [ANDROID, IPHONE]) {
+      const r = await visit(`${PAGE}?lang=${lang}`, { ...soon, ua })
+      const [, button, under] = /^<a class="btn act getapp" href="\/#get">([^<]*)<\/a><p class="small">([^<]*)<\/p>$/.exec(barOf(r))
+      assert.equal(plain(button), lang === 'en' ? 'Download the app' : all[lang].heroDl, lang)
+      assert.equal(plain(under), lang === 'en' ? 'Coming soon on Google Play' : all[lang].soon1, lang)
+    }
   }
-  const iphone = await visit(PAGE, { ...soon, ua: IPHONE })
-  assert.ok(iphone.html.includes('<p class="appcard">') && !iphone.html.includes('href="/#get"') && !iphone.text.includes('Google Play'))
-  for (const ua of [ANDROID, IPHONE]) {
-    const r = await visit(PAGE, { ...soon, ua, env: { SALON_WEB_PAGE_PLAY_LISTED: 'true' } })
-    assert.equal(r.html.includes('class="appcard"'), ua === IPHONE)
+  // The small card that said the same is gone; an iPhone is still told the app is for Android phones
+  assert.ok(!(await visit(PAGE, soon)).html.includes('class="appcard"'))
+  assert.ok((await visit(PAGE, { ...soon, ua: IPHONE })).html.includes('<p class="appcard">'))
+})
+
+test('once listed: Book on Android; an iPhone and a paused salon get the download button, without "coming soon"', async () => {
+  const listed = { env: { SALON_WEB_PAGE_PLAY_LISTED: 'true' } }
+  assert.match(barOf(await visit(PAGE, listed)), /^<a class="btn act" href="intent:/)
+  const iphone = await visit(PAGE, { ...listed, ua: IPHONE })
+  assert.match(barOf(iphone), /^<a class="btn act getapp" href="\/#get">Download the app<\/a>$/)
+  const paused = await visit(PAGE, { ...listed, backend: [200, salon({ takingBookings: false, pausedUntil: null })] })
+  assert.match(barOf(paused), /^<a class="btn act getapp" href="intent:\/\/clozest\.in\/#Intent[^"]*">Download the app<\/a>$/)
+})
+
+test('the bar is never empty: no map, paused, no services, closed today', async () => {
+  const salons = [{ mapLink: null }, { takingBookings: false, pausedUntil: null }, { services: [] }, { hours: { openNow: false, openUntil: null, opensAt: null, closedToday: true } }, { frontPhotoUrl: null, insidePhotoUrls: [] }]
+  for (const more of salons) {
+    for (const listed of ['true', '']) {
+      for (const ua of [ANDROID, IPHONE]) {
+        const r = await visit(PAGE, { backend: [200, salon(more)], ua, env: { SALON_WEB_PAGE_PLAY_LISTED: listed } })
+        assert.match(barOf(r), /<a class="btn act[^"]*" href="[^"]+">[^<]+<\/a>/, JSON.stringify(more))
+        assert.ok(!r.html.includes('class="go"></div>'))
+      }
+    }
   }
 })
 
