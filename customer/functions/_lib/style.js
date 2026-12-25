@@ -41,10 +41,9 @@ main{flex:1;padding-bottom:20px}
 h2{font-size:24px;line-height:1.3}
 section{scroll-margin-top:12px}
 .hero{position:relative;min-height:240px;border-radius:0 0 22px 22px;overflow:hidden;background:var(--sf)}
-.awning{position:absolute;left:0;right:0;top:0;z-index:2;height:18px;background:radial-gradient(circle at 25% 4px,#fff1e0 13.5px,transparent 14px),radial-gradient(circle at 75% 4px,#ffbe7b 13.5px,transparent 14px);background-size:56px 18px;background-repeat:round no-repeat;pointer-events:none}
 .hero>[data-pic]{height:clamp(250px,38vh,330px)}
 .topphoto,.topphoto img{display:block;width:100%;height:100%}.topphoto img{object-fit:cover;object-position:50% 40%}
-.toinside{position:absolute;right:10px;top:22px;z-index:3;isolation:isolate;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+.toinside{position:absolute;right:10px;top:3px;z-index:3;isolation:isolate;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;color:#fff;font-size:14px;font-weight:600;text-decoration:none}
 .toinside::before{content:'';position:absolute;inset:7px 0;z-index:-1;border-radius:999px;background:rgba(5,15,35,.78)}
 .nameplate{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:56px 16px 16px;background:linear-gradient(rgba(5,14,33,0),rgba(5,14,33,.6) 56px,rgba(5,14,33,.92));pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .nameplate h1{font-size:30px;line-height:1.18;font-weight:700}

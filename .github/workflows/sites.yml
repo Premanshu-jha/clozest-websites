@@ -49,4 +49,4 @@ jobs:
       - name: Its built files are current and its copies match the customer app
         run: node scripts/check_salon_page.mjs apps/customer
       - name: The privacy pages carry the apps' policy word for word
-        run: python scripts/check_policy_text.py apps/customer apps/partner
+        run: python scripts/check_policy_text.py apps/customer apps/partner --fixes=scripts/policy-fixes.json
