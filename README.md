@@ -34,6 +34,11 @@ change a policy in the app first, then here, word for word.
   can leak. `main` takes only a PR whose `check` passed on the latest `main`; nobody can bypass it, admins included,
   and force-pushes and deleting `main` are blocked (branch protection).
 - **Undo a deploy:** Cloudflare dashboard › Workers & Pages › the project › Deployments › an earlier one › Rollback.
+- **What two checks leave out, and why (don't widen either by habit; a new difference is first a question to Pooja):**
+  - `APP_ONLY` in `scripts/check_policy_text.py`: seven texts of the customer app's new Contact screen (its short bar
+    title, company, website, customer care, two lines about signing in) that the websites' own contact pages don't have.
+  - `misc.opensAt` is gone from `web-src/build-words.mjs`: the app deleted the text, and the salon page never used it (it
+    says `opensToday`, its own words).
 - **After changing a policy in an app:** update the site's page to the same words (the check names what differs).
 
 ## The salon page (a shared salon link)
@@ -49,6 +54,10 @@ what customers praise. It works without JavaScript. For anything that goes wrong
 - **Settings on the `clozest` Pages project, Production only (never Preview):** `SALON_WEB_PAGE_SECRET` (encrypted, the same value as the backend's;
   without it the page is off), `EDGE_SECRET` (encrypted), and `SALON_WEB_PAGE_PLAY_LISTED` = `true` once the app is on
   Google Play (until then no Play link is shown). The backend can switch the page off too.
+- **Not drawn yet: the number customers can call, the work photos and what the salon says of itself** (the server's
+  `profile`). So "This website" on both privacy pages doesn't name them. The deployment that draws them also brings back,
+  in all six languages, the second sentence of "This website" from commit `3b433d8` (the language check of hi, te, ta, kn
+  and mr comes first). Until then, tell no owner that these are on clozest.in.
 - **Built files are committed** (Pages has no build step). After a change under `web-src`, or to `customer/web/page.js`:
   `npm ci --prefix tests`, `node web-src/build-words.mjs <customer app checkout>`, `node web-src/build.mjs`.
   `web-src/SOURCE.md` says what is copied from the customer app.
