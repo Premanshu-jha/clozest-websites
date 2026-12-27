@@ -8,11 +8,12 @@
 // --fixes takes a translator's list of {repo, file, key, old, new} for wording the apps don't have yet: a text that
 // still reads "old" is written as "new", one that already reads "new" is left, and anything else stops the script.
 // Needs `npm ci --prefix tests` once (esbuild). --check changes nothing and fails if a page differs from the apps.
-// The date comes from scripts/policy-date.txt (see policy_date.mjs), not from the apps.
+// The date comes from scripts/policy-date.txt (see policy_date.mjs), not from the apps. The one exception is the day in
+// the salon Terms' "approved before" sentence: the salon app's BUSINESS.numberRuleSince, marked so that it never moves.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
-import { policyDate, timeTag } from './policy_date.mjs'
+import { fixedTimeTag, policyDate, timeTag } from './policy_date.mjs'
 
 const esbuild = createRequire(new URL('../tests/package.json', import.meta.url))('esbuild')
 const root = new URL('../', import.meta.url)
@@ -92,6 +93,17 @@ function article(site, app, name, lang) {
   }
   const email = readFileSync(join(app, 'src/lib/config.ts'), 'utf8').match(/SUPPORT_EMAIL\b[^'\n]*'([^'\n]+@[^'\n]+)'/)[1]
   const business = run(app, 'src/lib/business.ts', { './config': { SUPPORT_EMAIL: email } })
+  // numberRuleSince is often the same day as the policies', so it can't be told apart by its value: it is wrapped
+  const since = business.BUSINESS.numberRuleSince
+  const forPage = since ? { ...business, BUSINESS: { ...business.BUSINESS, numberRuleSince: { since } } } : business
+  // A date inside a text is a <time> too: numberRuleSince as the app has it, any other the policy's own date
+  const textDate = (iso, l) => {
+    if (typeof iso === 'object') return new Html(fixedTimeTag(iso.since, l))
+    if (site === 'partner' && name === 'Terms') {
+      throw new Error(`${app}: a date inside the salon Terms isn't BUSINESS.numberRuleSince, so it would move`)
+    }
+    return new Html(timeTag(policyDate(), l))
+  }
 
   // The app's LegalPage and Section, as the websites lay them out
   const LegalPage = ({ updated, englishOnly, children }) => {
@@ -114,10 +126,9 @@ function article(site, app, name, lang) {
       Link: ({ to, children }) => h('a', { href: to }, ...children),
       useLocation: () => ({ hash: '' }),
     },
-    // A date inside a text is a <time> too, so that policy_date.mjs finds it
-    './LegalPage': { LegalPage, Section, policyDate: (_, l) => new Html(timeTag(policyDate(), l)) },
+    './LegalPage': { LegalPage, Section, policyDate: textDate },
     '../../i18n': { useT: () => t },
-    '../../lib/business': business,
+    '../../lib/business': forPage,
   })
   return out(page[name]())
 }

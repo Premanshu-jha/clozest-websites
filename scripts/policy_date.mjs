@@ -4,6 +4,8 @@
 //   node scripts/policy_date.mjs 2027-01-15   saves the new date, then writes it everywhere
 //
 // Every date on a page is <time datetime="YYYY-MM-DD">as the apps write it</time>, so nothing else is touched.
+// A date that must never move (the salon Terms' "approved before", the salon app's numberRuleSince) is written as
+// <time data-fixed datetime="..."> by build_policy.mjs, and is left alone here.
 import { readFileSync, writeFileSync, readdirSync, realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -20,6 +22,9 @@ export function timeTag(iso, lang) {
   })
   return `<time datetime="${iso}">${text}</time>`
 }
+
+/** A date inside a text that is not the policy's own date: it stays when the policies get a new one. */
+export const fixedTimeTag = (iso, lang) => timeTag(iso, lang).replace('<time ', '<time data-fixed ')
 
 function stamp(iso) {
   for (const site of ['customer', 'partner']) {
