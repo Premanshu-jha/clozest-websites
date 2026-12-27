@@ -12,12 +12,15 @@ policiesUpdated (business.ts), written as the app writes it. Run it after changi
 until the site says the same.
 
 The contact pages are checked the same way against the apps' contact<Name> keys (customer legal.json, partner
-about.json: what Contact.tsx shows), with the page's heading translations (its "h1" entries) counted as page text,
+about.json: what Contact.tsx shows, but for the APP_ONLY ones), with the page's heading translations (its "h1" entries) counted as page text,
 and the phone must be BUSINESS.phone. The bare "contact" key is a menu label used elsewhere in the app, not on the page.
 """
 import html, json, re, sys
 from pathlib import Path
 
+# Texts of the apps' Contact screens that the websites don't have: their contact pages have their own headings, and no
+# chat to write to when signed in. contactTitle is the short title in the app's bar.
+APP_ONLY = {"contactTitle", "contactUs", "contactCompany", "contactWebsite", "contactCare", "contactNoSignIn", "contactSignedIn"}
 LANGS = ["en", "hi", "te", "ta", "kn", "mr"]
 # How the apps print policiesUpdated (toLocaleDateString(`${lang}-IN-u-nu-latn`, day numeric, month long, year)).
 MONTHS = {
@@ -77,7 +80,7 @@ def main(customer, partner, *options):
         for lang in LANGS:
             strings = json.loads(Path(app, f"src/i18n/{lang}/{ns}.json").read_text(encoding="utf-8"))
             for key, value in strings.items():
-                if not (isinstance(value, str) and re.match(r"contact[A-Z]", key)):
+                if not (isinstance(value, str) and re.match(r"contact[A-Z]", key)) or key in APP_ONLY:
                     continue
                 for piece in re.split(r"\{[^}]+\}", value):
                     piece = re.sub(r"\s+", " ", piece).strip(" ,.:;")

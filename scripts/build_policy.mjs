@@ -114,7 +114,8 @@ function article(site, app, name, lang) {
       Link: ({ to, children }) => h('a', { href: to }, ...children),
       useLocation: () => ({ hash: '' }),
     },
-    './LegalPage': { LegalPage, Section },
+    // A date inside a text is a <time> too, so that policy_date.mjs finds it
+    './LegalPage': { LegalPage, Section, policyDate: (_, l) => new Html(timeTag(policyDate(), l)) },
     '../../i18n': { useT: () => t },
     '../../lib/business': business,
   })

@@ -28,9 +28,10 @@ function stamp(iso) {
       const page = readFileSync(file, 'utf8')
       let lang = 'en'
       let count = 0
-      const next = page.replace(/data-l="(\w\w)"|<time datetime="\d{4}-\d\d-\d\d">[^<]*<\/time>/g, (found, block) => {
-        if (block) {
-          lang = block
+      const next = page.replace(/data-l="(\w\w)"|<div lang="(en)">|<time datetime="\d{4}-\d\d-\d\d">[^<]*<\/time>/g, (found, block, english) => {
+        // A text that stays in English in another language's block has English dates
+        if (block || english) {
+          lang = block ?? english
           return found
         }
         count++
