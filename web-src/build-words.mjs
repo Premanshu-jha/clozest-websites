@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 export const LANGS = ['en', 'hi', 'te', 'ta', 'kn', 'mr']
 export const APP_KEYS = [
   'misc.midnight', 'misc.clockAm', 'misc.clockPm', 'misc.dayTimes', 'misc.shortDate', 'misc.durationMin', 'misc.durationHours', 'misc.durationHoursMin',
-  'misc.priceFrom', 'misc.opensAt', 'misc.closedNow', 'misc.closedToday', 'misc.ratingNew', 'look.openTill', 'look.photoOf',
+  'misc.priceFrom', 'misc.closedNow', 'misc.closedToday', 'misc.ratingNew', 'look.openTill', 'look.photoOf',
   ...['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m) => `misc.month${m}`),
   'salon.priceOn', 'salon.wasNow', 'salon.lowest30', 'salon.lowestBefore', 'salon.services', 'salon.linkClosed',
   'salon.regGst', 'salon.regUdyam', 'salon.regCompany', 'salon.regTrade', 'salon.regShop', 'salon.regNone', 'salon.regNotTold',
