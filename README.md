@@ -40,6 +40,11 @@ change a policy in the app first, then here, word for word.
   - `misc.opensAt` is gone from `web-src/build-words.mjs`: the app deleted the text, and the salon page never used it (it
     says `opensToday`, its own words).
 - **After changing a policy in an app:** update the site's page to the same words (the check names what differs).
+- **Release day** (both apps merged into `main`, their `policiesUpdated` = the day; `C`, `P` = those checkouts):\
+  `npm ci --prefix tests`, then `node scripts/policy_date.mjs YYYY-MM-DD` (never moves "approved before": that is the salon app's `numberRuleSince`)\
+  `node scripts/build_policy.mjs C P` (no `--fixes`: it stops on the old list), then read `git diff`\
+  `python3 scripts/check_content.py --update && python3 scripts/check_sites.py`\
+  `node scripts/build_policy.mjs C P --check && python3 scripts/check_policy_text.py C P`
 
 ## The salon page (a shared salon link)
 
